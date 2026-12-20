@@ -1,0 +1,7 @@
+Method,K,Records,BothPass,ErrorFailOnly,RegretFailOnly,BothFail
+anchor_residual,16,342,0,342,0,0
+wave_uniform,16,342,2,338,0,2
+wave_adaptive,16,342,7,334,0,1
+anchor_residual,32,342,49,293,0,0
+wave_uniform,32,342,31,311,0,0
+wave_adaptive,32,342,242,100,0,0

@@ -1,0 +1,98 @@
+{
+  "font": "Times New Roman",
+  "figure_width_mm": 180,
+  "colors": {
+    "anchor": "#0077BB",
+    "uniform": "#EE7733",
+    "adaptive": "#009988",
+    "exact_state": "#AA3377",
+    "certified_service": "#EE3377",
+    "historical": "#0077BB",
+    "measured": "#EE7733",
+    "openfast": "#687582",
+    "dtu": "#009988",
+    "ink": "#243746",
+    "reference": "#687582"
+  },
+  "line_width_pt": {
+    "primary": 1.35,
+    "secondary": 1.1,
+    "reference": 0.8,
+    "axes": 0.65,
+    "scatter_edge": 0.9,
+    "errorbar": 1.45,
+    "patch": 0.5,
+    "cell": 0.4,
+    "paired_connector": 0.65,
+    "dense_history": 1.0,
+    "grid": 0.45
+  },
+  "font_size_pt": {
+    "axis_name": 9.5,
+    "tick": 9,
+    "legend": 8.25,
+    "panel": 11
+  },
+  "panel": {
+    "format": "(a)",
+    "weight": "bold",
+    "location": "upper left",
+    "main_count": 50,
+    "supplementary_count": 24
+  },
+  "method_markers": {
+    "anchor": "diamond",
+    "uniform": "circle",
+    "adaptive": "triangle up"
+  },
+  "source_markers": {
+    "historical": "circle",
+    "measured": "square",
+    "openfast": "triangle up",
+    "dtu": "diamond"
+  },
+  "heatmap": {
+    "minimum_percent": 0,
+    "maximum_percent": 100,
+    "low": "#FFFFFF",
+    "high": "#0077BB",
+    "printed_values": true,
+    "label_color": "Whichever of black or white yields the higher sRGB luminance contrast",
+    "minimum_label_contrast": 4.5
+  },
+  "y_axis_name": {
+    "rotation_degrees": 90,
+    "vertical_center": 0.5
+  },
+  "references": [
+    "https://sronpersonalpages.nl/~pault/",
+    "https://doi.org/10.1038/s41467-020-19160-7",
+    "https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-overview",
+    "https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/",
+    "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  ],
+  "chronology": {
+    "disjoint": "solid circle",
+    "shared endpoint": "dashed square",
+    "exponent 3": "#0077BB",
+    "exponent 5": "#EE7733",
+    "regret curves": [
+      "#243746",
+      "#AA3377"
+    ]
+  },
+  "labels": {
+    "total_titles": "none",
+    "module_names": [
+      "workflow",
+      "graphical abstract"
+    ],
+    "legend": "Use an in-panel key, direct label or a compact key above the panel."
+  },
+  "canvas": "FIGURE_CANVAS.json",
+  "normalized_directional_queries": {
+    "observed_error": "#0077BB",
+    "certified_bound": "#EE3377",
+    "criterion": "#687582"
+  }
+}

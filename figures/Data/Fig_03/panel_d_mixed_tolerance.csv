@@ -1,0 +1,7 @@
+CaseType,LinearLookupFailures,BinaryLookupFailures,Queries,LinearLookupFailurePercent,BinaryLookupFailurePercent
+1,0,0,8922,0,0
+2,0,0,2416,0,0
+3,1030,1030,3940,26.1421319796954,26.1421319796954
+4,6,6,5050,0.118811881188119,0.118811881188119
+5,0,0,1686,0,0
+6,0,0,11088,0,0

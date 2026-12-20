@@ -1,0 +1,74 @@
+[
+  {
+    "Name": "Fig_01",
+    "RelativeSource": "../figures/Figures/Fig_01.pptx"
+  },
+  {
+    "Name": "Fig_02",
+    "RelativeSource": "05_figures/Fig02/Fig02_Information_Ambiguity.fig"
+  },
+  {
+    "Name": "Fig_03",
+    "RelativeSource": "05_figures/Fig03/Fig03_Directional_States.fig"
+  },
+  {
+    "Name": "Fig_04",
+    "RelativeSource": "05_figures/Fig04/Fig04_Exact_State_Cost.fig"
+  },
+  {
+    "Name": "Fig_05",
+    "RelativeSource": "05_figures/Fig05_Certificates_and_storage.fig"
+  },
+  {
+    "Name": "Fig_06",
+    "RelativeSource": "05_figures/Fig06_Temporal_composition.fig"
+  },
+  {
+    "Name": "Fig_07",
+    "RelativeSource": "05_figures/Fig07_DTU_operations.fig"
+  },
+  {
+    "Name": "Fig_08",
+    "RelativeSource": "05_figures/Fig08_Information_and_cost.fig"
+  },
+  {
+    "Name": "Fig_09",
+    "RelativeSource": "05_figures/Fig09_Angular_grid_sensitivity.fig"
+  },
+  {
+    "Name": "Fig_10",
+    "RelativeSource": "05_figures/Fig10_Error_certificate_mechanism.fig"
+  },
+  {
+    "Name": "Fig_11",
+    "RelativeSource": "05_figures/Fig11_Scale_covariance.fig"
+  },
+  {
+    "Name": "Fig_12",
+    "RelativeSource": "05_figures/Fig12_Decision_and_guarantee.fig"
+  },
+  {
+    "Name": "Fig_S01",
+    "RelativeSource": "05_figures/FigS02_Data_quality.fig"
+  },
+  {
+    "Name": "Fig_S02",
+    "RelativeSource": "05_figures/FigS04_Gap_segmentation.fig"
+  },
+  {
+    "Name": "Fig_S03",
+    "RelativeSource": "05_figures/FigS01/FigS01_Cost_And_Boundaries.fig"
+  },
+  {
+    "Name": "Fig_S04",
+    "RelativeSource": "05_figures/FigS06/FigS06_Numerical_Conditioning.fig"
+  },
+  {
+    "Name": "Fig_S05",
+    "RelativeSource": "05_figures/FigS03_All_source_certificates.fig"
+  },
+  {
+    "Name": "Fig_S06",
+    "RelativeSource": "05_figures/FigS05_Shared_endpoint_control.fig"
+  }
+]

@@ -1,0 +1,13 @@
+Dataset,Method,Records,PointPass,IntervalObservedPass,CertifiedPass
+historical,anchor_residual,342,49,49,0
+historical,wave_uniform,342,31,1,0
+historical,wave_adaptive,342,242,4,0
+external,anchor_residual,72,60,60,40
+external,wave_uniform,72,16,0,0
+external,wave_adaptive,72,35,0,0
+simulation,anchor_residual,1,0,0,0
+simulation,wave_uniform,1,1,1,0
+simulation,wave_adaptive,1,1,1,0
+external_new_dtu,anchor_residual,2,2,2,1
+external_new_dtu,wave_uniform,2,2,2,0
+external_new_dtu,wave_adaptive,2,2,2,0

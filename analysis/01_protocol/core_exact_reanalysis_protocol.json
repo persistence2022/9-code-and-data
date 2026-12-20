@@ -1,0 +1,60 @@
+{
+  "StudyRole": "Source matched reanalysis of fixed observed prefixes and constructed sequences.",
+  "Inputs": {
+    "ExistingSelection": "selection/03_pilot/selected_records.csv: all 30 fixed records",
+    "AdditionalSelection": "analysis/00_data/external_manifest_portable.csv: 2 fixed paired DTU operations",
+    "AnalysisRole": "reanalysis_exposed for every source",
+    "PrefixSamples": 64,
+    "WindowSamples": [
+      8,
+      16,
+      32
+    ],
+    "CoordinateTransform": "X=(Y-Y(1,:))/max(1,max(abs(Y(1,:)))); one shared transform for every window of a record",
+    "Exponents": [
+      3,
+      5
+    ],
+    "IndependentUnit": "Record or source group. Windows and directions remain associated with their source record."
+  },
+  "Queries": {
+    "FutureDirections": "((0:63)+sqrt(2)/10)*pi/64",
+    "CandidateDirections": "((0:15)+sqrt(3)/10)*pi/16",
+    "CandidateObjective": "Maximum direct ordered range-power cost per exponent; report direct regret"
+  },
+  "Representations": [
+    "Raw paired binary64 coordinates",
+    "Raw ZIP",
+    "Cartesian all-event core",
+    "Cartesian core plus separately costed optional raw guard",
+    "Coalesced positive-cone state with narrow-cell range vectors"
+  ],
+  "StorageAccounting": "Actual write/read little-endian payload; 64-byte shared record metadata and one uint32 length per state; raw includes the same 64-byte metadata. Cone carries no raw fallback.",
+  "NumericalMetrics": {
+    "MixedCriterion": "Failure if absolute discrepancy exceeds BOTH 1e-30 and 1e-10*abs(Jdirect), or nonfinite archive result. Near-zero flags and unfloored relative/absolute/root errors retained.",
+    "StressInterpretation": "The mixed criterion gives 1036 failed direction queries in each baseline and accelerated decoder. The absolute threshold is not scale covariant. High precision calculations separate projection conditioning, state selection and coordinate subtraction.",
+    "Reference": "MATLAB Signal Processing Toolbox rainflow applied to directly projected binary64 coordinates.",
+    "ScaledCriterion": "Maximum |Jarchive-Jdirect|/max(1,maxAngle Jdirect) < 1e-9"
+  },
+  "Synthetic": {
+    "Seed": 20261018,
+    "N": [
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "Classes": [
+      "smooth_periodic",
+      "independent_gaussian",
+      "collinear_random"
+    ],
+    "Repeats": 3,
+    "Directions": "same fixed 64-direction future grid",
+    "TotalCases": 45
+  },
+  "Timing": "Observed prefixes use paired warm query timings with five repetitions and rotated method order. Synthetic cases retain their single execution times.",
+  "Cache": "Cache reuse requires matching source, configuration, implementation, semantic metadata and artifact hashes.",
+  "PrespecifiedOutcomeHandling": "Retain all numerical exceptions and measured storage and timing outcomes. Tolerances, sources and selection rules remain fixed throughout the comparison."
+}

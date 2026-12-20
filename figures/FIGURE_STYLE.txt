@@ -1,0 +1,25 @@
+PUBLICATION FIGURES
+
+The analytical panels are editable MATLAB figures. The complete workflow and the graphical abstract use Microsoft PowerPoint shapes, paths, text and native equations. The block illustration in Supplementary Fig. S6(a) has a PowerPoint source and a MATLAB rendering on the same coordinates. All ordinary text uses Times New Roman. Native Office equations use Cambria Math.
+
+VISUAL ENCODING
+
+The principal hues follow the Paul Tol Vibrant palette. Blue #0077BB denotes anchor states, orange #EE7733 denotes uniform vertices and teal #009988 denotes adaptive vertices. The markers are diamonds, circles and upward triangles, respectively. Colors for histories group the historical simulations in blue, the measured series in orange, OpenFAST in gray #687582 and the paired DTU operations in teal. When shape also encodes the source, these series use circles, squares, upward triangles and diamonds. Compact quantitative keys identify the quantity encoded by each marker.
+
+The exact directional state and accelerated cone decoder use purple #AA3377. The baseline decoder uses gray. The two reset conventions use a solid dark line and dashed purple line in the regret distributions. For comparisons by exponent, blue denotes 3 and orange denotes 5. In the shared endpoint comparisons, solid circles denote disjoint blocks and dashed squares denote shared endpoints. Intervals use light, opaque tints. The two service matrices use a common white to blue scale for 0 to 100 percent. Cell values are printed in black or white according to luminance contrast.
+
+Ink is #243746. Neutral references are #687582. Magenta #EE3377 highlights certificates and critical outcomes. A darker tone of each accent is used for text on white where necessary. Ring markers distinguish coincident results without moving the data.
+
+TYPE AND GEOMETRY
+
+Quantitative canvases are 180 mm wide. Panel identifiers are bold 11 pt lowercase letters in parentheses. Tick labels use 9 pt, axis labels 9.5 pt and local keys 8.25 pt. Primary lines use 1.35 pt, secondary lines 1.10 pt, dense moment traces 1.00 pt, reference lines 0.80 pt, axes and paired stems 0.65 pt. Marker edges depend on symbol size. Gridlines are pale and horizontal. Legend positions are tied to the data frame. Legends above a panel keep the full distribution visible.
+
+Run run_study('figures') from the extracted Code_and_Data directory. The output in publication_figures is the assembled figure set. The MATLAB routine publication_panels.m supplies the final geometry, labels and legends. The auxiliary routine export_figures(outputDirectory) exports the saved native objects. The file FIGURE_CANVAS.json lists the physical page sizes. The supplied Python postprocessor centers the vector PDF and sets the EMF frame. The SVG is used for the editable manuscript's inline figure, with a PNG preview for older readers.
+
+GRAPHICS REFERENCES
+
+Paul Tol. Colour schemes and templates. https://sronpersonalpages.nl/~pault/
+Crameri F, Shephard GE, Heron PJ. The misuse of colour in science communication. Nature Communications 11, 5444 (2020). https://doi.org/10.1038/s41467-020-19160-7
+Nature Research Figure Guide. Building and exporting figure panels. https://research-figure-guide.nature.com/figures/building-and-exporting-figure-panels/
+Elsevier. Artwork overview. https://www.elsevier.com/about/policies-and-standards/author/artwork-and-media-instructions/artwork-overview
+

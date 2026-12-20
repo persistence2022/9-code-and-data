@@ -1,0 +1,1459 @@
+[
+  {
+    "Selection": "selected_failure",
+    "CaseID": 15,
+    "StateIndex": 5,
+    "Mode": 1,
+    "X": {
+      "Shape": [
+        32,
+        2
+      ],
+      "ColumnMajorHex": [
+        "418845de462ed08b",
+        "c190b0ef4a43751d",
+        "c18cc46e6bbb3fa4",
+        "419db610a2bbecad",
+        "416f63f5d80e9a66",
+        "419359ca3d54c2a2",
+        "415123e57252a3f5",
+        "c1a3dbd2e8ba0181",
+        "419c5e5388d4e095",
+        "417a3d3121de34b9",
+        "c1a2cc85c494035d",
+        "c172c02c7e914d46",
+        "c1937ed3531eeb6a",
+        "c1a0e5e710d95061",
+        "41a79bcc28d54375",
+        "4190bd56438753a6",
+        "41970bef23a1f43a",
+        "c1a4242914aac74a",
+        "416f63d325d5e7b6",
+        "41afa4f705d651e4",
+        "c1949d47eb3e0aec",
+        "418ab7e2b3831ab8",
+        "417c8ebf061e8363",
+        "4161b9016d922975",
+        "c184388b7f40aebc",
+        "c1a5d39cf4b7a30c",
+        "418915f7298501e5",
+        "41a097452a19a9aa",
+        "41858e9ff211cdc3",
+        "41a29d73b6535c42",
+        "41a003c6ff938361",
+        "41acb92b4ec75aef",
+        "4180fdb53120c52e",
+        "c1875e1bce5e70c2",
+        "c184231a18364626",
+        "4194cc3ed85058df",
+        "4165f92c173d6c14",
+        "418b174e55dd107c",
+        "4147ff0e0673b257",
+        "c19bcd5a79046881",
+        "4193dba0dfc836ce",
+        "41725e08cae8581b",
+        "c19a518813359e4f",
+        "c16a403e4acb6c2e",
+        "c18b4b27dac4e32e",
+        "c197a8437dfd0a21",
+        "41a086a882fbaf38",
+        "41876f78c4f0a84e",
+        "419021f4328af7c2",
+        "c19c329fe9bbe3cd",
+        "4165f913cdaf5565",
+        "41a626acea7c6c86",
+        "c18cdc317c8a0f4a",
+        "4182b3eb7da892b4",
+        "4173fd85b77bc25f",
+        "4158cfcecc996d3d",
+        "c17c4f29b2275b07",
+        "c19e8ea889cde443",
+        "41818f6036a9e7ba",
+        "41973a2da15720ba",
+        "417e2e131fb28677",
+        "419a0fa1ff418129",
+        "41966bb0329b5187",
+        "41a41b37ea585941"
+      ]
+    },
+    "V": {
+      "Shape": [
+        2,
+        1
+      ],
+      "ColumnMajorHex": [
+        "bfe259cdb3d0e541",
+        "3fea3725dc4efe5d"
+      ]
+    },
+    "ProjectedDouble": {
+      "Shape": [
+        32,
+        1
+      ],
+      "ColumnMajorHex": [
+        "be1e2d641dc2e928",
+        "be065495fa5b93d0",
+        "be29eda159ca5f9c",
+        "be26f1d7eac1d3f4",
+        "bddf3707f5be4bc0",
+        "be254bcfc51bf5e8",
+        "bdde45ab0a0f9194",
+        "3e249d0fd9a02c8c",
+        "be32594ca63f6654",
+        "3e0ba7b528332f3c",
+        "3e352b6964c2369a",
+        "3dfaee4203003d28",
+        "be316b6892f22bb6",
+        "3e260b9ee3e2500c",
+        "be3951dcbe9f22a0",
+        "be3ac67d5dd177aa",
+        "be301faf192b050c",
+        "3e52a5ad8b216c44",
+        "bdf5e949ff37113c",
+        "3e39d80b6ed182b8",
+        "3e2e6b1d0c420c3c",
+        "3e182ab52a8f8d90",
+        "3e0624693f077a0c",
+        "bd9eb75ea5656b80",
+        "3e1237b8f681f8ea",
+        "3e49a477874f99a9",
+        "3e2155f5c49f7524",
+        "be23772880d241b8",
+        "3e072a2f861bacec",
+        "be381803611ecc36",
+        "be30bfc34f1adfea",
+        "3e411dafb0e9d53a"
+      ]
+    },
+    "Pairs": [
+      [
+        5,
+        6
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        29,
+        28
+      ],
+      [
+        30,
+        31
+      ]
+    ],
+    "ResidualPointIDs": [
+      1,
+      2,
+      4,
+      8,
+      15,
+      18,
+      20,
+      26,
+      32
+    ],
+    "RangeVectors": {
+      "Shape": [
+        7,
+        2
+      ],
+      "ColumnMajorHex": [
+        "c18eda9704a5deaa",
+        "c1b07dd7c47f39d4",
+        "c19d1bc3020e4d70",
+        "c1793a63806a8250",
+        "c1a0fc9ca27fcc24",
+        "c196673a5b2a6c72",
+        "4174cd65b5fec708",
+        "c1859903500db577",
+        "c1a71694797eea8e",
+        "c194603bb4a39c9b",
+        "c171a8df404a8e6c",
+        "c197c80e7d1950ff",
+        "c18f5d51b2d4fe38",
+        "416d1f8e65317d10"
+      ]
+    },
+    "ProjectedRangesDouble": {
+      "Shape": [
+        7,
+        1
+      ],
+      "ColumnMajorHex": [
+        "0000000000000000",
+        "3e60000000000000",
+        "0000000000000000",
+        "be20000000000000",
+        "0000000000000000",
+        "3e40000000000000",
+        "3e40000000000000"
+      ]
+    },
+    "ProjectedResidualDouble": {
+      "Shape": [
+        9,
+        1
+      ],
+      "ColumnMajorHex": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "3e50000000000000",
+        "0000000000000000",
+        "3e50000000000000",
+        "0000000000000000"
+      ]
+    },
+    "Rays": {
+      "Shape": [
+        2,
+        2
+      ],
+      "ColumnMajorHex": [
+        "bfe259cdb3d0e540",
+        "bfe259cdb3d0e545",
+        "3fea3725dc4efe5d",
+        "3fea3725dc4efe5a"
+      ]
+    },
+    "Coefficients": {
+      "Shape": [
+        1,
+        10
+      ],
+      "ColumnMajorHex": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ]
+    },
+    "DirectJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3b3547019a1a0c9c",
+        "380478aeb30684a5"
+      ]
+    },
+    "ArchivedJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3b44810000000000",
+        "3821080100000000"
+      ]
+    },
+    "ClosedJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3b40810000000000",
+        "3820080100000000"
+      ]
+    },
+    "CharacteristicJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "457466f70f5951de",
+        "49101675424a7978"
+      ]
+    },
+    "Failure": {
+      "CaseID": 15,
+      "Case": "rank1_1e+08",
+      "Query": 165,
+      "V1": -0.5734623443633283,
+      "V2": 0.8192319205190405,
+      "Exponent": 3,
+      "StateIndex": 5,
+      "Mode": 1,
+      "TruthJ": 1.7600226456203935e-23,
+      "OldJ": 3.3920867463209705e-23,
+      "NewJ": 3.3920867463209705e-23,
+      "ClosedOldJ": 2.7303422562785484e-23,
+      "ClosedNewJ": 2.7303422562785484e-23,
+      "AbsoluteJDifference": 1.632064100700577e-23,
+      "RelativeJDifference": 0.9272972167498946,
+      "CharacteristicJ": 3.9463608360538706e+26,
+      "CharacteristicNormalizedAbsoluteJDifference": 4.1356180250677364e-50,
+      "TruthRoot": 2.6011940499807585e-08,
+      "AbsoluteRootDifference": 6.3590247832568475e-09,
+      "OldAbsoluteRootDifference": 6.3590247832568475e-09,
+      "RootToInputNorm": 3.1675173093876064e-17
+    }
+  },
+  {
+    "Selection": "selected_failure",
+    "CaseID": 15,
+    "StateIndex": 6,
+    "Mode": 0,
+    "X": {
+      "Shape": [
+        32,
+        2
+      ],
+      "ColumnMajorHex": [
+        "418845de462ed08b",
+        "c190b0ef4a43751d",
+        "c18cc46e6bbb3fa4",
+        "419db610a2bbecad",
+        "416f63f5d80e9a66",
+        "419359ca3d54c2a2",
+        "415123e57252a3f5",
+        "c1a3dbd2e8ba0181",
+        "419c5e5388d4e095",
+        "417a3d3121de34b9",
+        "c1a2cc85c494035d",
+        "c172c02c7e914d46",
+        "c1937ed3531eeb6a",
+        "c1a0e5e710d95061",
+        "41a79bcc28d54375",
+        "4190bd56438753a6",
+        "41970bef23a1f43a",
+        "c1a4242914aac74a",
+        "416f63d325d5e7b6",
+        "41afa4f705d651e4",
+        "c1949d47eb3e0aec",
+        "418ab7e2b3831ab8",
+        "417c8ebf061e8363",
+        "4161b9016d922975",
+        "c184388b7f40aebc",
+        "c1a5d39cf4b7a30c",
+        "418915f7298501e5",
+        "41a097452a19a9aa",
+        "41858e9ff211cdc3",
+        "41a29d73b6535c42",
+        "41a003c6ff938361",
+        "41acb92b4ec75aef",
+        "4180fdb53120c52e",
+        "c1875e1bce5e70c2",
+        "c184231a18364626",
+        "4194cc3ed85058df",
+        "4165f92c173d6c14",
+        "418b174e55dd107c",
+        "4147ff0e0673b257",
+        "c19bcd5a79046881",
+        "4193dba0dfc836ce",
+        "41725e08cae8581b",
+        "c19a518813359e4f",
+        "c16a403e4acb6c2e",
+        "c18b4b27dac4e32e",
+        "c197a8437dfd0a21",
+        "41a086a882fbaf38",
+        "41876f78c4f0a84e",
+        "419021f4328af7c2",
+        "c19c329fe9bbe3cd",
+        "4165f913cdaf5565",
+        "41a626acea7c6c86",
+        "c18cdc317c8a0f4a",
+        "4182b3eb7da892b4",
+        "4173fd85b77bc25f",
+        "4158cfcecc996d3d",
+        "c17c4f29b2275b07",
+        "c19e8ea889cde443",
+        "41818f6036a9e7ba",
+        "41973a2da15720ba",
+        "417e2e131fb28677",
+        "419a0fa1ff418129",
+        "41966bb0329b5187",
+        "41a41b37ea585941"
+      ]
+    },
+    "V": {
+      "Shape": [
+        2,
+        1
+      ],
+      "ColumnMajorHex": [
+        "bfe259cdb3d13324",
+        "3fea3725dc4ec7d6"
+      ]
+    },
+    "ProjectedDouble": {
+      "Shape": [
+        32,
+        1
+      ],
+      "ColumnMajorHex": [
+        "bf2602031c85b2a1",
+        "3f2e4453673e0096",
+        "3f2a15321a1b150c",
+        "bf3af0656675ff9d",
+        "bf0c760f4d2f6b18",
+        "bf318b9e7653cb9c",
+        "beef14f80e59224b",
+        "3f42017f8780b5c6",
+        "bf39b8abdb612288",
+        "bf17ca5d0f05721f",
+        "3f410b7e4884230c",
+        "3f11004bc030dad8",
+        "3f31ad0d9ec152cd",
+        "3f3ea47af6251318",
+        "bf4567e9c5eab2ae",
+        "bf2e5af4116ff875",
+        "bf34e566f48f0842",
+        "3f424311b8fcfa65",
+        "bf0c760c024de68e",
+        "bf4cb120d146159a",
+        "3f32b0d9c3ec5229",
+        "bf28399506071067",
+        "bf19e47eba3b1b03",
+        "bf0011ab72a4ff3e",
+        "3f225589a66dbb35",
+        "3f43ca4e6c69a109",
+        "bf26beb078939055",
+        "bf3e161457c52c1c",
+        "bf238bbc8a397dfb",
+        "bf40e0d676471d59",
+        "bf3d0aa4a8f23550",
+        "bf4a0adf2e26bdec"
+      ]
+    },
+    "Pairs": [
+      [
+        5,
+        6
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        14,
+        12
+      ],
+      [
+        16,
+        17
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        29,
+        28
+      ],
+      [
+        31,
+        30
+      ]
+    ],
+    "ResidualPointIDs": [
+      1,
+      2,
+      4,
+      8,
+      15,
+      18,
+      20,
+      26,
+      32
+    ],
+    "RangeVectors": {
+      "Shape": [
+        7,
+        2
+      ],
+      "ColumnMajorHex": [
+        "c18eda9704a5deaa",
+        "c1b07dd7c47f39d4",
+        "c19d1bc3020e4d70",
+        "c1793a63806a8250",
+        "c1a0fc9ca27fcc24",
+        "c196673a5b2a6c72",
+        "c174cd65b5fec708",
+        "c1859903500db577",
+        "c1a71694797eea8e",
+        "c194603bb4a39c9b",
+        "c171a8df404a8e6c",
+        "c197c80e7d1950ff",
+        "c18f5d51b2d4fe38",
+        "c16d1f8e65317d10"
+      ]
+    },
+    "ProjectedRangesDouble": {
+      "Shape": [
+        7,
+        1
+      ],
+      "ColumnMajorHex": [
+        "3f2bf98000000000",
+        "3f4de80000000000",
+        "3f3a648000000000",
+        "3f16dfa000000000",
+        "3f3ecdc000000000",
+        "3f34504000000000",
+        "3f12dc0000000000"
+      ]
+    },
+    "ProjectedResidualDouble": {
+      "Shape": [
+        9,
+        1
+      ],
+      "ColumnMajorHex": [
+        "bf26020000000000",
+        "3f2e444000000000",
+        "bf3af08000000000",
+        "3f42018000000000",
+        "bf4567e000000000",
+        "3f42432000000000",
+        "bf4cb14000000000",
+        "3f43ca4000000000",
+        "bf4a0ac000000000"
+      ]
+    },
+    "Rays": {
+      "Shape": [
+        2,
+        2
+      ],
+      "ColumnMajorHex": [
+        "bfe259cdb3d0e545",
+        "bff0000000000000",
+        "3fea3725dc4efe5a",
+        "0000000000000000"
+      ]
+    },
+    "Coefficients": {
+      "Shape": [
+        1,
+        10
+      ],
+      "ColumnMajorHex": [
+        "3bc94c4000000000",
+        "3f06d50180a5b09d",
+        "422b9905b013af18",
+        "45365a7bd2dbc21f",
+        "3900d93c10000000",
+        "3c48e8142bcb70fb",
+        "3f7d7b0ca5c86b2b",
+        "42a1774096924b6e",
+        "45b4b8aec969a4f8",
+        "48b3b25d44d3fcae"
+      ]
+    },
+    "DirectJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3e40bc139536f8e0",
+        "3d0d22e874a9be40"
+      ]
+    },
+    "ArchivedJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3e40bc1a4a9f02cd",
+        "3d0d22fe54d7acdc"
+      ]
+    },
+    "ClosedJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3e10a980b32fc97e",
+        "3cc823f1826f8e4d"
+      ]
+    },
+    "CharacteristicJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "457466f70f5951de",
+        "49101675424a7978"
+      ]
+    },
+    "Failure": {
+      "CaseID": 15,
+      "Case": "rank1_1e+08",
+      "Query": 296,
+      "V1": -0.573462344365542,
+      "V2": 0.8192319205174907,
+      "Exponent": 3,
+      "StateIndex": 6,
+      "Mode": 0,
+      "TruthJ": 7.792689749451105e-09,
+      "OldJ": 7.792737417054343e-09,
+      "NewJ": 7.792737417054343e-09,
+      "ClosedOldJ": 9.698630342817464e-10,
+      "ClosedNewJ": 9.698630342817464e-10,
+      "AbsoluteJDifference": 4.7667603238360567e-14,
+      "RelativeJDifference": 6.116964074146304e-06,
+      "CharacteristicJ": 3.9463608360538706e+26,
+      "CharacteristicNormalizedAbsoluteJDifference": 1.207887601226688e-40,
+      "TruthRoot": 0.001982572732022156,
+      "AbsoluteRootDifference": 4.0424338165062634e-09,
+      "OldAbsoluteRootDifference": 4.0424338165062634e-09,
+      "RootToInputNorm": 2.4142118293122e-12
+    }
+  },
+  {
+    "Selection": "selected_failure",
+    "CaseID": 16,
+    "StateIndex": 30,
+    "Mode": 1,
+    "X": {
+      "Shape": [
+        32,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3ff7f9d3e70d8b03",
+        "bfd149532f36bce1",
+        "3fb50e2c08c94520",
+        "4006ab2949d0f6d5",
+        "bfdaafdfc0b8b873",
+        "bfe625b46ce27649",
+        "bfc26695356fa459",
+        "bfd4bf6b4598a152",
+        "3ffca4d39e00f8aa",
+        "bffcf951977508ad",
+        "bff8376f5ba258f3",
+        "3fe5966a0e8990d4",
+        "bfd6c395ed464905",
+        "bfc7a942eb3db23c",
+        "3fd1adb4fb604aeb",
+        "bfd04d7d179da93e",
+        "3ff8edc9941a3932",
+        "bfc19a0c3b7b981a",
+        "3fc531b49ca10f06",
+        "bff5d936ac790d4c",
+        "3fef147532697bc7",
+        "3fb996ef4d79b7b6",
+        "3fe7b35979e57956",
+        "3fe79ef6259ee61f",
+        "3ff6a86378799ade",
+        "bfc4bb38c3423bdb",
+        "bfd40ba653037f56",
+        "3fe0ba18f7a3ccef",
+        "bfed48259c18d0ed",
+        "3ffe2c066793cac1",
+        "3fbcd3ba52de8434",
+        "3fe76b1fbc5f1d33",
+        "3ff0c87a438db4a3",
+        "bfc83377ff396bb2",
+        "3fad7a57a980c3eb",
+        "3fffbc6d249dd961",
+        "bfd2ae51c519b538",
+        "bfdf0197caae0860",
+        "bfb9c2ec7843dccd",
+        "bfcd0c080975cd42",
+        "3ff40cfa13b27a66",
+        "bff448214fd28080",
+        "bff0f39c3d7e5b5e",
+        "3fde38fa5f536caf",
+        "bfcfde9f133eb5f1",
+        "bfc0900c8c9b5050",
+        "3fc8c003aefe4fe3",
+        "bfc6d2dd9d9380ec",
+        "3ff1733e2cd3d2e2",
+        "bfb8a47336529a31",
+        "3fbdabf649de3513",
+        "bfee9681b0412b1c",
+        "3fe5c183e7a03d74",
+        "3fb1e9ad2ebc3a68",
+        "3fe0972296be06f1",
+        "3fe088dbcc8dca14",
+        "3fefb88f46e6cdd7",
+        "bfbd06010ef8c54a",
+        "bfcc104fb917f441",
+        "3fd76af1a7ee7442",
+        "bfe47f4c497a8f68",
+        "3ff51ece9bd15be2",
+        "3fb42dcea202fea0",
+        "3fe06497ba4d393a"
+      ]
+    },
+    "V": {
+      "Shape": [
+        2,
+        1
+      ],
+      "ColumnMajorHex": [
+        "bfe259cdead7e9c9",
+        "3fea3725b5ca1475"
+      ]
+    },
+    "ProjectedDouble": {
+      "Shape": [
+        32,
+        1
+      ],
+      "ColumnMajorHex": [
+        "bea3f1fa615633c1",
+        "be946ca2e05eec3d",
+        "3ea4e3dc9376eadb",
+        "be95bc0fe24b33fc",
+        "be9531ab138f7da3",
+        "be8ba8f47c526554",
+        "beb6395d53818326",
+        "beb1f0b003872ba0",
+        "bea51ac616fe320e",
+        "beb2ec6672143a75",
+        "beaf4bb4d33ace1a",
+        "be8b1f6b20d8e429",
+        "3e52bb87aea4eb5d",
+        "3ead6fd5328f142c",
+        "3ea34216444167ea",
+        "3ea0c063ecf68b38",
+        "bebfe8df623a2696",
+        "3e8f160d1a11f0b5",
+        "be97384caa97c0a2",
+        "bea2802a63cb287f",
+        "bea6734dcbf9317c",
+        "3e918edc07e28255",
+        "beb1eb1ce7eb892f",
+        "beba2a69d66007bb",
+        "3eb6b4ab76d92770",
+        "3eb6b4ab76c0e877",
+        "3e21696b12c2039b",
+        "3e9391d8293eebba",
+        "3ea4f0aa3eca1422",
+        "bec3f1ca8382be25",
+        "be68cc36b297ca64",
+        "3ea013ccfb4214d7"
+      ]
+    },
+    "Pairs": [
+      [
+        6,
+        4
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        18,
+        21
+      ],
+      [
+        22,
+        24
+      ],
+      [
+        29,
+        27
+      ]
+    ],
+    "ResidualPointIDs": [
+      1,
+      3,
+      7,
+      14,
+      17,
+      26,
+      30,
+      32
+    ],
+    "RangeVectors": {
+      "Shape": [
+        5,
+        2
+      ],
+      "ColumnMajorHex": [
+        "c00c349665099467",
+        "400ccf129abb00ac",
+        "bff1bd7c20a430e7",
+        "bfe46c183befaf28",
+        "bfe3425272971142",
+        "c003be698ba4adbc",
+        "40042a8db1c27d73",
+        "bfe8d6124e6a90ba",
+        "bfdc974c4d6c858e",
+        "bfdaf670b66924b0"
+      ]
+    },
+    "ProjectedRangesDouble": {
+      "Shape": [
+        5,
+        1
+      ],
+      "ColumnMajorHex": [
+        "3e7f9e5690000000",
+        "3ea0be06cd000000",
+        "3eae38d112800000",
+        "3ebe8e20d8580000",
+        "3ea4df40d3b00000"
+      ]
+    },
+    "ProjectedResidualDouble": {
+      "Shape": [
+        8,
+        1
+      ],
+      "ColumnMajorHex": [
+        "bea3f1fa61500000",
+        "3ea4e3dc93770000",
+        "beb6395d53820000",
+        "3ead6fd532900000",
+        "bebfe8df62380000",
+        "3eb6b4ab76c10000",
+        "bec3f1ca83800000",
+        "3ea013ccfb400000"
+      ]
+    },
+    "Rays": {
+      "Shape": [
+        2,
+        2
+      ],
+      "ColumnMajorHex": [
+        "bfe259cdead7e9ca",
+        "bfe259ce18669df6",
+        "3fea3725b5ca1473",
+        "3fea372595e62f24"
+      ]
+    },
+    "Coefficients": {
+      "Shape": [
+        1,
+        10
+      ],
+      "ColumnMajorHex": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ]
+    },
+    "DirectJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3c97d4590ad143dc",
+        "3a4f1142196dae30"
+      ]
+    },
+    "ArchivedJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3c97d4590abd6140",
+        "3a4f114219373831"
+      ]
+    },
+    "ClosedJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3c60758a19b22b8b",
+        "39fa4ee34fd61b1a"
+      ]
+    },
+    "CharacteristicJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "4071340ba51b32fd",
+        "40b4c96251edf0fa"
+      ]
+    },
+    "Failure": {
+      "CaseID": 16,
+      "Case": "near_rank1_1e-06",
+      "Query": 158,
+      "V1": -0.573462446859872,
+      "V2": 0.8192318487714504,
+      "Exponent": 3,
+      "StateIndex": 30,
+      "Mode": 1,
+      "TruthJ": 8.267512950978333e-17,
+      "OldJ": 8.26751294937202e-17,
+      "NewJ": 8.26751294937202e-17,
+      "ClosedOldJ": 7.138013485186428e-18,
+      "ClosedNewJ": 7.138013485186428e-18,
+      "AbsoluteJDifference": 1.6063130878756277e-26,
+      "RelativeJDifference": 1.9429217678885464e-10,
+      "CharacteristicJ": 275.252843004462,
+      "CharacteristicNormalizedAbsoluteJDifference": 5.835772921878915e-29,
+      "TruthRoot": 4.3563720330199205e-06,
+      "AbsoluteRootDifference": 2.821365103350404e-16,
+      "OldAbsoluteRootDifference": 2.821365103350404e-16,
+      "RootToInputNorm": 6.085349525611906e-07
+    }
+  },
+  {
+    "Selection": "non_null_control",
+    "CaseID": 7,
+    "StateIndex": 4,
+    "Mode": 0,
+    "X": {
+      "Shape": [
+        16,
+        2
+      ],
+      "ColumnMajorHex": [
+        "bff6184a603f1371",
+        "3fe04934b7841cdb",
+        "3fe4e04ba3fd56e5",
+        "bfe0846bec055490",
+        "4000b65682ba50f9",
+        "bfe1473c2588253e",
+        "3fe9ac6621bd6cf4",
+        "bfd510e899a58e74",
+        "3fdcd8d37700ffac",
+        "c000d76b77224db4",
+        "3fec806c87fb8033",
+        "c0017e45cd3f69e6",
+        "bfedcf1033fec7ff",
+        "3fe4bf0c99c3e4cb",
+        "c0004124183533ae",
+        "3fed23767ec68a00",
+        "3fbca6e679521bc1",
+        "3ff864897dbfb436",
+        "bff2c75b46876011",
+        "3fe7dc15740902a9",
+        "400129a84fa6505c",
+        "3fd80bbd80f8eb57",
+        "3ff344048a64a213",
+        "bfdcf3a455caeb85",
+        "bfbf3c79a1bf9e1a",
+        "3fb6e9903d475b36",
+        "3ff38d76f6c8627e",
+        "3ff78a5be18419eb",
+        "bff10b7bb454e451",
+        "bfdfd6dee31dada9",
+        "40009314b2fd6600",
+        "c0017af01082b568"
+      ]
+    },
+    "V": {
+      "Shape": [
+        2,
+        1
+      ],
+      "ColumnMajorHex": [
+        "3fedd5a028516bc9",
+        "3fd724b50d812ddf"
+      ]
+    },
+    "ProjectedDouble": {
+      "Shape": [
+        16,
+        1
+      ],
+      "ColumnMajorHex": [
+        "bff3f3bd0f5f6ee4",
+        "3ff069a73fe304de",
+        "3fc787377bdc76b1",
+        "bfcb15fb97c3daca",
+        "4005c9a033c9af4f",
+        "bfd785cb8d6505ea",
+        "3ff2ef4eaf156b7d",
+        "bfde1c1ec9005a76",
+        "3fd81229bdd7fcf3",
+        "bffee2bde2aa71db",
+        "3ff45b618da5dace",
+        "bff81b352f103865",
+        "bff40f3a3462df3e",
+        "3fdb2bcacfd29404",
+        "bff2525d31e5f99f",
+        "3fae1d5c448ee806"
+      ]
+    },
+    "Pairs": [
+      [
+        2,
+        4
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        9,
+        8
+      ]
+    ],
+    "ResidualPointIDs": [
+      1,
+      5,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16
+    ],
+    "RangeVectors": {
+      "Shape": [
+        3,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3ff066d051c4b8b6",
+        "3ff579d123a2c919",
+        "3fe8f4de08534710",
+        "3fe8ecfd877665c3",
+        "3fea822a544cce7a",
+        "3fd52485ed5b03fe"
+      ]
+    },
+    "ProjectedRangesDouble": {
+      "Shape": [
+        3,
+        1
+      ],
+      "ColumnMajorHex": [
+        "3ff3cc66b2db8038",
+        "3ff8d0c1926eacf7",
+        "3feb1724436c2bb4"
+      ]
+    },
+    "ProjectedResidualDouble": {
+      "Shape": [
+        8,
+        1
+      ],
+      "ColumnMajorHex": [
+        "bff3f3bd0f5f6ee4",
+        "4005c9a033c9af4f",
+        "bffee2bde2aa71da",
+        "3ff45b618da5dace",
+        "bff81b352f103865",
+        "3fdb2bcacfd29404",
+        "bff2525d31e5f9a0",
+        "3fae1d5c448ee800"
+      ]
+    },
+    "Rays": {
+      "Shape": [
+        2,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3fef9ed4bfb88dc0",
+        "3fecae5284903bfc",
+        "3fc3a8042d848c12",
+        "3fdc6221a9a5d3d4"
+      ]
+    },
+    "Coefficients": {
+      "Shape": [
+        1,
+        10
+      ],
+      "ColumnMajorHex": [
+        "40144fad2ae09c72",
+        "4030879b62b9fa0c",
+        "4031f226b650596d",
+        "4019fdd702f99a97",
+        "402173672494c34c",
+        "4047afcf424e40ba",
+        "4059ba895782badb",
+        "405bf479080822d1",
+        "404e620c6d7bea70",
+        "402a6ce658daa526"
+      ]
+    },
+    "DirectJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "405e5f2b1fa36635",
+        "409d2fca5c917b45"
+      ]
+    },
+    "ArchivedJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "405e5f2b1fa36635",
+        "409d2fca5c917b45"
+      ]
+    },
+    "ClosedJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "4018edd03b104e46",
+        "40289eed90bf5b0b"
+      ]
+    },
+    "CharacteristicJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "406325516bef6210",
+        "40a6dbd027ca31d8"
+      ]
+    }
+  },
+  {
+    "Selection": "non_null_control",
+    "CaseID": 16,
+    "StateIndex": 1,
+    "Mode": 0,
+    "X": {
+      "Shape": [
+        32,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3ff7f9d3e70d8b03",
+        "bfd149532f36bce1",
+        "3fb50e2c08c94520",
+        "4006ab2949d0f6d5",
+        "bfdaafdfc0b8b873",
+        "bfe625b46ce27649",
+        "bfc26695356fa459",
+        "bfd4bf6b4598a152",
+        "3ffca4d39e00f8aa",
+        "bffcf951977508ad",
+        "bff8376f5ba258f3",
+        "3fe5966a0e8990d4",
+        "bfd6c395ed464905",
+        "bfc7a942eb3db23c",
+        "3fd1adb4fb604aeb",
+        "bfd04d7d179da93e",
+        "3ff8edc9941a3932",
+        "bfc19a0c3b7b981a",
+        "3fc531b49ca10f06",
+        "bff5d936ac790d4c",
+        "3fef147532697bc7",
+        "3fb996ef4d79b7b6",
+        "3fe7b35979e57956",
+        "3fe79ef6259ee61f",
+        "3ff6a86378799ade",
+        "bfc4bb38c3423bdb",
+        "bfd40ba653037f56",
+        "3fe0ba18f7a3ccef",
+        "bfed48259c18d0ed",
+        "3ffe2c066793cac1",
+        "3fbcd3ba52de8434",
+        "3fe76b1fbc5f1d33",
+        "3ff0c87a438db4a3",
+        "bfc83377ff396bb2",
+        "3fad7a57a980c3eb",
+        "3fffbc6d249dd961",
+        "bfd2ae51c519b538",
+        "bfdf0197caae0860",
+        "bfb9c2ec7843dccd",
+        "bfcd0c080975cd42",
+        "3ff40cfa13b27a66",
+        "bff448214fd28080",
+        "bff0f39c3d7e5b5e",
+        "3fde38fa5f536caf",
+        "bfcfde9f133eb5f1",
+        "bfc0900c8c9b5050",
+        "3fc8c003aefe4fe3",
+        "bfc6d2dd9d9380ec",
+        "3ff1733e2cd3d2e2",
+        "bfb8a47336529a31",
+        "3fbdabf649de3513",
+        "bfee9681b0412b1c",
+        "3fe5c183e7a03d74",
+        "3fb1e9ad2ebc3a68",
+        "3fe0972296be06f1",
+        "3fe088dbcc8dca14",
+        "3fefb88f46e6cdd7",
+        "bfbd06010ef8c54a",
+        "bfcc104fb917f441",
+        "3fd76af1a7ee7442",
+        "bfe47f4c497a8f68",
+        "3ff51ece9bd15be2",
+        "3fb42dcea202fea0",
+        "3fe06497ba4d393a"
+      ]
+    },
+    "V": {
+      "Shape": [
+        2,
+        1
+      ],
+      "ColumnMajorHex": [
+        "3fedd5a028516bc9",
+        "3fd724b50d812ddf"
+      ]
+    },
+    "ProjectedDouble": {
+      "Shape": [
+        32,
+        1
+      ],
+      "ColumnMajorHex": [
+        "3ffc6c2322c85208",
+        "bfd47e0a3dd4de89",
+        "3fb8f5d779ad49fd",
+        "400adf67a928f27f",
+        "bfdfa2e74ac53172",
+        "bfea4132e8b1f9c4",
+        "bfc5d037e22a25e9",
+        "bfd898791a5fb95e",
+        "4000fa61145595bc",
+        "c0012c763392efed",
+        "bffcb52c3e7a553a",
+        "3fe997551db0cb1a",
+        "bfdafc5bf1f37d06",
+        "bfcc0c9e1b3532d5",
+        "3fd4f50a67e41d48",
+        "bfd3537e274286fb",
+        "3ffd8d56c101efdf",
+        "bfc4ddba5f0d0e76",
+        "3fc91ff132360537",
+        "bff9e685a005070c",
+        "3ff26c05de44f687",
+        "3fbe55ddf4d7a17c",
+        "3fec1895e1364bc8",
+        "3fec006a20c4c32c",
+        "3ffadc1ee7226121",
+        "bfc89378538c9d3e",
+        "bfd7c35b3589fd9d",
+        "3fe3d43fae031af7",
+        "bff15b2eef8b4d2a",
+        "4001e2409737a48d",
+        "3fc1162dc744c0af",
+        "3febc2f87f536358"
+      ]
+    },
+    "Pairs": [
+      [
+        7,
+        8
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        15,
+        16
+      ],
+      [
+        17,
+        20
+      ],
+      [
+        19,
+        18
+      ],
+      [
+        21,
+        22
+      ],
+      [
+        23,
+        24
+      ],
+      [
+        25,
+        29
+      ],
+      [
+        28,
+        27
+      ]
+    ],
+    "ResidualPointIDs": [
+      1,
+      2,
+      4,
+      10,
+      30,
+      31,
+      32
+    ],
+    "RangeVectors": {
+      "Shape": [
+        10,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3fc7184155c19e4b",
+        "4003dbd6ea3919e7",
+        "3ff07c1a82965aab",
+        "3fe0fd99097efa14",
+        "400763802049a33f",
+        "3fd365e06c0e5390",
+        "3febe19748ba44d0",
+        "3f64635446933700",
+        "4002a63b234301aa",
+        "3feabfec21258c9a",
+        "3fc02a91cd53dedc",
+        "3ffbcd60065dfc7e",
+        "3fe71424f47963d4",
+        "3fd7c970a648e868",
+        "40005f3f827a3438",
+        "3fcb2834c01867a2",
+        "3fe3844e41c8b627",
+        "3f5c8d946079ba00",
+        "3ffa1bedc830aea0",
+        "3fe2b98cc23d3731"
+      ]
+    },
+    "ProjectedRangesDouble": {
+      "Shape": [
+        10,
+        1
+      ],
+      "ColumnMajorHex": [
+        "3fcb60ba52954cd4",
+        "40078aadce82142c",
+        "3ff38ac18b5544ce",
+        "3fe4244447935221",
+        "400bb9ee30837b76",
+        "3fd6fed5c8a189d7",
+        "3ff086a7fef77c6f",
+        "3f682bc071889c21",
+        "40061ba6eb56d725",
+        "3fefb5ed48c819c5"
+      ]
+    },
+    "ProjectedResidualDouble": {
+      "Shape": [
+        7,
+        1
+      ],
+      "ColumnMajorHex": [
+        "3ffc6c2322c85208",
+        "bfd47e0a3dd4de88",
+        "400adf67a928f27f",
+        "c0012c763392efed",
+        "4001e2409737a48d",
+        "3fc1162dc744c0ae",
+        "3febc2f87f536358"
+      ]
+    },
+    "Rays": {
+      "Shape": [
+        2,
+        2
+      ],
+      "ColumnMajorHex": [
+        "3ff0000000000000",
+        "0000000000000000",
+        "0000000000000000",
+        "3ff0000000000000"
+      ]
+    },
+    "Coefficients": {
+      "Shape": [
+        1,
+        10
+      ],
+      "ColumnMajorHex": [
+        "404bbcf2a4ba4392",
+        "405d1ffea04a958e",
+        "405463322236951b",
+        "4033073fc2a93d28",
+        "4077ace19934e90e",
+        "4094b7452c7d24f3",
+        "409d0093ba7d9ff6",
+        "40944d33fd53fa7d",
+        "407c6c1546e0b3dd",
+        "404fd536345d2abe"
+      ]
+    },
+    "DirectJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "406f899970cc4cd0",
+        "40b1fa917ea78c73"
+      ]
+    },
+    "ArchivedJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "406f899970cc4cd0",
+        "40b1fa917ea78c71"
+      ]
+    },
+    "ClosedJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "40571addf2898683",
+        "408bb6bee4ece6de"
+      ]
+    },
+    "CharacteristicJ": {
+      "Shape": [
+        1,
+        2
+      ],
+      "ColumnMajorHex": [
+        "4071340ba51b32fd",
+        "40b4c96251edf0fa"
+      ]
+    }
+  }
+]

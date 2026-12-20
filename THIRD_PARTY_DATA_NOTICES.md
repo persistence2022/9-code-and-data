@@ -1,6 +1,6 @@
 # Source attribution and third party data notices
 
-The study includes the source material and numerical transformations identified below. These notices retain the terms associated with the source material. They do not assign a new license to the study's own code or results.
+The following sources supplied the inputs and govern redistribution of their derivatives.
 
 ## Björkö measured campaign
 
@@ -26,10 +26,14 @@ The retained official version 3 metadata identifies Creative Commons Attribution
 
 The package contains two selected original HDF5 containers for startup and shutdown with seed S34001, the separately stored decoded moment series, source documentation, and analysis derivatives. The HDF5 containers preserve the original source bytes. Changes in the numerical derivatives comprise channel selection, GTSDF gain and offset decoding, conversion from kN m to N m, CSV serialization, and common coordinate normalization during analysis. The operations share a model and seed. The external manifest links each decoded input to its original container. The source authors' attribution applies to the selected data and their derivatives. Source attribution follows the applicable terms.
 
-## Study implementation and required software
+## Historical lattice tower simulations
 
-Dongfang Electric Wind Power Co., Ltd. and Goldwind Science & Technology Co., Ltd. provided data for the study. The historical lattice tower records retain the source filename, data columns, numerical precision and observation order. The local workstation directory is omitted from the first header line. The geometry routines in analysis/02_code/vendor/+fatigue_geometry are modules from this study.
+Dongfang Electric Wind Power Co., Ltd. and Goldwind Science & Technology Co., Ltd. provided the historical records and authorized redistribution. Permission to redistribute these files does not assign an open licence to the underlying data. Each text file preserves the source filename, numerical precision, column order and sample order. The first line omits the workstation path.
 
-MATLAB R2024b and Signal Processing Toolbox are required commercial dependencies and are not bundled. Python 3 with its standard library supports the independent mathematical verification. Optional figure PDF postprocessing uses pypdf and pypdfium2 installed separately. Install those optional Python libraries through their normal distribution channels and retain their own license terms. Their binaries are not redistributed in this package.
+## Wind-tunnel measurements
 
-The historical simulations are redistributed with permission from the data providers. This permission does not assign an open licence to the underlying historical data. The reviewer repository is https://github.com/persistence2022/9-code-and-data.git. The supplied archives are the reference distribution for the article. The study code will be released under an open source license upon acceptance. Existing third-party terms apply to their respective materials.
+The two NetCDF files in `extensions/wind_data` contain the first test of each of two three-turbine experiments. The [data credits](extensions/wind_data/README.md) identify the original Zenodo datasets and their CC BY 4.0 terms. The [analysis description](extensions/external_validation/README.md) documents the channel selection and handling of missing endpoints.
+
+## Software dependencies
+
+The geometry functions in `analysis/02_code/vendor/+fatigue_geometry` are part of the study code. MATLAB R2024b, Signal Processing Toolbox and the Python packages listed in the [installation and analysis instructions](README.md) are installed separately under their respective licences.

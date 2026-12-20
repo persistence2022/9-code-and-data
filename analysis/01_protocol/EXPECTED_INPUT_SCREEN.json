@@ -1,0 +1,55 @@
+{
+  "RecordsScreened": 440,
+  "RecordsEligible": 417,
+  "GapExcluded": 23,
+  "Rule": "The maximum time step must be strictly less than 3.01 times the median for the primary comparison.",
+  "Reason": "The largest time step in each excluded parent is at least 3.01 times its median time step.",
+  "SupplementaryAction": "Split at each gap. Analyze contiguous segments and retain the parent identifier.",
+  "SourceCounts": [
+    {
+      "Dataset": "external",
+      "Screened": 95,
+      "Eligible": 72
+    },
+    {
+      "Dataset": "external_new_dtu",
+      "Screened": 2,
+      "Eligible": 2
+    },
+    {
+      "Dataset": "historical",
+      "Screened": 342,
+      "Eligible": 342
+    },
+    {
+      "Dataset": "simulation",
+      "Screened": 1,
+      "Eligible": 1
+    }
+  ],
+  "ExcludedRecordIDs": [
+    "BJORKO_0010_000",
+    "BJORKO_0083_000",
+    "BJORKO_0088_000",
+    "BJORKO_0100_000",
+    "BJORKO_0102_000",
+    "BJORKO_0104_000",
+    "BJORKO_0111_000",
+    "BJORKO_0112_000",
+    "BJORKO_0114_000",
+    "BJORKO_0115_000",
+    "BJORKO_0116_000",
+    "BJORKO_0122_000",
+    "BJORKO_0123_000",
+    "BJORKO_0124_000",
+    "BJORKO_0146_000",
+    "BJORKO_0147_000",
+    "BJORKO_0148_000",
+    "BJORKO_0149_000",
+    "BJORKO_0152_000",
+    "BJORKO_0157_000",
+    "BJORKO_0159_000",
+    "BJORKO_0160_000",
+    "BJORKO_0164_000"
+  ]
+}

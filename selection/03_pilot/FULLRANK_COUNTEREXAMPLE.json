@@ -1,0 +1,79 @@
+{
+  "Role": "Full rank ordered counterexample for directional marginal information and continuation.",
+  "MATLABVersion": "24.2.0.2712019 (R2024b)",
+  "A": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "B": [
+    [
+      0,
+      0
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "CommonAppendedSample": [
+    2,
+    0
+  ],
+  "Exponents": [
+    3,
+    5
+  ],
+  "SecondDirectionGain": 3.55,
+  "CenteredRank": 2,
+  "InitialRootMaxDifference64Directions": 4.440892098500626e-16,
+  "ContinuedCandidateObjectivesA": [
+    [
+      46,
+      634
+    ],
+    [
+      44.73887499999999,
+      563.8216721874999
+    ]
+  ],
+  "ContinuedCandidateObjectivesB": [
+    [
+      37,
+      529
+    ],
+    [
+      44.73887499999999,
+      563.8216721874999
+    ]
+  ],
+  "SameArchiveDeterministicMinimaxRegretLowerBound": [
+    0.02741576086956532,
+    0.06176008107740827
+  ],
+  "MeansIdentical": true,
+  "CovarianceIdentical": true,
+  "EndpointsIdentical": true,
+  "ExactScope": "Time reversal gives equality of every directional whole-record range-power objective; numerical 64-angle check corroborates, not proves this universal identity. A deterministic decoder seeing the identical root archive and continuation cannot guarantee 1% regret in both feasible worlds. Randomized expected-regret variants are not covered."
+}

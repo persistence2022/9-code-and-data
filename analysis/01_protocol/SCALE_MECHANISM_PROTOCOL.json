@@ -1,0 +1,74 @@
+{
+  "Role": "exploratory mechanism illustration on a fixed synthetic path already used in analysis diagnostics",
+  "Path": [
+    [
+      0,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      -1,
+      3
+    ],
+    [
+      1,
+      -2
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "AnchorCount": 32,
+  "QueryCount": 64,
+  "Scales": [
+    1e-16,
+    1e-15,
+    1e-14,
+    1e-13,
+    1e-12,
+    1.0000000000000001e-11,
+    1e-10,
+    1e-09,
+    1e-08,
+    1e-07,
+    1e-06,
+    9.999999999999999e-06,
+    0.0001,
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10,
+    100,
+    1000,
+    10000,
+    100000,
+    1000000.0,
+    10000000.0,
+    100000000.0,
+    1000000000.0,
+    10000000000.0,
+    100000000000.0,
+    1000000000000.0,
+    10000000000000.0,
+    100000000000000.0,
+    1000000000000000.0,
+    1e+16
+  ],
+  "Exponents": [
+    3,
+    5
+  ],
+  "SelectedScale": 1e-14,
+  "SelectionReason": "The selected scale gives zero lower bounds with direct geometric tolerances.",
+  "Comparison": "Constant numerical thresholds and scale normalized geometry use the same directions and roots.",
+  "PrimaryMetric": "Maximum absolute scale-restoration discrepancy of lower and upper roots divided by maximum baseline upper root",
+  "Certificate": "Maximum (U^m-L^m)/(U^m+L^m) over all 64 queries; positive upper with zero lower equals one",
+  "DataInterpretation": "Dimensionless deterministic five-point history; scale changes numerical amplitude only",
+  "TimingClaim": false,
+  "InputSHA256": "a0820a2b672ed03bf089b8455c74ac33b4a000d2f5f53b5d568821c5df7ed47b"
+}

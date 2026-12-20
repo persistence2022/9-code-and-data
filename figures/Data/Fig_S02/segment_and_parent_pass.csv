@@ -1,0 +1,13 @@
+Method,K,PassM3,PassM5,PassBoth,Segments,PercentBoth,PassParents,Parents,PercentParents
+anchor_residual,4,0,0,0,101,0.0,0,23,0.0
+anchor_residual,8,0,0,0,101,0.0,0,23,0.0
+anchor_residual,16,3,0,0,101,0.0,0,23,0.0
+anchor_residual,32,42,28,26,101,25.742574257425744,0,23,0.0
+wave_uniform,4,0,0,0,101,0.0,0,23,0.0
+wave_uniform,8,0,0,0,101,0.0,0,23,0.0
+wave_uniform,16,5,5,5,101,4.9504950495049505,0,23,0.0
+wave_uniform,32,45,45,45,101,44.554455445544555,0,23,0.0
+wave_adaptive,4,0,0,0,101,0.0,0,23,0.0
+wave_adaptive,8,0,0,0,101,0.0,0,23,0.0
+wave_adaptive,16,10,10,10,101,9.900990099009901,0,23,0.0
+wave_adaptive,32,51,50,50,101,49.504950495049506,0,23,0.0

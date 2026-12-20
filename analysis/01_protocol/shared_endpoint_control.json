@@ -1,0 +1,389 @@
+{
+  "SourceExposure": "The same sampled histories are used in the complete record analysis and this paired comparison.",
+  "ScientificQuestion": "Does restoring every inter-block connecting edge remove the error caused by independently finalizing block rainflow states?",
+  "Selection": "Original selection selected_records order plus two DTU operations, excluding the unchanged formally registered gap IDs before reading outcomes.",
+  "RecordIDs": [
+    "H0001",
+    "H0019",
+    "H0037",
+    "H0055",
+    "H0073",
+    "H0091",
+    "H0109",
+    "H0127",
+    "H0145",
+    "H0163",
+    "H0169",
+    "H0175",
+    "H0181",
+    "H0187",
+    "H0283",
+    "H0284",
+    "H0285",
+    "H0286",
+    "H0287",
+    "H0288",
+    "H0289",
+    "H0307",
+    "H0325",
+    "BJORKO_0093_000",
+    "BJORKO_0017_000",
+    "BJORKO_0080_000",
+    "BJORKO_0092_000",
+    "OPENFAST_LAND_001",
+    "DTU_DLC31_S34001",
+    "DTU_DLC41_S34001"
+  ],
+  "ExcludedSelectedRecords": [
+    "BJORKO_0083_000",
+    "BJORKO_0152_000"
+  ],
+  "SourceCounts": {
+    "external": 4,
+    "external_new_dtu": 2,
+    "historical": 23,
+    "simulation": 1
+  },
+  "K": 16,
+  "AnchorAngles": [
+    0.0,
+    0.19634954084936207,
+    0.39269908169872414,
+    0.5890486225480862,
+    0.7853981633974483,
+    0.9817477042468103,
+    1.1780972450961724,
+    1.3744467859455345,
+    1.5707963267948966,
+    1.7671458676442586,
+    1.9634954084936207,
+    2.1598449493429825,
+    2.356194490192345,
+    2.552544031041707,
+    2.748893571891069,
+    2.945243112740431
+  ],
+  "Exponents": [
+    3,
+    5
+  ],
+  "WindowSamples": [
+    128,
+    512,
+    2048
+  ],
+  "Normalization": "Use the origin and positive scale of the complete record for every block.",
+  "Methods": [
+    "whole_record",
+    "disjoint_reset",
+    "shared_endpoint_reset"
+  ],
+  "WholeRecord": "MATLAB rainflow on each complete projected chronology, with final half cycles counted once.",
+  "DisjointReset": "Original consecutive blocks start at 1,1+W,... and contain at most W new samples. Rainflow including residual half cycles is independently finalized in each block; block costs are summed.",
+  "SharedEndpointReset": "The first block is unchanged. Every later original block includes the immediately previous endpoint at index start-1, so every original adjacent edge occurs exactly once. Each resulting block is still finalized independently and its cost is summed.",
+  "EdgeAccounting": "Verify total disjoint edge count N-B and shared-endpoint coverage exactly once for all N-1 adjacent edges. This restores connection geometry while preserving the premature-finalization intervention.",
+  "DirectReference": "dtstudy.truth and MATLAB Signal Processing Toolbox rainflow; independent stream-reduction composition check at each fixed direction for an algebraic consistency control.",
+  "Endpoints": [
+    "Worst relative J error across 16 fixed anchors, with denominator max(Jtrue,1e-10*max(Jtrue)) and a realmin guard",
+    "Signed directional errors and un-floored positive-truth relative errors retained",
+    "Critical direction selected as first maximum J among the same 16 unit-gain fixed directions; direct regret 1-Jtrue(selected)/max(Jtrue)",
+    "Raw winner-index changes and changes outside a relative 1e-12 true-winner tie tolerance reported separately",
+    "Actual connecting-edge counts and whole/composed implementation discrepancies"
+  ],
+  "DiagnosticThresholds": {
+    "JRelative": 0.05,
+    "Regret": 0.01,
+    "TruthTieRelative": 1e-12,
+    "CompositionScaledAbsolute": 1e-09
+  },
+  "Interpretation": "Fixed direction cost and candidate diagnostics evaluate the retained directions directly. Shared endpoint residual error identifies the effect of independent residual finalization when every connecting edge is retained.",
+  "Dependence": "Record is the observational unit. Three block sizes and two exponents are repeated configurations. Historical groups, one measured campaign and paired same-model/seed DTU operations remain associated.",
+  "FigureIllustration": {
+    "Values": [
+      0,
+      2,
+      -1,
+      3,
+      1,
+      -2,
+      2,
+      0,
+      1
+    ],
+    "WindowSamples": 3,
+    "Role": "Illustrative constructed sequence"
+  },
+  "Sources": [
+    {
+      "RecordID": "H0001",
+      "Dataset": "historical",
+      "Group": "G001",
+      "SourceRelativePath": "data/numerical/historical/raw/1.2d-8v4_s1.txt",
+      "NumericFileSHA256": "6dacd8b469d919f98127273256264bb7a355aa060fe781252657b200f433bb6f",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0019",
+      "Dataset": "historical",
+      "Group": "G002",
+      "SourceRelativePath": "data/numerical/historical/raw/1.2d-8v6_s2.txt",
+      "NumericFileSHA256": "30cb0b7e2752f6e3cd15ba2ae0d92ab7044a8b3393422e31747113034597f9e7",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0037",
+      "Dataset": "historical",
+      "Group": "G003",
+      "SourceRelativePath": "data/numerical/historical/raw/1.2d-8v8_s3.txt",
+      "NumericFileSHA256": "8b05b0e556a86c90e8b447a278714b6e2a0b4844c32f6a9653f3779b7a7cca44",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0055",
+      "Dataset": "historical",
+      "Group": "G004",
+      "SourceRelativePath": "data/numerical/historical/raw/1.2d-8v10_s4.txt",
+      "NumericFileSHA256": "54cbb7e99399b42a473c1bcb0be1a9ef1265cde29e8efe991af6b3725fd7268a",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0073",
+      "Dataset": "historical",
+      "Group": "G005",
+      "SourceRelativePath": "data/numerical/historical/raw/1.2d-8v12_s5.txt",
+      "NumericFileSHA256": "6a0b6e737bee0049f5e64ca54955ce6560d05482bc90385a1ea75463c09c62bc",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0091",
+      "Dataset": "historical",
+      "Group": "G006",
+      "SourceRelativePath": "data/numerical/historical/raw/1.2d-8v14_s6.txt",
+      "NumericFileSHA256": "9ae6f9438b97b7110bba464955745c173281b471ed1a803f3253a39db39f1a7f",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0109",
+      "Dataset": "historical",
+      "Group": "G007",
+      "SourceRelativePath": "data/numerical/historical/raw/1.2d-8v16_s7.txt",
+      "NumericFileSHA256": "26ea7880069d15a1a044b5799b0f16971a5f75d46ee48957d1f49ba2fe77b92b",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0127",
+      "Dataset": "historical",
+      "Group": "G008",
+      "SourceRelativePath": "data/numerical/historical/raw/1.2d-8v18_s8.txt",
+      "NumericFileSHA256": "a8580501851532684a1c5dbeff2939f28ba3675a25b9c28e347c17f1376dc482",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0145",
+      "Dataset": "historical",
+      "Group": "G009",
+      "SourceRelativePath": "data/numerical/historical/raw/1.2d-8v20_s9.txt",
+      "NumericFileSHA256": "00f2c25f5ca51733f86bcd9254bfb5ec2d8e70e23112e79b96d780a9494f9b0d",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0163",
+      "Dataset": "historical",
+      "Group": "G010",
+      "SourceRelativePath": "data/numerical/historical/raw/2.4Ad0v10_s702.txt",
+      "NumericFileSHA256": "ba5567c99a8a6f6b1c205ef8a63ffef2fc32697f5e91a23f60756278d85d2ee4",
+      "Samples": 1201,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0169",
+      "Dataset": "historical",
+      "Group": "G011",
+      "SourceRelativePath": "data/numerical/historical/raw/2.4Ad0v12_s703.txt",
+      "NumericFileSHA256": "cc518e07dea676c933d3314c93e532c225c8f02360aa9acb0b181a4df1dff346",
+      "Samples": 1201,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0175",
+      "Dataset": "historical",
+      "Group": "G012",
+      "SourceRelativePath": "data/numerical/historical/raw/2.4Ad0v14_s704.txt",
+      "NumericFileSHA256": "b97599ba62b9c46a16a95589d485756c7422e806dfe253e72b10651bc4d6aa19",
+      "Samples": 1201,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0181",
+      "Dataset": "historical",
+      "Group": "G013",
+      "SourceRelativePath": "data/numerical/historical/raw/2.4Ad0v16_s705.txt",
+      "NumericFileSHA256": "fc9e7b5e77c65e0f7b44798d859507a9a1971f6997d441a5fc3b9070b1b8f140",
+      "Samples": 1201,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0187",
+      "Dataset": "historical",
+      "Group": "G014",
+      "SourceRelativePath": "data/numerical/historical/raw/2.4Ad0v20_s706.txt",
+      "NumericFileSHA256": "c415581606941cb102aa735e99ba9a824eec8d013e91177b6dc979d386565ea4",
+      "Samples": 1201,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0283",
+      "Dataset": "historical",
+      "Group": "G015",
+      "SourceRelativePath": "data/numerical/historical/raw/3.1d0v3.txt",
+      "NumericFileSHA256": "c48e57659dbb2bfbd679c8275613cbf35326890b000e17a8a255a978b68248d2",
+      "Samples": 6001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0284",
+      "Dataset": "historical",
+      "Group": "G016",
+      "SourceRelativePath": "data/numerical/historical/raw/3.1d0v12.txt",
+      "NumericFileSHA256": "edc8d6f63ae77933ee439578467217fc7a1d8f4fea189ca0018aedcb0dfa3a77",
+      "Samples": 6001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0285",
+      "Dataset": "historical",
+      "Group": "G017",
+      "SourceRelativePath": "data/numerical/historical/raw/3.1d0v20.txt",
+      "NumericFileSHA256": "ee3aff9bb53c96b7d1b668f565f25a2fe30616c2a1d0cadeea2d5fbad9ace80c",
+      "Samples": 6001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0286",
+      "Dataset": "historical",
+      "Group": "G018",
+      "SourceRelativePath": "data/numerical/historical/raw/4.1d0v3.txt",
+      "NumericFileSHA256": "ae676bfafb8bf4976cd7a19afb1ec5898fcba08e857f8d4387cfe4d410c328dd",
+      "Samples": 2001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0287",
+      "Dataset": "historical",
+      "Group": "G019",
+      "SourceRelativePath": "data/numerical/historical/raw/4.1d0v12.txt",
+      "NumericFileSHA256": "59df332b4f9f572f439dced897d0efb3a8683e4d87d29d798b13764d267f8820",
+      "Samples": 2001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0288",
+      "Dataset": "historical",
+      "Group": "G020",
+      "SourceRelativePath": "data/numerical/historical/raw/4.1d0v20.txt",
+      "NumericFileSHA256": "20b3f9e2b66015ee9affd62064ad6f9459f9515f5c1c35ebc53a3d869fdd530a",
+      "Samples": 2001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0289",
+      "Dataset": "historical",
+      "Group": "G021",
+      "SourceRelativePath": "data/numerical/historical/raw/6.4d-8v2_s896.txt",
+      "NumericFileSHA256": "0fa563582f6ae05b0cc3d07d6534f9c97076831e9341ca0238002026cbd7b247",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0307",
+      "Dataset": "historical",
+      "Group": "G022",
+      "SourceRelativePath": "data/numerical/historical/raw/6.4d-8v22_s10.txt",
+      "NumericFileSHA256": "b3b4d60cfaec2a4fcfc6a69a39557e7d148707526f4c808c7ba3074a8c1f439c",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "H0325",
+      "Dataset": "historical",
+      "Group": "G023",
+      "SourceRelativePath": "data/numerical/historical/raw/6.4d-8v24_s11.txt",
+      "NumericFileSHA256": "14808fb95e67d1806eb6c98aca4d54615d6b90818ac3d0c727656bdfa3ce05b0",
+      "Samples": 12001,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "BJORKO_0093_000",
+      "Dataset": "external",
+      "Group": "Bjorko_single_turbine",
+      "SourceRelativePath": "data/numerical/external/windows/BJORKO_0093_000.csv",
+      "NumericFileSHA256": "0abf42093d35696639e1e1a4f6a3f6fe8f2944a992fab21e9aa11686489535cc",
+      "Samples": 15277,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "BJORKO_0017_000",
+      "Dataset": "external",
+      "Group": "Bjorko_single_turbine",
+      "SourceRelativePath": "data/numerical/external/windows/BJORKO_0017_000.csv",
+      "NumericFileSHA256": "1848a3ac0094a5e2b3a5ea70df2647f3cdbce00c7c662372933d65373f9d1ce8",
+      "Samples": 13546,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "BJORKO_0080_000",
+      "Dataset": "external",
+      "Group": "Bjorko_single_turbine",
+      "SourceRelativePath": "data/numerical/external/windows/BJORKO_0080_000.csv",
+      "NumericFileSHA256": "c35e6cf7699e2ffff01a07880e063ce963ba8c8dc11248df7de17181fdba9406",
+      "Samples": 12780,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "BJORKO_0092_000",
+      "Dataset": "external",
+      "Group": "Bjorko_single_turbine",
+      "SourceRelativePath": "data/numerical/external/windows/BJORKO_0092_000.csv",
+      "NumericFileSHA256": "0c2c4eb09987ab9a93eeeb868d780494774a14c322952b2a3d211fe22f6073ee",
+      "Samples": 10052,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "OPENFAST_LAND_001",
+      "Dataset": "simulation",
+      "Group": "OpenFAST_5MW_Land_single_run",
+      "SourceRelativePath": "data/numerical/simulation/OpenFAST_5MW_Land.csv",
+      "NumericFileSHA256": "c471309ea6757f71124c5ed0403603463b4ad64432347a20f8ae1d7c576faa2c",
+      "Samples": 9601,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "DTU_DLC31_S34001",
+      "Dataset": "external_new_dtu",
+      "Group": "DTU_IEA15MW_S34001_paired_operations",
+      "SourceRelativePath": "analysis/00_data/external_numeric/DTU_DLC31_S34001.csv",
+      "NumericFileSHA256": "d56f4b0e8c88bf051a42fba32cd3e42278eb1566b36f24e7f4d8d584b70b79b3",
+      "Samples": 60000,
+      "AnalysisRole": "reanalysis_exposed"
+    },
+    {
+      "RecordID": "DTU_DLC41_S34001",
+      "Dataset": "external_new_dtu",
+      "Group": "DTU_IEA15MW_S34001_paired_operations",
+      "SourceRelativePath": "analysis/00_data/external_numeric/DTU_DLC41_S34001.csv",
+      "NumericFileSHA256": "31edd34f3c9fd5a9e69b4239e155e7770183a05f20cb4dfdab3a120e8be15fa4",
+      "Samples": 60000,
+      "AnalysisRole": "reanalysis_exposed"
+    }
+  ],
+  "AnalysisID": "SHARED_ENDPOINT_CONTROL"
+}

@@ -1,0 +1,40 @@
+{
+  "Python": "3.12.16 (main, Dec  8 2026, 22:33:02) [MSC v.1944 64 bit (AMD64)]",
+  "NumPy": "2.3.5",
+  "System": "Windows-11-10.0.26200-SP0",
+  "Processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "Clock": "namespace(implementation='QueryPerformanceCounter()', monotonic=True, adjustable=False, resolution=1e-07)",
+  "Orders": [
+    [
+      "anchor",
+      "quant14",
+      "raw"
+    ],
+    [
+      "anchor",
+      "raw",
+      "quant14"
+    ],
+    [
+      "quant14",
+      "anchor",
+      "raw"
+    ],
+    [
+      "quant14",
+      "raw",
+      "anchor"
+    ],
+    [
+      "raw",
+      "anchor",
+      "quant14"
+    ],
+    [
+      "raw",
+      "quant14",
+      "anchor"
+    ]
+  ],
+  "QuantCrossCheck": true
+}
