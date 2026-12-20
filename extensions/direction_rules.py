@@ -120,6 +120,58 @@ def generate(root):
                            quant14_bytes=int(quant[14][rid]["quant_bytes"]), **data_row)
 
 
+def storage_policies(root, records, output):
+    """Choose by bounds and serialized size on the prescribed primary grids."""
+    folder = root / "extensions/results"
+    tables = {b: {r["id"]: r for r in read(folder / f"quant{b}.csv")} for b in (12, 14)}
+    candidates = {
+        "decision_vs14": ("Q14", "A16"),
+        "decision_vs12": ("Q12", "A16"),
+        "joint": ("Q12", "Q14", "A16", "A32"),
+    }
+    details = []
+    primary = {(a["record"], a["K"]): a for a in records if a["grid"] == "primary16"}
+    for rid in tables[14]:
+        original = root / rain.FORMAL / "records" / rid / "query_metrics.csv"
+        costs = read(original)
+        item = {"record": rid}
+        for k in (16, 32):
+            a = primary[rid, k]
+            predictions = [r for r in costs if r["Method"] == "anchor_residual"
+                           and int(r["K"]) == k and r["WindowSamples"] == "512"]
+            assert len(predictions) == 160
+            selected = [r for m in ("3", "5")
+                        for r in [v for v in predictions if v["Exponent"] == m][:64]]
+            assert len(selected) == 128
+            item[f"A{k}_cost_bound"] = max(float(r["Certificate"]) for r in selected)
+            item[f"A{k}_regret_bound"] = a["cert_bound"]
+            item[f"A{k}_bytes"] = a["anchor_bytes"]
+        for b in (12, 14):
+            a = tables[b][rid]
+            item[f"Q{b}_cost_bound"] = max(float(a[f"cert_error{m}"]) for m in (3, 5))
+            item[f"Q{b}_regret_bound"] = max(float(a[f"regret_bound{m}"]) for m in (3, 5))
+            item[f"Q{b}_bytes"] = int(a["quant_bytes"])
+        for task, options in candidates.items():
+            eligible = [fmt for fmt in options if item[fmt+"_regret_bound"] <= 0.01
+                        and (task != "joint" or item[fmt+"_cost_bound"] <= 0.05)]
+            assert eligible
+            chosen = min(eligible, key=lambda fmt: item[fmt+"_bytes"])
+            item[task+"_choice"] = chosen
+            item[task+"_bytes"] = item[chosen+"_bytes"]
+        details.append(item)
+    assert len(details) == 417
+    write(output / "file_choices.csv", details)
+    summary = []
+    for task, reference in (("decision_vs14", "Q14"), ("decision_vs12", "Q12"), ("joint", "Q14")):
+        baseline = sum(r[reference+"_bytes"] for r in details)
+        total = sum(r[task+"_bytes"] for r in details)
+        counts = {fmt: sum(r[task+"_choice"] == fmt for r in details)
+                  for fmt in ("A16", "A32", "Q12", "Q14")}
+        summary.append(dict(task=task, reference=reference, reference_bytes=baseline,
+                            selected_bytes=total, saving_pct=100*(1-total/baseline), **counts))
+    write(output / "file_summary.csv", summary)
+
+
 def run(root, output):
     out = list(generate(root))
     summary, storage = [], []
@@ -148,6 +200,7 @@ def run(root, output):
     write(output / "choices.csv", out)
     write(output / "comparison_summary.csv", summary)
     write(output / "storage.csv", storage)
+    storage_policies(root, out, output)
 
 
 if __name__ == "__main__":
