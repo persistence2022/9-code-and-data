@@ -91,3 +91,21 @@ The first calculation uses the 417 histories in `results/decision_analysis.csv`,
 - `timings.csv` and `timing_summary.csv` stratify the in-memory measurements by the two decision bounds and by both joint tests. At 512 samples per block the decision subset contains 30 histories. Five meet both the 1% decision and 5% cost bounds with both formats.
 
 The second command times six calls per format, length and history. It measures the time from reading the archive to returning the choice and bound at each power. See [timing methods](WARM_QUERIES.md). The corresponding published tables are in `results/archive_comparisons` and `results/file_decisions`. Times depend on the computer and its workload. The reported pass counts use the numerical bounds, independently of timing.
+
+## Four rules for the same archive
+
+From the extensions directory, run the following commands in order with assertions enabled. Use a new destination for the first command and the same destination for the second.
+
+~~~text
+python direction_rules.py .. run/direction_rules
+python direct_counts.py .. run/direction_rules
+~~~
+
+The first command reads the anchor streams for 512 new samples per block, composes their residuals, interpolates the cost roots and uses the stored cost intervals for every choice. It reads quantized file sizes from quant12.csv and quant14.csv in results. The second command computes three-point rainflow counts from the paired samples at all 80 query directions and 32 anchor directions. It reuses the interval endpoints when evaluating the harmonic and minimum-bound rules.
+
+Reference tables are in results/direction_rules.
+
+- choices.csv gives the one-based indices at powers 3 and 5 and the larger of the two realized regrets and of the two bounds as fractions. The linear and quad rules maximize interpolated roots, harmonic maximizes the harmonic mean of the cost endpoints, and cert minimizes the regret bound. Indices refer to the order within each grid. primary16 contains the 16 decision directions. common64 uses all 64 prediction directions. offset0 through offset3 take every fourth prediction direction starting at the indicated zero-based index. gain_cos_1pct multiplies the primary response at angle θ by 1 + 0.01 cos(2θ) before taking powers.
+- comparison_summary.csv reports the numbers attaining the maximum at both powers within a relative tolerance of 1e-12, falling within 1% by direct count and meeting the 1% bound. Columns ending in _pct are percentages.
+- storage.csv counts primary decisions meeting the 1% bound under cert and the subsets also requiring strictly fewer file bytes than the 12-bit and 14-bit formats.
+- direct_counts.csv gives the maximum relative discrepancy over 80 directions and two powers per history and the realized regrets for the two full candidate grids at each anchor count. The same direct counts serve both anchor counts.

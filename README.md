@@ -114,3 +114,7 @@ The first command computes the performance of both archive methods for each of t
 The [paired comparisons](extensions/README.md#archive-size-and-candidate-choice) reproduce the fixed and shared direction controls, compare 32 anchors with 14-bit quantization at three block lengths and stratify query times by the accuracy requirements. At 512 samples per block the 14-bit format was smaller for all 417 histories. At 2,048 samples per block the anchor format was smaller on all 30 histories in the block-length comparison. Both methods met the decision target on these 30 histories at each length. The joint test also requires the cost bound.
 
 The [timing protocols](extensions/WARM_QUERIES.md) distinguish queries on decoded data from reading local files and selecting directions. Reference results are in `extensions/results/archive_comparisons` and `extensions/results/file_decisions`.
+
+## Comparing selection rules
+
+The [four selection rules](extensions/README.md#four-rules-for-the-same-archive) use the same stored information at each anchor count. The comparison separates the loss measured by direct counting from the bound available at selection time. For 16 anchors and 16 candidates, 412 of 417 histories met the 1% decision bound at both powers. Of these, 399 used fewer bytes than the 14-bit archive. All files in this comparison use 512 new samples per block.

@@ -1,0 +1,11 @@
+K,dataset,records,pass_decision,pass_smaller12,pass_smaller14
+16,all,417,412,300,399
+16,historical,342,342,278,341
+16,external,72,67,19,55
+16,simulation,1,1,1,1
+16,external_new_dtu,2,2,2,2
+32,all,417,417,0,0
+32,historical,342,342,0,0
+32,external,72,72,0,0
+32,simulation,1,1,0,0
+32,external_new_dtu,2,2,0,0
