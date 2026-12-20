@@ -56,3 +56,11 @@ The 30-history results are in `results/warm`.
 - `warm_environment.json` records the software versions, clock and method orders.
 
 The file `results/warm/warm_outcomes.csv` gives the raw and anchor numerical differences, joint outcomes, worst cost bounds and worst regret bounds for each of the 30 histories.
+
+## Timing selection from local files
+
+From the extensions directory run `python file_decisions.py .. run/file_decisions` with a fresh destination. The script uses the same 30 complete records as the in-memory comparison. The order of block lengths rotates across records. At each length the two binary files are prepared before timing. One warm-up per format allows the operating system to cache the files. Each format runs first three times and second three times in alternating order.
+
+A call opens and reads one file, decodes it, forms the 16 candidate intervals and returns the index minimizing the regret bound and the corresponding bound at each power. Preparation, reference counts and checks of the returned values occur outside the timed interval. The in-memory protocol ends before selection and uses decoded inputs.
+
+The file `times.csv` contains 1,080 elapsed times in nanoseconds. In `paired.csv`, times are six-call medians in milliseconds. Each ratio uses the two medians on the same history. In `summary.csv`, quartiles use linear interpolation between ordered history ratios. The environment is recorded in `environment.json`.

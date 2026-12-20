@@ -74,3 +74,20 @@ The first command writes `summary.csv` and `by_power.csv`. Reference values are 
 
 
 All unmarked ratios, errors and bounds are fractions. The primary criteria require a 5% cost bound over 64 directions and a 1% regret bound over 16 candidates at both powers. Each power has its own choice unless a shared choice is explicitly evaluated. A history contributes once to each pass count. Directional checks, time repetitions and multiple turbines within one run are associated observations. Binary64 agreement is an empirical numerical check. The bounds in real arithmetic do not certify rounding error.
+
+## Archive size and candidate choice
+
+Run these commands in the extensions directory with the dependencies listed above. Give each command a new output directory and leave assertions enabled.
+
+```text
+python archive_comparisons.py .. run/archive_comparisons
+python file_decisions.py .. run/file_decisions
+```
+
+The first calculation uses the 417 histories in `results/decision_analysis.csv`, the per-record query costs and intervals, the 30 paired histories in `results/warm/warm_outcomes.csv` and the corresponding primary archive streams. It reads the paired source data, packs and decodes each 14-bit stream and compares the selected choices and storage requirements. The 30 histories are the same at each block length.
+
+- `directions.csv` and `direction_summary.csv` compare the 16 fixed choices, a single choice per history for both powers, and separate choices. R1 through R16 report the larger realized regret over powers 3 and 5. The first candidate has the largest pooled count within 1% at both powers. The shared choice minimizes the larger bound. The oracle uses direct costs.
+- `blocks.csv` and `block_summary.csv` compare 128, 512 and 2,048 new samples per block. File sizes include a 64-byte header. For a block of n pairs and r residual values across the 32 anchors, the anchor stream uses 928 + 8r bytes and the 14-bit stream uses 56 + ceil(7n/2) bytes. The `smaller_blocks` column counts individual blocks using fewer bytes for anchors. The file comparison sums all blocks, including the final partial block.
+- `timings.csv` and `timing_summary.csv` stratify the in-memory measurements by the two decision bounds and by both joint tests. At 512 samples per block the decision subset contains 30 histories. Five meet both the 1% decision and 5% cost bounds with both formats.
+
+The second command times six calls per format, length and history. It measures the time from reading the archive to returning the choice and bound at each power. See [timing methods](WARM_QUERIES.md). The corresponding published tables are in `results/archive_comparisons` and `results/file_decisions`. Times depend on the computer and its workload. The reported pass counts use the numerical bounds, independently of timing.

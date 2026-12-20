@@ -1,0 +1,6 @@
+dataset,records,first_max_both,first_regret3_pass,first_regret5_pass,shared_bound_pass,shared_regret_pass,shared_oracle_pass,separate_bound_pass,separate_regret_pass,R1_pass,R2_pass,R3_pass,R4_pass,R5_pass,R6_pass,R7_pass,R8_pass,R9_pass,R10_pass,R11_pass,R12_pass,R13_pass,R14_pass,R15_pass,R16_pass
+all,417,323,366,335,382,386,386,417,417,335,16,1,2,0,0,0,2,1,1,5,2,6,2,0,23
+external,72,15,32,16,41,43,43,72,72,16,2,1,2,0,0,0,0,0,1,5,2,6,2,0,7
+external_new_dtu,2,1,1,1,2,2,2,2,2,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0
+historical,342,307,333,318,338,340,340,342,342,318,14,0,0,0,0,0,0,0,0,0,0,0,0,0,16
+simulation,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0

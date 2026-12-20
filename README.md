@@ -108,3 +108,9 @@ python external_queries.py wind_data run/wind_timing
 ```
 
 The first command computes the performance of both archive methods for each of three turbines in two runs. The second measures query times on the same six histories. See the [data credits](extensions/wind_data/README.md), [screening rules](extensions/external_validation/README.md) and [timing protocol](extensions/WARM_QUERIES.md).
+
+## Choosing an archive and a response
+
+The [paired comparisons](extensions/README.md#archive-size-and-candidate-choice) reproduce the fixed and shared direction controls, compare 32 anchors with 14-bit quantization at three block lengths and stratify query times by the accuracy requirements. At 512 samples per block the 14-bit format was smaller for all 417 histories. At 2,048 samples per block the anchor format was smaller on all 30 histories in the block-length comparison. Both methods met the decision target on these 30 histories at each length. The joint test also requires the cost bound.
+
+The [timing protocols](extensions/WARM_QUERIES.md) distinguish queries on decoded data from reading local files and selecting directions. Reference results are in `extensions/results/archive_comparisons` and `extensions/results/file_decisions`.
