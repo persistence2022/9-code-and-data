@@ -1,0 +1,1618 @@
+IEA-15MW-R WT-Monopile HA WC2 Response Database
+Mads Greve Pedersena,b, Jennifer Rinker c, Isaac Farreras Alcoverb, and Jan Høgsberg a
+a Department of Civil and Mechanical Engineering, Technical University of Denmark
+Koppels All´ e, building 404, DK-2800 Kongens Lyngby, Denmark
+email: madg@dtu.dk, ORCID: 0000-0003-1061-8923
+email: jahog@dtu.dk, ORCID: 0000-0002-1098-3245
+b COWI A/S
+Parallelvej 2, DK-2800 Kongens Lyngby, Denmark
+email: mgpe@cowi.com
+email: ifal@cowi.com
+c Department of Wind and Energy Systems, Technical University of Denmark
+Koppels All´ e, building 403, DK-2800 Kongens Lyngby, Denmark
+email: rink@dtu.dk, ORCID: 0000-0002-1122-1891
+May 5, 2025
+1
+Contents
+1 Introduction 3
+2 Case specification 4
+2.1 Wind turbine . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+2.2 Site specification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+2.3 Sensor setup . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+3 Load cases 10
+4 File structure 16
+4.1 Result files (.hdf5) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+4.2 Model files (.htc) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+4.3 Input files (.inp) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+4.4 Python scripts (.py) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+Appendices 26
+A Coordinate system IEA 15-MW RWT 26
+B Channels 27
+2
+1 Introduction
+The present document serves as documentation for the IEA-15MW-RWT-Monopile HAWC2
+Response Database, [1]. The purpose of the database is to provide open access to realistic
+wind turbine response data that researchers across different institutions can use freely for
+whatever purpose they see fit.
+The report is structured in three main sections dealing with:
+• Specification of the considered case in Section 2
+• Description of the load cases considered for the simulations performed in Section 3
+• Description of the file structure of the database in Section 4
+The simulations contained in theIEA-15MW-RWT-Monopile HAWC2 Response Databaseare
+performed using HAWC2 version 13.1.0.
+The HAWC2 simulations and post-processing are conducted using the Sophia HPC Cluster
+at the Technical University of Denmark, DOI: 10.57940/FAFC-6M81, and the authors of the
+present document gratefully acknowledge the computational and data resources provided.
+The database is available for download at:
+https://data.dtu.dk/articles/dataset/IEA-15MW-RWT_HAWC2-Monopile_Response_D
+atabase/24460090
+Please cite this work if you use or refer to any parts of this database:
+Mads Greve Pedersen, Jennifer Rinker, Jan Høgsberg, and Isaac Alcover Farreras. IEA-
+15MW-RWT HAWC2-Monopile Response Database, 2025. https://doi.org/10.11583/DTU.24460090.v3
+3
+2 Case specification
+In the following sections, the case used for establishing theIEA-15MW-RWT-Monopile HAWC2
+Response Database is presented.
+2.1 Wind turbine
+The wind turbine considered in the IEA-15MW-RWT-Monopile HAWC2 Response Database
+is the IEA 15-MW Reference Wind Turbine (RWT) with monopile foundation, described
+in [2]. The model is available on GitHub for HAWC2 and OpenFAST [3].
+Figure 2.1: The IEA Wind 15-MW Reference Wind Turbine, [2].
+4
+The IEA 15 MW RWT is presented in Figure 2.1. It has a rotor diameter of 240 m and a
+hub height of 150 m above mean sea level. The wind turbine’s support structure consists of
+a 129.6 m steel tower with an outer diameter varying between 10 m at the tower bottom and
+6.5 m at the tower top, a 15 m Transition Piece (TP), and a 75 m Monopile (MP) with an
+embedment depth of 45 m. Both the TP and the MP have a constant outer diameter of 10 m.
+2.2 Site specification
+For the IEA-15MW-RWT-Monopile HAWC2 Response Database it has been chosen to con-
+sider the site location of the Energinet Eltransmission A/S project Energy Islands North Sea
+(EINS). A metocean assessment, based on the Climate Forecast System Reanalysis (CFSR) of
+the site, has been conducted by DHI. The results of the assessment are presented in [4], which
+concerns the establishment of metocean models and comparison with measured data; [5],
+which concerns the metocean data analysis for the Energy Island; and [6], which concerns the
+metocean data analysis for the Offshore Wind Farm (OWF) development area. The metocean
+input described in the present section is obtained from [4] and [6], specifically using data from
+the analysis point OWF-3.
+The site for the EINS is located in the Eastern North Sea, as presented in Figure 2.2. The
+water depth at the site is between 25 and 50 m [4] and thus, it is assessed that the site is well
+suited for the IEA 15 MW RWT with a monopile foundation, for which a water depth of 30 m
+is assumed.
+Figure 2.2: The location of the Energy Island North Sea (red), and related offshore wind farm
+development area (dark blue), [6].
+The EINS project site is located in an area with weak tides, and for the analysis point OWF-3,
+the tidal envelope is 0.65 m with the Lowest Astronomical Tide (LAT) being −0.30 m and the
+5
+Highest Astronomical Tide (HAT) being +0 .35 m.
+In [4] it is suggested that a power profile is used for the wind shear for both normal and
+extreme wind conditions for conversion from 10-30 m height. It is suggested to use a wind
+profile with α = 0.08 for normal wind speeds and α = 0.10 for extreme wind speeds. In the
+present work, extreme wind speeds are not considered and thus, only the normal wind profile
+with α = 0.08 is used. It is assumed that the suggested wind profile is valid for wind speed
+conversion along the full height of the IEA 15 MW RWT.
+No site-specific turbulence information is given in the metocean assessment presented in [4]-
+[6], although [4] suggests different turbulence models from the literature. In the present
+database, the Normal Turbulence Model (NTM) for wind turbine class 1B is used, see IEC
+61400-1:2019 [7]. The turbulent wind is modelled using the Mann turbulence model and the
+turbulence generator linked with HAWC2, as described in [8].
+In [6], the normal- and extreme wave conditions for the OWF-3 are presented. In the present
+work, only the Normal Sea State (NSS) is considered and thus, only the parameters for normal
+wave conditions are included in the present section. The significant wave height Hm0 and the
+wave period Tp for the analysis point OWF-3 are presented by scatter diagrams in Figures
+2.3 and 2.4. In the present work a manual assessment of the 50% quantiles of Hm0 and Tp
+has been used for Vhub ≤ 25 m/s, while the expressions:
+Hm0 50% = 0 .068 W S1.492
+10 and Tp 50% = 4 .486 H 0.52
+m0
+are used to extrapolate for Vhub > 25 m/s. For the IEA-15MW-RWT-Monopile HAWC2
+Response Database, the wave field is modelled using the Pierson-Moskovitz wave spectrum,
+for which the input values are the significant wave height Hs and Tp. It is assumed that
+the value Hm0 ≈ Hs, whereby Hm0 has been used as input parameter for Hs. The input
+parameters used in the present case are available in the file WaveTable.xlsx, located as
+specified in Figure 4.1.
+In [6], the wind-wave misalignment for the analysis point OWF-3 has also been assessed. It
+is concluded that the wind and waves are generally well aligned because higher waves in the
+North Sea are produced by local wind. The misalignment of wind and waves at OWF-3 is
+most frequently between ±22.5◦.
+Table 2.1: Summary of input from metocean assessment.
+Parameter Description
+Sea level Envelope of 0 .65 m with the LAT being −0.30 m the HAT
+being +0.35.
+Normal wind profile Power profile with α = 0 .08.
+Normal turbulence model From [7], wind turbine class 1B - Modelled using the Mann
+turbulence model implemented in the HAWC2-linked
+turbulence generator, [8].
+Normal sea state Pierson-Moskowitz spectrum with Hs and Tp based on
+Figures 2.3 and 2.4, and available in WaveTable.xlsx.
+Wind-wave misalignment Well-aligned, most frequently between ±22.5◦
+6
+The metocean parameters discussed above and used for the simulation for the IEA-15MW-
+RWT-Monopile HAWC2 Response Database are summarised in Table 2.1.
+Figure 2.3: Scatter diagram of wind speed at 10 m height W S10, vs significant wave height
+Hm0 at OWF-3, [6].
+7
+Figure 2.4: Scatter diagram of significant wave height Hm0 vs wave period Tp at OWF-3, [6].
+8
+2.3 Sensor setup
+For the IEA-15MW-RWT-Monopile HAWC2 Response Database, a fictitious monitoring sys-
+tem has been defined. The monitoring system consists of 64 stations, out of which 63 sta-
+tions contain information used for monitoring the structural response of the blades, tower,
+and monopile, while a single station contains operational and environmental information.
+The timestep used in the simulation is ∆ t = 0 .01 s equivalent to a scanning frequency of
+fs = 100 Hz for the fictitious monitoring system.
+Figure 2.5: Overview of the spatial distribution of stations containing information about the
+structural performance of the IEA 15 MW RWT.
+Each of the 63 stations for structural performance monitoring contains 12 channels or sen-
+sors with structural response time series data, including acceleration, position and internal
+moments and forces in the global or local x, y, and z directions. Additionally, each of the 52
+stations for structural performance monitoring in the tower and monopile contains 4 channels-
+or sensors with rotations defined in the quaternions q0, q1, q2 and q3. The naming conven-
+tion and content of each channel are explained in Table 4.3, while an overview of the spatial
+channel distribution is presented in Figure 2.5. The single station containing the operational
+and environmental information is not associated with a physical location. An overview of the
+22 channels contained in this station is given in Table 4.2. A list of all channels can be found
+in Appendix B or the file channels.xlsx, located as shown in Figure 4.1.
+9
+3 Load cases
+In the present section, the load cases simulated and included in the IEA-15MW-RWT-
+Monopile HAWC2 Response Database are explained. The load cases are based on IEC 61400-
+3-1:2019 [9] and the implementation described in [10]. For cases where discrepancies occur
+between [9] and [10] the former is followed. However, the technical report [10] is referred to
+for values not provided in Section 2.2 and specifically for modelling of faults.
+In the load case specification, the following abbreviations are used
+NWP - Normal Wind Profile
+NTM - Normal Turbulence Model
+LAT - Lowest Astronomical Tide
+MSL - Mean Sea Level
+HAT - Highest Astronomical Tide
+NSS - Normal Sea State
+DLC 1.2 - Simulation of power production in normal conditions
+The simulation is conducted for wind speeds in bins of 2 m/s with the center wind speeds
+defined in Table 3.1, thus covering the entire operating range of the IEA 15 MW RWT from
+the cut-in wind speed Vin = 3 m/s to the cut-out wind speed Vout = 25 m/s. The simulation
+is performed for three yaw errors of 0 ◦ and ± 10◦. The wind field is defined using the NTM
+for wind turbine class 1B [7] and an NWP model with α = 0 .08, as described in Section 2.2.
+The sea state is simulated for three different tidal levels—LAT, MSL, and HAT—at the NSS
+discussed in detail in Section 2.2. The wave field is modelled stochastically using the Pierson-
+Moskowitz wave spectrum. Three wave directions of 0 ◦ and ± 10◦, defined relative to the
+wind direction, are considered.
+For each definition of the wind- and wave field, i.e. for each wind speed, yaw error, and
+wave direction, six simulations are conducted using different input seeds for the turbulence
+generator and the Pierson-Moskowitz wave spectrum. The seeding specified above deviates
+from the definition in [10]. The alternative seeding has been chosen because it increases the
+number of different seeds used in the simulations and consequently adds robustness. The
+simulation setup is summarised in Table 3.1.
+10
+Table 3.1: Simulation setup for DLC 1.2.
+Simulation setup Unit Comment
+Simulation time 600 [s] Actual simulation time is 700 s, as
+100 s transient response is removed.
+Wind speed [4:2:24] [m/s] In bins of 2 m/s with center wind
+speed defined.
+Yaw error -10, 0, 10 [deg]
+Turbulence NTM [-] Mann turbulence: 6 seeds per wind
+speed, yaw error and wave direction.
+Wind shear NWP [-] Power law model with α = 0.08.
+Seastate NSS [-] Hs and Tp according to Section 2.2.
+Sealevel −0.30, 0, +0 .35 [m] LAT, MSL, HAT.
+Wave direction -22.5, 0, 22.5 [deg] Relative to wind direction.
+Wave field Stochastic [-] Pierson-Moskowitz wave spectrum:
+6 seeds per wind speed, yaw error,
+and wave direction.
+Operational condition Normal [-]
+Total number of
+simulations
+1782 [-]
+DLC 2.4 - Simulation of power production with large yaw errors in normal
+conditions
+The simulation is conducted for wind speeds in bins of 2 m/s with the center wind speeds
+defined in Table 3.2, thus covering the entire operating range of the IEA 15 MW RWT from
+the cut-in wind speed Vin = 3 m/s to the cut-out wind speed Vout = 25 m/s. The simulation
+is performed for two yaw errors of ± 20◦. The wind field is defined using the NTM for wind
+turbine class 1B [7] and an NWP model with α = 0 .08, as described in Section 2.2.
+The sea state is simulated for MSL at the NSS. The parameters of the NSS are discussed in
+detail in Section 2.2. The wave field is modelled stochastically using the Pierson-Moskowitz
+wave spectrum without wind-wave misalignment.
+For each definition of the wind- and wave field, i.e. for each wind speed, yaw error, and
+wave direction, six simulations are conducted using different input seeds for the turbulence
+generator and the Pierson-Moskowitz wave spectrum. The seeding specified above deviates
+from the definition in [10]. The alternative seeding has been chosen because it increases the
+number of different seeds used in the simulations and consequently adds robustness. The
+simulation setup is summarised in Table 3.2.
+11
+Table 3.2: Simulation setup for DLC 2.4.
+Simulation setup Unit Comment
+Simulation time 600 [s] Actual simulation time is 700 s, as
+100 s transient response is removed.
+Wind speed [4:2:24] [m/s] In bins of 2 m/s with center wind
+speed defined.
+Yaw error -20, 20 [deg]
+Turbulence NTM [-] Mann turbulence: 6 seeds per wind
+speed, yaw error and wave direction.
+Wind shear NWP [-] Power law model with α = 0.08.
+Seastate NSS [-] Hs and Tp according to Section 2.2.
+Sealevel 0 [m] MSL.
+Wave direction 0 [deg] Relative to wind direction.
+Wave field Stochastic [-] Pierson-Moskowitz wave spectrum:
+6 seeds per wind speed, yaw error,
+and wave direction.
+Operational condition Large yaw error [-]
+Total number of
+simulations
+132 [-]
+DLC 3.1 - Simulation of start-up in normal conditions
+The simulation is conducted with three different wind speeds: the cut-in wind speed Vin =
+3 m/s, the rated wind speed Vr = 10.69 m/s, and the cut-out wind speed Vout = 25 m/s. The
+wind field is defined using the NTM for wind turbine class 1B [7] and an NWP model with
+α = 0 .08, as described in Section 2.2. Start-up is simulated by utilising the dynamic-link
+library dtu we controller.dll with the cut-in time defined at 300 seconds.
+The sea state is simulated for MSL at the NSS. The parameters of the NSS are discussed in
+detail in Section 2.2. The wave field is modelled stochastically using the Pierson-Moskowitz
+wave spectrum without wind-wave misalignment.
+According to [10], this load case should be modelled with steady wind and a regular periodic
+wave field. In the present case, it was chosen to include turbulent wind and stochastic waves
+to obtain a more realistic time series response. For each definition of the wind- and wave field,
+i.e. for each wind speed, yaw error, and wave direction, six simulations are conducted using
+different input seeds for the turbulence generator and the Pierson-Moskowitz wave spectrum.
+The simulation setup is summarised in Table 3.3.
+12
+Table 3.3: Simulation setup for DLC 3.1.
+Simulation setup Unit Comment
+Simulation time 600 [s] Actual simulation time is 700 s, as
+100 s transient response is removed.
+Wind speed 3, 10.69, 25 [m/s]
+Yaw error 0 [deg]
+Turbulence NTM [-] Mann turbulence: 6 seeds per wind
+speed, yaw error and wave direction.
+Wind shear NWP [-] Power law model with α = 0.08.
+Seastate NSS [-] Hs and Tp according to Section 2.2.
+Sealevel 0 [m] MSL.
+Wave direction 0 [deg] Relative to wind direction.
+Wave field Stochastic [-] Pierson-Moskowitz wave spectrum:
+6 seeds per wind speed, yaw error,
+and wave direction.
+Operational condition Start-up [-]
+Total number of
+simulations
+18 [-]
+DLC 4.1 - Simulation of shut-down in normal conditions
+The simulation is conducted with three different wind speeds: the cut-in wind speed Vin =
+3 m/s, the rated wind speed Vr = 10.69 m/s, and the cut-out wind speed Vout = 25 m/s. The
+wind field is defined using the NTM for wind turbine class 1B [7] and an NWP model with
+α = 0 .08, as described in Section 2.2. Shut-down is simulated by utilising the dynamic-link
+library dtu we controller.dll with the shut-down time defined at 300 seconds.
+The sea state is simulated for MSL at the NSS. The parameters of the NSS are discussed in
+detail in Section 2.2. The wave field is modelled stochastically using the Pierson-Moskowitz
+wave spectrum without wind-wave misalignment.
+According to [10], this load case should be modelled with steady wind and a regular periodic
+wave field. In the present case, it was chosen to include turbulent wind and stochastic waves
+to obtain a more realistic time series response. For each definition of the wind- and wave field,
+i.e. for each wind speed, yaw error, and wave direction, six simulations are conducted using
+different input seeds for the turbulence generator and the Pierson-Moskowitz wave spectrum.
+The simulation setup is summarised in Table 3.4.
+13
+Table 3.4: Simulation setup for DLC 4.1.
+Simulation setup Unit Comment
+Simulation time 600 [s] Actual simulation time is 700 s, as
+100 s transient response is removed.
+Wind speed 3, 10.69, 25 [m/s]
+Yaw error 0 [deg]
+Turbulence NTM [-] Mann turbulence: 6 seeds per wind
+speed, yaw error and wave direction.
+Wind shear NWP [-] Power law model with α = 0.08.
+Seastate NSS [-] Hs and Tp according to Section 2.2.
+Sealevel 0 [m] MSL.
+Wave direction 0 [deg] Relative to wind direction.
+Wave field Stochastic [-] Pierson-Moskowitz wave spectrum:
+6 seeds per wind speed, yaw error,
+and wave direction.
+Operational condition Shut-down [-]
+Total number of
+simulations
+18 [-]
+DLC 6.4 - Simulation of parked turbine in normal conditions
+The simulation is conducted for wind speeds in bins of 2 m/s with the center wind speeds
+defined in Table 3.5, thus covering the range from the cut-in wind speed Vin = 3 m/s to 70%
+of reference wind speed, 0 .7 Vref = 35 m/s. The simulation is performed for two yaw errors
+of ± 8◦. The wind field is defined using the NTM for wind turbine class 1B [7] and an NWP
+model with α = 0 .08, as described in Section 2.2. The idle condition is modelled using a free
+bearing at the shaft of the wind turbine and introducing a fixed 90 ◦ pitch angle for all three
+blades.
+The sea state is simulated for three different tidal levels—LAT, MSL, and HAT—at the
+NSS discussed in detail in Section 2.2. The wave field is modelled stochastically using the
+Pierson-Moskowitz wave spectrum without wind-wave misalignment.
+For each definition of the wind- and wave field, i.e. for each wind speed, yaw error, and
+wave direction, six simulations are conducted using different input seeds for the turbulence
+generator and the Pierson-Moskowitz wave spectrum. The seeding specified above deviates
+from the definition in [10]. The alternative seeding has been chosen because it increases the
+number of different seeds used in the simulations and consequently adds robustness. In [10]
+it is specified that a uni-directional wind should be used with wind-wave misalignment of
+±10◦, whereas [9] specifies that a multi-directional wind should be used with co-directional
+wind and waves, which is applied in the present work. The simulation setup is summarised
+in Table 3.5.
+14
+Table 3.5: Simulation setup for DLC 6.4.
+Simulation setup Unit Comment
+Simulation time 600 [s] Actual simulation time is 700 s, as
+100 s transient response is removed.
+Wind speed [4:2:34] [m/s] In bins of 2 m/s with center wind
+speed defined.
+Yaw error -8, 8 [deg]
+Turbulence NTM [-] Mann turbulence: 6 seeds per wind
+speed, yaw error and wave direction.
+Wind shear NWP [-] Power law model with α = 0.08.
+Seastate NSS [-] Hs and Tp according to Section 2.2.
+Sealevel −0.30, 0, +0 .35 [m] LAT, MSL, HAT.
+Wave direction 0 [deg] Relative to wind direction.
+Wave field Stochastic [-] Pierson-Moskowitz wave spectrum:
+6 seeds per wind speed, yaw error,
+and wave direction.
+Operational condition Parked, idling
+rotor.
+[-]
+Total number of
+simulations
+576 [-]
+DLC 7.2 - Simulation of turbine with locked rotor in normal conditions
+The simulation is conducted for wind speeds in bins of 2 m/s with the center wind speeds
+defined in Table 3.6, thus covering the entire operating range of the IEA 15 MW RWT from
+the cut-in wind speed Vin = 3 m/s to the cut-out wind speed Vout = 25 m/s. The simulation
+is performed for three yaw errors of 0 ◦ and ± 10◦. The wind field is defined using the NTM
+for wind turbine class 1B [7] and an NWP model with α = 0 .08, as described in Section 2.2.
+The rotor lock fault is modelled with a fixed shaft bearing and a fixed rotor azimuth angle of
+0◦, 30◦, 60◦, and 90 ◦.
+The sea state is simulated for three different tidal levels—LAT, MSL, and HAT—at the
+NSS discussed in detail in Section 2.2. The wave field is modelled stochastically using the
+Pierson-Moskowitz wave spectrum without wind-wave misalignment.
+For each definition of the wind- and wave field, i.e. for each wind speed, yaw error, and
+wave direction, six simulations are conducted using different input seeds for the turbulence
+generator and the Pierson-Moskowitz wave spectrum. The seeding specified above deviates
+from the definition in [10]. The alternative seeding has been chosen because it increases the
+number of different seeds used in the simulations and consequently adds robustness. In [10] it
+is specified that a uni-directional wind should be used with wind-wave misalignment of ±10◦,
+whereas [9] specifies that a multi-directional wind should be used with co-directional wind
+and waves, which is done in the present work. The simulation setup is summarised in Table
+3.6.
+15
+Table 3.6: Simulation setup for DLC 7.2.
+Simulation setup Unit Comment
+Simulation time 600 [s] Actual simulation time is 700 s, as
+100 s transient response is removed.
+Wind speed [4:2:24] [m/s] In bins of 2 m/s with center wind
+speed defined.
+Yaw error -10, 0, 10 [deg]
+Turbulence NTM [-] Mann turbulence: 6 seeds per wind
+speed, yaw error and wave direction.
+Wind shear NWP [-] Power law model with α = 0.08.
+Seastate NSS [-] Hs and Tp according to Section 2.2.
+Sealevel −0.30, 0, +0 .35 [m] LAT, MSL, HAT.
+Wave direction 0 [deg] Relative to wind direction.
+Wave field Stochastic [-] Pierson-Moskowitz wave spectrum:
+6 seeds per wind speed, yaw error,
+and wave direction.
+Operational condition Rotor locked [-] Azimuth angle of locked rotor 0 ◦,
+30◦, 60◦, and 90 ◦.
+Total number of
+simulations
+2376* [-]
+* Of the DLCs with the operational condition Rotor locked, 208 simulations failed to converge.
+Therefore, only 2168 of the time marching simulations are considered valid. The HAWC2 time
+marching result files for the simulations that failed to converge are stored in the zip folder
+DLC72 CNV failed.zip, which is located as shown in Figure 4.1.
+4 File structure
+The IEA-15MW-RWT-Monopile HAWC2 Response Database presented in the present report
+contains:
+• HAWC2 output files containing simulated response for the IEA 15-MW RWT for the
+load cases presented in Section 3.
+• Model- and input files relevant specific to the present case.
+• Python scripts to 1) read the result files from user-specified channels and 2) calculate
+inclination angles from quaternions are available in the GitHub repository https://gi
+thub.com/madg-DTU/IEA-15MW-RWT-HAWC2-Monopile-Response-Database.git , [11].
+The file structure for the database is presented in Figure 4.1. The zipped folder HAWC2.zip
+has inherited the sub-folder structure of the IEA 15 MW RWT repository available in the
+GitHub repository, [3]. It is recommended that any script(s) obtained from the repositories [3]
+or [11] are stored in compliance with the folder structure presented in Figure 4.1. The zipped
+folder HAWC2.zip contains the provided model and input files which are explained in further
+16
+detail in Section 4.2 and 4.3. The HAWC2 result files are available in separate zipped folders
+covering different load cases, Mean Water Levels (MWLs), wave directions, and, for DLC 7.2,
+azimuth angles. The structure of the result file zip folders is presented in Section 4.1, along
+with the content of the individual result files. It is recommended that result files obtained
+from the database [1] are stored in the subfolder res, see Figure 4.1.
+17
+IEA-15MW-RWT-Monopile HA WC2 Response Database
+HAWC2.zip
+IEA-15-240-RWT
+IEA 15MW RWT WTG orientation shaftfix XXdeg.htc
+IEA-15-240-RWT-Monopile
+htc
+DLC12
+DLC12 wspXX wdirXXX wavedirXXX MWL sXXXXX FAULT.htc
+. . .
+. . .
+DLC72
+res
+scripts
+shms
+channels.xlsx
+shms SENSOR.htc
+wavedata
+WaveTable.xlsx
+wave typeX hsXXX tpXXX sXXXXX.inp
+DLC12 MWL wavedirXXX.zip
+DLC24.zip
+DLC31.zip
+DLC41.zip
+DLC64 MWL.zip
+DLC72 CNV failed.zip
+DLC72 MWL lockedrotorXX.zip
+Figure 4.1: File structure for the IEA-15MW-RWT-Monopile HAWC2 Response Database.
+18
+4.1 Result files (.hdf5)
+The HAWC2 time marching result files are stored in separate zipped folders as presented in
+Figure 4.1. The naming of the zip folders follows the convention presented in Table 4.1.
+Table 4.1: Naming convention for zipped results file folders.
+Load case Wave direction MWL Azimuth angle
+DLC12 wavedirXX MWL -22, 000, 022 LAT, MSL, HAT -
+DLC24 - - -
+DLC31 - - -
+DLC41 - - -
+DLC64 MWL - LAT, MSL, HAT -
+DLC72 CNV failed - - -
+DLC72 MWL lockedrotorXX - LAT, MSL, HAT 00, 30, 60, 90
+The naming of the individual result files follows the convention:
+DLCXX wspXX wdirXXX wavedirXXX MWL sXXXXX FAULT.hdf5
+which is explained in Table 4.4.
+The HAWC2 result files are in the General Time Series Data Format (GTSDF), a binary hdf5
+data format for storing time series data. An explanation of the file format and the reading
+and writing of GTSDF-files can be found here:
+https://gitlab.windenergy.dtu.dk/toolbox/WindEnergyToolbox/blob/master/wetb/
+gtsdf/General%20Time%20Series%20Data%20Format.pdf.
+The result files can be read into a Python object using the classlacbox.io.ReadHAWC2, which
+is available in PyPi. The documentation for the lacbox repository can be found here:
+https://lac-course.pages.windenergy.dtu.dk/dtulac/index.html.
+Alternatively, a read results.py script is available in the Github repository https://gith
+ub.com/madg-DTU/IEA-15MW-RWT-HAWC2-Monopile-Response-Database.git , [11]. It is
+recommended that the read results.py script is stored in the subfolder scripts. See Figure
+4.1 for the recommended file location and Section 4.4 for a description.
+The channels contained in the result files are described in Section 2.3. The naming convention
+used for the channels containing operational and environmental data is presented in Table
+4.2, while the naming convention used for the channels that contain structural response time
+series data is presented in Table 4.3. An overview of all channels can be found in Appendix
+B and in the file channels.xlsx within the folder shms.
+19
+Table 4.2: Channels for operational and environmental data.
+Channel id Unit Description
+opr-env time [s] Time.
+opr-env rtr-spd [rad/s] Rotor speed.
+opr-env aero-pwr [kW] Integrated aerodynamic forces of all blades to
+rotor torsion multiplied by the rotor speed.
+opr-env elec-pwr [W] Electrical power production.
+opr-env gen-trq [Nm] Generator torque.
+opr-env aero-trq [kNm] Aerodynamic torque from integration of the
+sectional torque over all aerodynamic blade
+sections.
+opr-env thrst [kN] Integrated aerodynamic forces of all blades
+to rotor thrust.
+opr-env twr-clr [m] Minimum distance tower-blade tip.
+opr-env pitch-bld1 [deg] Pitch angle - blade 1.
+opr-env pitch-bld2 [deg] Pitch angle - blade 2.
+opr-env pitch-bld3 [deg] Pitch angle - blade 3.
+opr-env pitch-speed-bld1 [deg/s] Pitch angle speed - blade 1.
+opr-env pitch-speed-bld2 [deg/s] Pitch angle speed - blade 2.
+opr-env pitch-speed-bld3 [deg/s] Pitch angle speed - blade 3.
+opr-env brk-trq [Nm] Brake torque.
+opr-env Vx [m/s] Free wind speed in global x direction at
+hub (wind as if the turbine did not exist).
+opr-env Vy [m/s] Free wind speed in global y direction at
+hub (wind as if the turbine did not exist).
+opr-env Vz [m/s] Free wind speed in global z direction at
+hub (wind as if the turbine did not exist).
+opr-env rot-avg-Vx [m/s] Rotor average free wind speed in global x
+direction (excluding tower top motion).
+opr-env rot-avg-Vy [m/s] Rotor average free wind speed in global y
+direction (excluding tower top motion).
+opr-env rot-avg-Vz [m/s] Rotor average free wind speed in global z
+direction (excluding tower top motion).
+opr-env wave [m] Water surface level above MSL.
+20
+Table 4.3: Naming convention for structural response time series data.
+Id component Name substr Index Description
+Sensor type acc x Gbal twr n144 acc
+pos
+rot
+moment
+force
+Acceleration [m/s 2]
+Position [m]
+Rotation [rad]
+Moment [Nm]
+Force [N]
+Measuring
+direction
+acc x Gbal twr n144 x
+y
+z
+q0
+q1
+q2
+q3
+Measuring direction defined in
+specified coordinate systems for
+acc, pos, moment, and force and
+in quarternions q0, q1, q2, and
+q3 for rotations.
+Coordinate
+system
+acc x Gbal twr n144 Gbal
+Lcal:blade1
+Lcal:blade2
+Lcal:blade3
+Global (Gbal) and Local
+(Lcal) coordinate systems, see
+Figure A.1 for convention.
+Structural
+component
+acc x Gbal twr n144 twr
+mnp
+emb-mnp
+bld1
+bld2
+bld3
+Tower
+Monopile
+Embedded monopile
+Blade 1
+Blade 2
+Blade 3
+Sensor location acc x Gbal twr n144 nXXX
+pXXX
+Sensor location defined in
+specified coordinate systems.
+n/p denotes negative/positive
+values, and XXX denotes
+the z-coordinate of the sensor.
+21
+4.2 Model files (.htc)
+The HAWC2 model for the IEA 15-MW RWT with monopile foundation is available from
+the GitHub repository [3]. The sub-model files specific to the present response database are
+available in the folders IEA-15-240-RWT, htc, and shms, see Figure 4.1.
+The model files in the folder htc are the primary model files for each specified load case. The
+files are named according to the convention:
+DLCXX wspXX wdirXXX wavedirXXX MWL sXXXXX FAULT.htc
+which is explained in Table 4.4.
+The sub-model files contained in IEA-15-240-RWT inform the shaft orientation of the wind
+turbine for the DLC 7.2 with a locked rotor specified. The model files are named according
+to the convention:
+IEA 15MW RWT WTG orientation shaftfix XXdeg.htc
+where XX ∈ [00, 30, 60, 90] refers to the azimuth angle at which the rotor is locked for the
+design load case DLC 7.2.
+The sub-model files contained in the foldershms specify the output channels from the HAWC2
+time marching simulation, and thus the content of the fictitious monitoring system described
+in Section 2.3. The model files are named according to the convention:
+shms SENSOR.htc
+where SENSOR ∈ [acc, pos, rot, moment, force] refers to the sensor type for the output
+defined in the sub-model files. An explanation of the sensor types can be found in Table 4.3.
+22
+Table 4.4: Naming convention for model and result files.
+Name substr Index Description
+DLCXX 12, 24, 31, 41, 64, 72 Reference to DLC from [9].
+wspXX [04:02:34] Mean wind speed at hub height.
+wdirXXX 000, 008, 010, 020, 340,
+350, 352
+Wind direction relative to rotor
+direction.
+wavedirXXX -22, 000, 022 Wave direction relative to wind
+direction.
+MWL LAT, MSL, HAT Mean water level.
+sXXXXX [1,3,5]x10000 + [1:1:7]x1000 +
+[0:1:15]x10 + [1:1:6]
+Seed for Mann turbulence generator
+and Pierson-Moskowitz wave spectrum.
+FAULT NONE, startup, shutdown,
+idle, lockedrotorXX.
+Operational or fault condition, Note:
+lockedrotorXX for XX ∈ [00, 30, 60, 90]
+4.3 Input files (.inp)
+The input files in the folder wavedata contain information about the wave model used in
+the simulation. The files are named according to the convention:
+wave typeX hsXXX tpXXX sXXXXX.inp
+which is explained in Table 4.5.
+Table 4.5: Naming convention for wave input files.
+Name substr Index Description
+wave typeX 0, 1 Wave type index: 0 = regular waves
+and 1 = irregular waves based on
+Pierson-Moskowitz wave spectrum.
+hsXXX Tabulated value from
+WaveTable.xlsx.
+Significant wave height (x100).
+tpXXX Tabulated value from
+WaveTable.xlsx.
+Wave period (x100).
+sXXXXX [1,3,5]x10000 + [1:1:7]x1000 +
+[0:1:15]x10 + [1:1:6]
+Seed for Pierson-Moskowitz wave
+spectrum (only for wave type 1).
+For wind speed see Table 4.4 wsp XX.
+The values for the significant wave height Hs, and wave period Tp used for the different wind
+speeds are available in the file WaveTable.xlsx, see the file location in Figure 4.1.
+4.4 Python scripts (.py)
+Part of the database described in this report is Python scripts that are shared via a GitHub
+repository: https://github.com/madg-DTU/IEA-15MW-RWT-HAWC2-Monopile-Response-D
+atabase.git, [11]. The scripts are briefly described below:
+read results.py reads a set of pre-defined and user-defined channels from HAWC2 *.hdf5
+output files available in the dataset https://doi.org/10.11583/DTU.24460090. The data
+23
+is stored in Pandas DataFrames. The data frames are written to *.pqt files and stored
+in a predefined folder PyRes.
+quat2inc.py contains a function for calculating inclinations in fore-aft and side-side direction
+based on quaternions from output files from HAWC2 time marching simulation available
+in the dataset https://doi.org/10.11583/DTU.24460090.
+24
+References
+[1] Mads Greve Pedersen, Jennifer Rinker, Jan Høgsberg, and Isaac Alcover Farreras. IEA-
+15MW-RWT-Monopile HAWC2 Response Database, 2025. doi:10.11583/DTU.24460
+090.v3.
+[2] Evan Gaertner, Jennifer Rinker, Latha Sethuraman, Benjamin Anderson, Frederik Zahle,
+Garrett Barter, Nikhar Abbas, Fanzhong Meng, Pietro Bortolotti, Witold Skrzypinski,
+George Scott, Roland Feil, Henrik Bredmose, Katherine Dykes, Matt Sheilds, Christo-
+pher Allen, and Anthony Viselli. IEA Wind TCP Task 37: Definition of the IEA Wind
+15-Megawatt Offshore Reference Wind Turbine. Technical report, National Renewable
+Energy Laboratory, Golden CO, 2020. URL: https://www.nrel.gov/docs/fy20osti
+/75698.pdf.
+[3] Evan Gaertner, Jennifer Rinker, Latha Sethuraman, Benjamin Anderson, Frederik Zahle,
+Garrett Barter, Nikhar Abbas, Fanzhong Meng, Pietro Bortolotti, Witold Skrzypinski,
+George Scott, Roland Feil, Henrik Bredmose, Katherine Dykes, Matt Sheilds, Christo-
+pher Allen, and Anthony Viselli. IEAWindTask37/IEA-15-240-RWT: 15MW reference
+wind turbine repository developed in conjunction with IEA Wind. Version 1.1.6, 2023.
+URL: https://github.com/IEAWindTask37/IEA-15-240-RWT.
+[4] DHI. Energy Island North Sea, Metocean Assessment, Part A: Data Basis – Measure-
+ments and Models, 2023-06-28. Technical report, DHI, 2023.
+[5] DHI. Energy Island North Sea, Metocean Assessment, Part B: Data Analyses – Energy
+Island, 2023-08-09. Technical report, DHI, 2023.
+[6] DHI. Energy Island North Sea, Metocean Assessment, Part C: Data Analyses – Wind
+Farm Area, 2023-08-09. Technical report, DHI, 2023.
+[7] IEC. IEC 61400-1:2019, Wind energy generation systems – Part 1: Design requirements.
+Technical report, International Electrotechnical Commission, 2019.
+[8] Torben Juul Larsen and Anders M Hansen. How 2 HAWC2 , the user’s manual. Technical
+report, Technical University of Denmark Roskilde,, Roskilde, Denmark, 2021.
+[9] IEC. IEC 61400-3-1:2019, Wind energy generation systems – Part 3-1: Design require-
+ments for fixed offshore wind turbines. Technical report, International Electrotechnical
+Commission, 2019.
+[10] Anand Natarajan, Morten Hartvig Hansen, and Shaofeng Wang. Design Load Basis for
+Offshore Wind turbines: DTU Wind Energy Report No. E-0133 . Department of Wind
+Energy, 2016.
+[11] IEA-15MW-RWT-HAWC2-Monopile-Response-Database: Repository to accompany
+dataset https://doi.org/10.11583/DTU.24460090, 2024. URL: https://github.com
+/madg-DTU/IEA-15MW-RWT-HAWC2-Monopile-Response-Database.git .
+25
+Appendices
+A Coordinate system IEA 15-MW RWT
+Figure A.1: Coordinate system IEA 15-MW RWT (* G = Gbal and *B = Lcal:blade(1-3), [8].
+26
+B Channels
+27
+Channel id HAWC2 name System Decription key unit description
+opr-env_time Time opr-env time [s] Time
+opr-env_rtr-spd Omega opr-env rtr-spd [rad/s] Rotor speed
+opr-env_aero-pwr Ae rot. power opr-env aero-pwr [kW] Integrated aerodynamic forces of all blades 
+to rotor torsion multiplied by the rotor speed
+opr-env_elec-pwr DLL inp   2:   2 opr-env elec-pwr [W] Electrical power production
+opr-env_gen-trq DLL inp   2:   1 opr-env gen-trq [Nm] Generator torque
+opr-env_aero-trq Ae rot. torque opr-env aero-trq [kNm] Aerodynamic torque from integration of the 
+sectional torque over all aerodynamic blade 
+sections.
+opr-env_thrst Ae rot. thrust opr-env thrst [kN] Integrated aerodynamic forces of all blades 
+to rotor thrust
+opr-env_twr-clr DLL inp   6:   1 opr-env twr-clr [m] Minimum distance tower-blade tip
+opr-env_pitch-bld1 bea2 angle, opr-env pitch-bld1 [deg] Pitch angle - blade 1
+opr-env_pitch-bld2 bea2 angle opr-env pitch-bld2 [deg] Pitch angle - blade 2
+opr-env_pitch-bld3 bea2 angle opr-env pitch-bld3 [deg] Pitch angle - blade 3
+opr-env_pitch-speed-bld1 bea2 angle_speed opr-env pitch-speed-bld1 [deg/s] Pitch angle speed - blade 1
+opr-env_pitch-speed-bld2 bea2 angle_speed opr-env pitch-speed-bld2 [deg/s] Pitch angle speed - blade 2
+opr-env_pitch-speed-bld3 bea2 angle_speed opr-env pitch-speed-bld3 [deg/s] Pitch angle speed - blade 3
+opr-env_brk-trq DLL inp   4:   1 opr-env brk-trq [Nm] Brake torque
+opr-env_Vx WSP gl. coo.,Vx opr-env Vx [m/s] Free wind speed in global $x$ direction at 
+hub (wind as if the turbine didn’t exist).
+opr-env_Vy WSP gl. coo.,Vy opr-env Vy [m/s] Free wind speed in global $y$ direction at
+hub (wind as if the turbine didn’t exist).
+opr-env_Vz WSP gl. coo.,Vz opr-env Vz [m/s] Free wind speed in global $z$ direction at
+hub (wind as if the turbine didn’t exist).
+opr-env_rot-avg-Vx WSP rotor avg gl. coo., Vx opr-env rot-avg-Vx [m/s] Rotor average free wind speed in  global $x$
+direction (excluding tower top motion).
+opr-env_rot-avg-Vy WSP rotor avg gl. coo., Vy opr-env rot-avg-Vy [m/s] Rotor average free wind speed in  global $y$ 
+direction (excluding tower top motion).
+opr-env_rot-avg-Vz WSP rotor avg gl. coo., Vz opr-env rot-avg-Vz [m/s] Rotor average free wind speed in  global $z$ 
+direction (excluding tower top motion).
+opr-env_wave Water surf. opr-env wave [m] Water surface level above MSL.
+28
+Channel id Sensor type Unit dir Cood key Coord. system comp. key Structural comp. x-coord y-coord z-coord node hawc2 command
+acc_x_Gbal_twr_n144 acc m/s^2 x Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy state acc tower 9 1 global only 1 # acc_x_Gbal_twr_n144;
+acc_y_Gbal_twr_n144 acc m/s^2 y Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy state acc tower 9 1 global only 2 # acc_y_Gbal_twr_n144;
+acc_z_Gbal_twr_n144 acc m/s^2 z Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy state acc tower 9 1 global only 3 # acc_z_Gbal_twr_n144;
+acc_x_Gbal_twr_n135 acc m/s^2 x Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy state acc tower 8 1 global only 1 # acc_x_Gbal_twr_n135;
+acc_y_Gbal_twr_n135 acc m/s^2 y Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy state acc tower 8 1 global only 2 # acc_y_Gbal_twr_n135;
+acc_z_Gbal_twr_n135 acc m/s^2 z Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy state acc tower 8 1 global only 3 # acc_z_Gbal_twr_n135;
+acc_x_Gbal_twr_n120 acc m/s^2 x Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy state acc tower 7 1 global only 1 # acc_x_Gbal_twr_n120;
+acc_y_Gbal_twr_n120 acc m/s^2 y Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy state acc tower 7 1 global only 2 # acc_y_Gbal_twr_n120;
+acc_z_Gbal_twr_n120 acc m/s^2 z Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy state acc tower 7 1 global only 3 # acc_z_Gbal_twr_n120;
+acc_x_Gbal_twr_n105 acc m/s^2 x Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy state acc tower 6 1 global only 1 # acc_x_Gbal_twr_n105;
+acc_y_Gbal_twr_n105 acc m/s^2 y Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy state acc tower 6 1 global only 2 # acc_y_Gbal_twr_n105;
+acc_z_Gbal_twr_n105 acc m/s^2 z Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy state acc tower 6 1 global only 3 # acc_z_Gbal_twr_n105;
+acc_x_Gbal_twr_n090 acc m/s^2 x Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy state acc tower 5 1 global only 1 # acc_x_Gbal_twr_n090;
+acc_y_Gbal_twr_n090 acc m/s^2 y Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy state acc tower 5 1 global only 2 # acc_y_Gbal_twr_n090;
+acc_z_Gbal_twr_n090 acc m/s^2 z Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy state acc tower 5 1 global only 3 # acc_z_Gbal_twr_n090;
+acc_x_Gbal_twr_n075 acc m/s^2 x Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy state acc tower 4 1 global only 1 # acc_x_Gbal_twr_n075;
+acc_y_Gbal_twr_n075 acc m/s^2 y Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy state acc tower 4 1 global only 2 # acc_y_Gbal_twr_n075;
+acc_z_Gbal_twr_n075 acc m/s^2 z Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy state acc tower 4 1 global only 3 # acc_z_Gbal_twr_n075;
+acc_x_Gbal_twr_n060 acc m/s^2 x Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy state acc tower 3 1 global only 1 # acc_x_Gbal_twr_n060;
+acc_y_Gbal_twr_n060 acc m/s^2 y Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy state acc tower 3 1 global only 2 # acc_y_Gbal_twr_n060;
+acc_z_Gbal_twr_n060 acc m/s^2 z Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy state acc tower 3 1 global only 3 # acc_z_Gbal_twr_n060;
+acc_x_Gbal_twr_n045 acc m/s^2 x Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy state acc tower 2 1 global only 1 # acc_x_Gbal_twr_n045;
+acc_y_Gbal_twr_n045 acc m/s^2 y Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy state acc tower 2 1 global only 2 # acc_y_Gbal_twr_n045;
+acc_z_Gbal_twr_n045 acc m/s^2 z Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy state acc tower 2 1 global only 3 # acc_z_Gbal_twr_n045;
+acc_x_Gbal_twr_n030 acc m/s^2 x Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy state acc tower 1 1 global only 1 # acc_x_Gbal_twr_n030;
+acc_y_Gbal_twr_n030 acc m/s^2 y Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy state acc tower 1 1 global only 2 # acc_y_Gbal_twr_n030;
+acc_z_Gbal_twr_n030 acc m/s^2 z Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy state acc tower 1 1 global only 3 # acc_z_Gbal_twr_n030;
+acc_x_Gbal_twr_n015 acc m/s^2 x Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy state acc tower 1 0 global only 1 # acc_x_Gbal_twr_n015;
+acc_y_Gbal_twr_n015 acc m/s^2 y Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy state acc tower 1 0 global only 2 # acc_y_Gbal_twr_n015;
+acc_z_Gbal_twr_n015 acc m/s^2 z Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy state acc tower 1 0 global only 3 # acc_z_Gbal_twr_n015;
+acc_x_Gbal_mnp_n015 acc m/s^2 x Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy state acc monopile 9 1 global only 1 # acc_x_Gbal_mnp_n015;
+acc_y_Gbal_mnp_n015 acc m/s^2 y Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy state acc monopile 9 1 global only 2 # acc_y_Gbal_mnp_n015;
+acc_z_Gbal_mnp_n015 acc m/s^2 z Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy state acc monopile 9 1 global only 3 # acc_z_Gbal_mnp_n015;
+acc_x_Gbal_mnp_n010 acc m/s^2 x Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy state acc monopile 8 1 global only 1 # acc_x_Gbal_mnp_n010;
+acc_y_Gbal_mnp_n010 acc m/s^2 y Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy state acc monopile 8 1 global only 2 # acc_y_Gbal_mnp_n010;
+acc_z_Gbal_mnp_n010 acc m/s^2 z Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy state acc monopile 8 1 global only 3 # acc_z_Gbal_mnp_n010;
+acc_x_Gbal_mnp_n005 acc m/s^2 x Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy state acc monopile 7 1 global only 1 # acc_x_Gbal_mnp_n005;
+acc_y_Gbal_mnp_n005 acc m/s^2 y Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy state acc monopile 7 1 global only 2 # acc_y_Gbal_mnp_n005;
+acc_z_Gbal_mnp_n005 acc m/s^2 z Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy state acc monopile 7 1 global only 3 # acc_z_Gbal_mnp_n005;
+acc_x_Gbal_mnp_p000 acc m/s^2 x Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy state acc monopile 6 1 global only 1 # acc_x_Gbal_mnp_p000;
+acc_y_Gbal_mnp_p000 acc m/s^2 y Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy state acc monopile 6 1 global only 2 # acc_y_Gbal_mnp_p000;
+acc_z_Gbal_mnp_p000 acc m/s^2 z Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy state acc monopile 6 1 global only 3 # acc_z_Gbal_mnp_p000;
+acc_x_Gbal_mnp_p005 acc m/s^2 x Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy state acc monopile 5 1 global only 1 # acc_x_Gbal_mnp_p005;
+acc_y_Gbal_mnp_p005 acc m/s^2 y Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy state acc monopile 5 1 global only 2 # acc_y_Gbal_mnp_p005;
+acc_z_Gbal_mnp_p005 acc m/s^2 z Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy state acc monopile 5 1 global only 3 # acc_z_Gbal_mnp_p005;
+acc_x_Gbal_mnp_p010 acc m/s^2 x Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy state acc monopile 4 1 global only 1 # acc_x_Gbal_mnp_p010;
+acc_y_Gbal_mnp_p010 acc m/s^2 y Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy state acc monopile 4 1 global only 2 # acc_y_Gbal_mnp_p010;
+acc_z_Gbal_mnp_p010 acc m/s^2 z Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy state acc monopile 4 1 global only 3 # acc_z_Gbal_mnp_p010;
+acc_x_Gbal_mnp_p015 acc m/s^2 x Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy state acc monopile 3 1 global only 1 # acc_x_Gbal_mnp_p015;
+acc_y_Gbal_mnp_p015 acc m/s^2 y Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy state acc monopile 3 1 global only 2 # acc_y_Gbal_mnp_p015;
+acc_z_Gbal_mnp_p015 acc m/s^2 z Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy state acc monopile 3 1 global only 3 # acc_z_Gbal_mnp_p015;
+acc_x_Gbal_mnp_p020 acc m/s^2 x Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy state acc monopile 2 1 global only 1 # acc_x_Gbal_mnp_p020;
+acc_y_Gbal_mnp_p020 acc m/s^2 y Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy state acc monopile 2 1 global only 2 # acc_y_Gbal_mnp_p020;
+acc_z_Gbal_mnp_p020 acc m/s^2 z Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy state acc monopile 2 1 global only 3 # acc_z_Gbal_mnp_p020;
+acc_x_Gbal_mnp_p025 acc m/s^2 x Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy state acc monopile 1 1 global only 1 # acc_x_Gbal_mnp_p025;
+acc_y_Gbal_mnp_p025 acc m/s^2 y Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy state acc monopile 1 1 global only 2 # acc_y_Gbal_mnp_p025;
+acc_z_Gbal_mnp_p025 acc m/s^2 z Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy state acc monopile 1 1 global only 3 # acc_z_Gbal_mnp_p025;
+acc_x_Gbal_mnp_p030 acc m/s^2 x Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy state acc monopile 1 0 global only 1 # acc_x_Gbal_mnp_p030;
+acc_y_Gbal_mnp_p030 acc m/s^2 y Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy state acc monopile 1 0 global only 2 # acc_y_Gbal_mnp_p030;
+acc_z_Gbal_mnp_p030 acc m/s^2 z Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy state acc monopile 1 0 global only 3 # acc_z_Gbal_mnp_p030;
+acc_x_Gbal_emb-mnp_p030 acc m/s^2 x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy state acc embedded_monopile 9 1 global only 1 # acc_x_Gbal_emb-mnp_p030;
+acc_y_Gbal_emb-mnp_p030 acc m/s^2 y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy state acc embedded_monopile 9 1 global only 2 # acc_y_Gbal_emb-mnp_p030;
+acc_z_Gbal_emb-mnp_p030 acc m/s^2 z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy state acc embedded_monopile 9 1 global only 3 # acc_z_Gbal_emb-mnp_p030;
+acc_x_Gbal_emb-mnp_p035 acc m/s^2 x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy state acc embedded_monopile 8 1 global only 1 # acc_x_Gbal_emb-mnp_p035;
+acc_y_Gbal_emb-mnp_p035 acc m/s^2 y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy state acc embedded_monopile 8 1 global only 2 # acc_y_Gbal_emb-mnp_p035;
+acc_z_Gbal_emb-mnp_p035 acc m/s^2 z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy state acc embedded_monopile 8 1 global only 3 # acc_z_Gbal_emb-mnp_p035;
+acc_x_Gbal_emb-mnp_p040 acc m/s^2 x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy state acc embedded_monopile 7 1 global only 1 # acc_x_Gbal_emb-mnp_p040;
+acc_y_Gbal_emb-mnp_p040 acc m/s^2 y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy state acc embedded_monopile 7 1 global only 2 # acc_y_Gbal_emb-mnp_p040;
+acc_z_Gbal_emb-mnp_p040 acc m/s^2 z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy state acc embedded_monopile 7 1 global only 3 # acc_z_Gbal_emb-mnp_p040;
+acc_x_Gbal_emb-mnp_p045 acc m/s^2 x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy state acc embedded_monopile 6 1 global only 1 # acc_x_Gbal_emb-mnp_p045;
+acc_y_Gbal_emb-mnp_p045 acc m/s^2 y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy state acc embedded_monopile 6 1 global only 2 # acc_y_Gbal_emb-mnp_p045;
+acc_z_Gbal_emb-mnp_p045 acc m/s^2 z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy state acc embedded_monopile 6 1 global only 3 # acc_z_Gbal_emb-mnp_p045;
+acc_x_Gbal_emb-mnp_p050 acc m/s^2 x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy state acc embedded_monopile 5 1 global only 1 # acc_x_Gbal_emb-mnp_p050;
+acc_y_Gbal_emb-mnp_p050 acc m/s^2 y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy state acc embedded_monopile 5 1 global only 2 # acc_y_Gbal_emb-mnp_p050;
+acc_z_Gbal_emb-mnp_p050 acc m/s^2 z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy state acc embedded_monopile 5 1 global only 3 # acc_z_Gbal_emb-mnp_p050;
+acc_x_Gbal_emb-mnp_p055 acc m/s^2 x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy state acc embedded_monopile 4 1 global only 1 # acc_x_Gbal_emb-mnp_p055;
+acc_y_Gbal_emb-mnp_p055 acc m/s^2 y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy state acc embedded_monopile 4 1 global only 2 # acc_y_Gbal_emb-mnp_p055;
+acc_z_Gbal_emb-mnp_p055 acc m/s^2 z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy state acc embedded_monopile 4 1 global only 3 # acc_z_Gbal_emb-mnp_p055;
+acc_x_Gbal_emb-mnp_p060 acc m/s^2 x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy state acc embedded_monopile 3 1 global only 1 # acc_x_Gbal_emb-mnp_p060;
+acc_y_Gbal_emb-mnp_p060 acc m/s^2 y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy state acc embedded_monopile 3 1 global only 2 # acc_y_Gbal_emb-mnp_p060;
+acc_z_Gbal_emb-mnp_p060 acc m/s^2 z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy state acc embedded_monopile 3 1 global only 3 # acc_z_Gbal_emb-mnp_p060;
+acc_x_Gbal_emb-mnp_p065 acc m/s^2 x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy state acc embedded_monopile 2 1 global only 1 # acc_x_Gbal_emb-mnp_p065;
+acc_y_Gbal_emb-mnp_p065 acc m/s^2 y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy state acc embedded_monopile 2 1 global only 2 # acc_y_Gbal_emb-mnp_p065;
+acc_z_Gbal_emb-mnp_p065 acc m/s^2 z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy state acc embedded_monopile 2 1 global only 3 # acc_z_Gbal_emb-mnp_p065;
+acc_x_Gbal_emb-mnp_p070 acc m/s^2 x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy state acc embedded_monopile 1 1 global only 1 # acc_x_Gbal_emb-mnp_p070;
+acc_y_Gbal_emb-mnp_p070 acc m/s^2 y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy state acc embedded_monopile 1 1 global only 2 # acc_y_Gbal_emb-mnp_p070;
+acc_z_Gbal_emb-mnp_p070 acc m/s^2 z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy state acc embedded_monopile 1 1 global only 3 # acc_z_Gbal_emb-mnp_p070;
+acc_x_Gbal_emb-mnp_p075 acc m/s^2 x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy state acc embedded_monopile 1 0 global only 1 # acc_x_Gbal_emb-mnp_p075;
+acc_y_Gbal_emb-mnp_p075 acc m/s^2 y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy state acc embedded_monopile 1 0 global only 2 # acc_y_Gbal_emb-mnp_p075;
+acc_z_Gbal_emb-mnp_p075 acc m/s^2 z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy state acc embedded_monopile 1 0 global only 3 # acc_z_Gbal_emb-mnp_p075;
+acc_x_Lcal:bld1_bld1_p000 acc m/s^2 x Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state acc blade1 1 0 blade1 only 1 # acc_x_Lcal:bld1_bld1_p000;
+acc_y_Lcal:bld1_bld1_p000 acc m/s^2 y Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state acc blade1 1 0 blade1 only 2 # acc_y_Lcal:bld1_bld1_p000;
+acc_z_Lcal:bld1_bld1_p000 acc m/s^2 z Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state acc blade1 1 0 blade1 only 3 # acc_z_Lcal:bld1_bld1_p000;
+acc_x_Lcal:bld1_bld1_p012 acc m/s^2 x Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state acc blade1 10 1 blade1 only 1 # acc_x_Lcal:bld1_bld1_p012;
+acc_y_Lcal:bld1_bld1_p012 acc m/s^2 y Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state acc blade1 10 1 blade1 only 2 # acc_y_Lcal:bld1_bld1_p012;
+acc_z_Lcal:bld1_bld1_p012 acc m/s^2 z Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state acc blade1 10 1 blade1 only 3 # acc_z_Lcal:bld1_bld1_p012;
+acc_x_Lcal:bld1_bld1_p023 acc m/s^2 x Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state acc blade1 16 1 blade1 only 1 # acc_x_Lcal:bld1_bld1_p023;
+acc_y_Lcal:bld1_bld1_p023 acc m/s^2 y Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state acc blade1 16 1 blade1 only 2 # acc_y_Lcal:bld1_bld1_p023;
+acc_z_Lcal:bld1_bld1_p023 acc m/s^2 z Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state acc blade1 16 1 blade1 only 3 # acc_z_Lcal:bld1_bld1_p023;
+acc_x_Lcal:bld1_bld1_p035 acc m/s^2 x Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state acc blade1 19 1 blade1 only 1 # acc_x_Lcal:bld1_bld1_p035;
+acc_y_Lcal:bld1_bld1_p035 acc m/s^2 y Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state acc blade1 19 1 blade1 only 2 # acc_y_Lcal:bld1_bld1_p035;
+acc_z_Lcal:bld1_bld1_p035 acc m/s^2 z Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state acc blade1 19 1 blade1 only 3 # acc_z_Lcal:bld1_bld1_p035;
+acc_x_Lcal:bld1_bld1_p047 acc m/s^2 x Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state acc blade1 21 1 blade1 only 1 # acc_x_Lcal:bld1_bld1_p047;
+acc_y_Lcal:bld1_bld1_p047 acc m/s^2 y Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state acc blade1 21 1 blade1 only 2 # acc_y_Lcal:bld1_bld1_p047;
+acc_z_Lcal:bld1_bld1_p047 acc m/s^2 z Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state acc blade1 21 1 blade1 only 3 # acc_z_Lcal:bld1_bld1_p047;
+acc_x_Lcal:bld1_bld1_p059 acc m/s^2 x Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state acc blade1 23 1 blade1 only 1 # acc_x_Lcal:bld1_bld1_p059;
+acc_y_Lcal:bld1_bld1_p059 acc m/s^2 y Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state acc blade1 23 1 blade1 only 2 # acc_y_Lcal:bld1_bld1_p059;
+acc_z_Lcal:bld1_bld1_p059 acc m/s^2 z Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state acc blade1 23 1 blade1 only 3 # acc_z_Lcal:bld1_bld1_p059;
+acc_x_Lcal:bld1_bld1_p070 acc m/s^2 x Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state acc blade1 25 1 blade1 only 1 # acc_x_Lcal:bld1_bld1_p070;
+acc_y_Lcal:bld1_bld1_p070 acc m/s^2 y Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state acc blade1 25 1 blade1 only 2 # acc_y_Lcal:bld1_bld1_p070;
+acc_z_Lcal:bld1_bld1_p070 acc m/s^2 z Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state acc blade1 25 1 blade1 only 3 # acc_z_Lcal:bld1_bld1_p070;
+acc_x_Lcal:bld1_bld1_p082 acc m/s^2 x Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state acc blade1 27 1 blade1 only 1 # acc_x_Lcal:bld1_bld1_p082;
+acc_y_Lcal:bld1_bld1_p082 acc m/s^2 y Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state acc blade1 27 1 blade1 only 2 # acc_y_Lcal:bld1_bld1_p082;
+acc_z_Lcal:bld1_bld1_p082 acc m/s^2 z Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state acc blade1 27 1 blade1 only 3 # acc_z_Lcal:bld1_bld1_p082;
+acc_x_Lcal:bld1_bld1_p094 acc m/s^2 x Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state acc blade1 29 1 blade1 only 1 # acc_x_Lcal:bld1_bld1_p094;
+acc_y_Lcal:bld1_bld1_p094 acc m/s^2 y Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state acc blade1 29 1 blade1 only 2 # acc_y_Lcal:bld1_bld1_p094;
+acc_z_Lcal:bld1_bld1_p094 acc m/s^2 z Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state acc blade1 29 1 blade1 only 3 # acc_z_Lcal:bld1_bld1_p094;
+acc_x_Lcal:bld1_bld1_p105 acc m/s^2 x Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state acc blade1 31 1 blade1 only 1 # acc_x_Lcal:bld1_bld1_p105;
+acc_y_Lcal:bld1_bld1_p105 acc m/s^2 y Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state acc blade1 31 1 blade1 only 2 # acc_y_Lcal:bld1_bld1_p105;
+acc_z_Lcal:bld1_bld1_p105 acc m/s^2 z Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state acc blade1 31 1 blade1 only 3 # acc_z_Lcal:bld1_bld1_p105;
+acc_x_Lcal:bld1_bld1_p117 acc m/s^2 x Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state acc blade1 33 1 blade1 only 1 # acc_x_Lcal:bld1_bld1_p117;
+acc_y_Lcal:bld1_bld1_p117 acc m/s^2 y Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state acc blade1 33 1 blade1 only 2 # acc_y_Lcal:bld1_bld1_p117;
+29
+acc_z_Lcal:bld1_bld1_p117 acc m/s^2 z Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state acc blade1 33 1 blade1 only 3 # acc_z_Lcal:bld1_bld1_p117;
+acc_x_Lcal:bld2_bld2_p000 acc m/s^2 x Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state acc blade2 1 0 blade2 only 1 # acc_x_Lcal:bld2_bld2_p000;
+acc_y_Lcal:bld2_bld2_p000 acc m/s^2 y Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state acc blade2 1 0 blade2 only 2 # acc_y_Lcal:bld2_bld2_p000;
+acc_z_Lcal:bld2_bld2_p000 acc m/s^2 z Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state acc blade2 1 0 blade2 only 3 # acc_z_Lcal:bld2_bld2_p000;
+acc_x_Lcal:bld2_bld2_p012 acc m/s^2 x Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state acc blade2 10 1 blade2 only 1 # acc_x_Lcal:bld2_bld2_p012;
+acc_y_Lcal:bld2_bld2_p012 acc m/s^2 y Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state acc blade2 10 1 blade2 only 2 # acc_y_Lcal:bld2_bld2_p012;
+acc_z_Lcal:bld2_bld2_p012 acc m/s^2 z Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state acc blade2 10 1 blade2 only 3 # acc_z_Lcal:bld2_bld2_p012;
+acc_x_Lcal:bld2_bld2_p023 acc m/s^2 x Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state acc blade2 16 1 blade2 only 1 # acc_x_Lcal:bld2_bld2_p023;
+acc_y_Lcal:bld2_bld2_p023 acc m/s^2 y Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state acc blade2 16 1 blade2 only 2 # acc_y_Lcal:bld2_bld2_p023;
+acc_z_Lcal:bld2_bld2_p023 acc m/s^2 z Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state acc blade2 16 1 blade2 only 3 # acc_z_Lcal:bld2_bld2_p023;
+acc_x_Lcal:bld2_bld2_p035 acc m/s^2 x Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state acc blade2 19 1 blade2 only 1 # acc_x_Lcal:bld2_bld2_p035;
+acc_y_Lcal:bld2_bld2_p035 acc m/s^2 y Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state acc blade2 19 1 blade2 only 2 # acc_y_Lcal:bld2_bld2_p035;
+acc_z_Lcal:bld2_bld2_p035 acc m/s^2 z Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state acc blade2 19 1 blade2 only 3 # acc_z_Lcal:bld2_bld2_p035;
+acc_x_Lcal:bld2_bld2_p047 acc m/s^2 x Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state acc blade2 21 1 blade2 only 1 # acc_x_Lcal:bld2_bld2_p047;
+acc_y_Lcal:bld2_bld2_p047 acc m/s^2 y Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state acc blade2 21 1 blade2 only 2 # acc_y_Lcal:bld2_bld2_p047;
+acc_z_Lcal:bld2_bld2_p047 acc m/s^2 z Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state acc blade2 21 1 blade2 only 3 # acc_z_Lcal:bld2_bld2_p047;
+acc_x_Lcal:bld2_bld2_p059 acc m/s^2 x Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state acc blade2 23 1 blade2 only 1 # acc_x_Lcal:bld2_bld2_p059;
+acc_y_Lcal:bld2_bld2_p059 acc m/s^2 y Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state acc blade2 23 1 blade2 only 2 # acc_y_Lcal:bld2_bld2_p059;
+acc_z_Lcal:bld2_bld2_p059 acc m/s^2 z Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state acc blade2 23 1 blade2 only 3 # acc_z_Lcal:bld2_bld2_p059;
+acc_x_Lcal:bld2_bld2_p070 acc m/s^2 x Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state acc blade2 25 1 blade2 only 1 # acc_x_Lcal:bld2_bld2_p070;
+acc_y_Lcal:bld2_bld2_p070 acc m/s^2 y Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state acc blade2 25 1 blade2 only 2 # acc_y_Lcal:bld2_bld2_p070;
+acc_z_Lcal:bld2_bld2_p070 acc m/s^2 z Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state acc blade2 25 1 blade2 only 3 # acc_z_Lcal:bld2_bld2_p070;
+acc_x_Lcal:bld2_bld2_p082 acc m/s^2 x Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state acc blade2 27 1 blade2 only 1 # acc_x_Lcal:bld2_bld2_p082;
+acc_y_Lcal:bld2_bld2_p082 acc m/s^2 y Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state acc blade2 27 1 blade2 only 2 # acc_y_Lcal:bld2_bld2_p082;
+acc_z_Lcal:bld2_bld2_p082 acc m/s^2 z Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state acc blade2 27 1 blade2 only 3 # acc_z_Lcal:bld2_bld2_p082;
+acc_x_Lcal:bld2_bld2_p094 acc m/s^2 x Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state acc blade2 29 1 blade2 only 1 # acc_x_Lcal:bld2_bld2_p094;
+acc_y_Lcal:bld2_bld2_p094 acc m/s^2 y Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state acc blade2 29 1 blade2 only 2 # acc_y_Lcal:bld2_bld2_p094;
+acc_z_Lcal:bld2_bld2_p094 acc m/s^2 z Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state acc blade2 29 1 blade2 only 3 # acc_z_Lcal:bld2_bld2_p094;
+acc_x_Lcal:bld2_bld2_p105 acc m/s^2 x Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state acc blade2 31 1 blade2 only 1 # acc_x_Lcal:bld2_bld2_p105;
+acc_y_Lcal:bld2_bld2_p105 acc m/s^2 y Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state acc blade2 31 1 blade2 only 2 # acc_y_Lcal:bld2_bld2_p105;
+acc_z_Lcal:bld2_bld2_p105 acc m/s^2 z Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state acc blade2 31 1 blade2 only 3 # acc_z_Lcal:bld2_bld2_p105;
+acc_x_Lcal:bld2_bld2_p117 acc m/s^2 x Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state acc blade2 33 1 blade2 only 1 # acc_x_Lcal:bld2_bld2_p117;
+acc_y_Lcal:bld2_bld2_p117 acc m/s^2 y Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state acc blade2 33 1 blade2 only 2 # acc_y_Lcal:bld2_bld2_p117;
+acc_z_Lcal:bld2_bld2_p117 acc m/s^2 z Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state acc blade2 33 1 blade2 only 3 # acc_z_Lcal:bld2_bld2_p117;
+acc_x_Lcal:bld3_bld3_p000 acc m/s^2 x Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state acc blade3 1 0 blade3 only 1 # acc_x_Lcal:bld3_bld3_p000;
+acc_y_Lcal:bld3_bld3_p000 acc m/s^2 y Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state acc blade3 1 0 blade3 only 2 # acc_y_Lcal:bld3_bld3_p000;
+acc_z_Lcal:bld3_bld3_p000 acc m/s^2 z Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state acc blade3 1 0 blade3 only 3 # acc_z_Lcal:bld3_bld3_p000;
+acc_x_Lcal:bld3_bld3_p012 acc m/s^2 x Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state acc blade3 10 1 blade3 only 1 # acc_x_Lcal:bld3_bld3_p012;
+acc_y_Lcal:bld3_bld3_p012 acc m/s^2 y Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state acc blade3 10 1 blade3 only 2 # acc_y_Lcal:bld3_bld3_p012;
+acc_z_Lcal:bld3_bld3_p012 acc m/s^2 z Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state acc blade3 10 1 blade3 only 3 # acc_z_Lcal:bld3_bld3_p012;
+acc_x_Lcal:bld3_bld3_p023 acc m/s^2 x Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state acc blade3 16 1 blade3 only 1 # acc_x_Lcal:bld3_bld3_p023;
+acc_y_Lcal:bld3_bld3_p023 acc m/s^2 y Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state acc blade3 16 1 blade3 only 2 # acc_y_Lcal:bld3_bld3_p023;
+acc_z_Lcal:bld3_bld3_p023 acc m/s^2 z Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state acc blade3 16 1 blade3 only 3 # acc_z_Lcal:bld3_bld3_p023;
+acc_x_Lcal:bld3_bld3_p035 acc m/s^2 x Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state acc blade3 19 1 blade3 only 1 # acc_x_Lcal:bld3_bld3_p035;
+acc_y_Lcal:bld3_bld3_p035 acc m/s^2 y Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state acc blade3 19 1 blade3 only 2 # acc_y_Lcal:bld3_bld3_p035;
+acc_z_Lcal:bld3_bld3_p035 acc m/s^2 z Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state acc blade3 19 1 blade3 only 3 # acc_z_Lcal:bld3_bld3_p035;
+acc_x_Lcal:bld3_bld3_p047 acc m/s^2 x Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state acc blade3 21 1 blade3 only 1 # acc_x_Lcal:bld3_bld3_p047;
+acc_y_Lcal:bld3_bld3_p047 acc m/s^2 y Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state acc blade3 21 1 blade3 only 2 # acc_y_Lcal:bld3_bld3_p047;
+acc_z_Lcal:bld3_bld3_p047 acc m/s^2 z Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state acc blade3 21 1 blade3 only 3 # acc_z_Lcal:bld3_bld3_p047;
+acc_x_Lcal:bld3_bld3_p059 acc m/s^2 x Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state acc blade3 23 1 blade3 only 1 # acc_x_Lcal:bld3_bld3_p059;
+acc_y_Lcal:bld3_bld3_p059 acc m/s^2 y Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state acc blade3 23 1 blade3 only 2 # acc_y_Lcal:bld3_bld3_p059;
+acc_z_Lcal:bld3_bld3_p059 acc m/s^2 z Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state acc blade3 23 1 blade3 only 3 # acc_z_Lcal:bld3_bld3_p059;
+acc_x_Lcal:bld3_bld3_p070 acc m/s^2 x Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state acc blade3 25 1 blade3 only 1 # acc_x_Lcal:bld3_bld3_p070;
+acc_y_Lcal:bld3_bld3_p070 acc m/s^2 y Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state acc blade3 25 1 blade3 only 2 # acc_y_Lcal:bld3_bld3_p070;
+acc_z_Lcal:bld3_bld3_p070 acc m/s^2 z Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state acc blade3 25 1 blade3 only 3 # acc_z_Lcal:bld3_bld3_p070;
+acc_x_Lcal:bld3_bld3_p082 acc m/s^2 x Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state acc blade3 27 1 blade3 only 1 # acc_x_Lcal:bld3_bld3_p082;
+acc_y_Lcal:bld3_bld3_p082 acc m/s^2 y Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state acc blade3 27 1 blade3 only 2 # acc_y_Lcal:bld3_bld3_p082;
+acc_z_Lcal:bld3_bld3_p082 acc m/s^2 z Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state acc blade3 27 1 blade3 only 3 # acc_z_Lcal:bld3_bld3_p082;
+acc_x_Lcal:bld3_bld3_p094 acc m/s^2 x Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state acc blade3 29 1 blade3 only 1 # acc_x_Lcal:bld3_bld3_p094;
+acc_y_Lcal:bld3_bld3_p094 acc m/s^2 y Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state acc blade3 29 1 blade3 only 2 # acc_y_Lcal:bld3_bld3_p094;
+acc_z_Lcal:bld3_bld3_p094 acc m/s^2 z Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state acc blade3 29 1 blade3 only 3 # acc_z_Lcal:bld3_bld3_p094;
+acc_x_Lcal:bld3_bld3_p105 acc m/s^2 x Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state acc blade3 31 1 blade3 only 1 # acc_x_Lcal:bld3_bld3_p105;
+acc_y_Lcal:bld3_bld3_p105 acc m/s^2 y Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state acc blade3 31 1 blade3 only 2 # acc_y_Lcal:bld3_bld3_p105;
+acc_z_Lcal:bld3_bld3_p105 acc m/s^2 z Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state acc blade3 31 1 blade3 only 3 # acc_z_Lcal:bld3_bld3_p105;
+acc_x_Lcal:bld3_bld3_p117 acc m/s^2 x Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state acc blade3 33 1 blade3 only 1 # acc_x_Lcal:bld3_bld3_p117;
+acc_y_Lcal:bld3_bld3_p117 acc m/s^2 y Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state acc blade3 33 1 blade3 only 2 # acc_y_Lcal:bld3_bld3_p117;
+acc_z_Lcal:bld3_bld3_p117 acc m/s^2 z Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state acc blade3 33 1 blade3 only 3 # acc_z_Lcal:bld3_bld3_p117;
+30
+Channel id Sensor type Unit dir Cood key Coord. system comp. key Structural comp. x-coord y-coord z-coord node hawc2 command
+pos_x_Gbal_twr_n144 pos m x Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy state pos tower 9 1 global only 1 # pos_x_Gbal_twr_n144;
+pos_y_Gbal_twr_n144 pos m y Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy state pos tower 9 1 global only 2 # pos_y_Gbal_twr_n144;
+pos_z_Gbal_twr_n144 pos m z Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy state pos tower 9 1 global only 3 # pos_z_Gbal_twr_n144;
+pos_x_Gbal_twr_n135 pos m x Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy state pos tower 8 1 global only 1 # pos_x_Gbal_twr_n135;
+pos_y_Gbal_twr_n135 pos m y Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy state pos tower 8 1 global only 2 # pos_y_Gbal_twr_n135;
+pos_z_Gbal_twr_n135 pos m z Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy state pos tower 8 1 global only 3 # pos_z_Gbal_twr_n135;
+pos_x_Gbal_twr_n120 pos m x Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy state pos tower 7 1 global only 1 # pos_x_Gbal_twr_n120;
+pos_y_Gbal_twr_n120 pos m y Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy state pos tower 7 1 global only 2 # pos_y_Gbal_twr_n120;
+pos_z_Gbal_twr_n120 pos m z Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy state pos tower 7 1 global only 3 # pos_z_Gbal_twr_n120;
+pos_x_Gbal_twr_n105 pos m x Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy state pos tower 6 1 global only 1 # pos_x_Gbal_twr_n105;
+pos_y_Gbal_twr_n105 pos m y Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy state pos tower 6 1 global only 2 # pos_y_Gbal_twr_n105;
+pos_z_Gbal_twr_n105 pos m z Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy state pos tower 6 1 global only 3 # pos_z_Gbal_twr_n105;
+pos_x_Gbal_twr_n090 pos m x Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy state pos tower 5 1 global only 1 # pos_x_Gbal_twr_n090;
+pos_y_Gbal_twr_n090 pos m y Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy state pos tower 5 1 global only 2 # pos_y_Gbal_twr_n090;
+pos_z_Gbal_twr_n090 pos m z Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy state pos tower 5 1 global only 3 # pos_z_Gbal_twr_n090;
+pos_x_Gbal_twr_n075 pos m x Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy state pos tower 4 1 global only 1 # pos_x_Gbal_twr_n075;
+pos_y_Gbal_twr_n075 pos m y Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy state pos tower 4 1 global only 2 # pos_y_Gbal_twr_n075;
+pos_z_Gbal_twr_n075 pos m z Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy state pos tower 4 1 global only 3 # pos_z_Gbal_twr_n075;
+pos_x_Gbal_twr_n060 pos m x Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy state pos tower 3 1 global only 1 # pos_x_Gbal_twr_n060;
+pos_y_Gbal_twr_n060 pos m y Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy state pos tower 3 1 global only 2 # pos_y_Gbal_twr_n060;
+pos_z_Gbal_twr_n060 pos m z Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy state pos tower 3 1 global only 3 # pos_z_Gbal_twr_n060;
+pos_x_Gbal_twr_n045 pos m x Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy state pos tower 2 1 global only 1 # pos_x_Gbal_twr_n045;
+pos_y_Gbal_twr_n045 pos m y Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy state pos tower 2 1 global only 2 # pos_y_Gbal_twr_n045;
+pos_z_Gbal_twr_n045 pos m z Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy state pos tower 2 1 global only 3 # pos_z_Gbal_twr_n045;
+pos_x_Gbal_twr_n030 pos m x Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy state pos tower 1 1 global only 1 # pos_x_Gbal_twr_n030;
+pos_y_Gbal_twr_n030 pos m y Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy state pos tower 1 1 global only 2 # pos_y_Gbal_twr_n030;
+pos_z_Gbal_twr_n030 pos m z Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy state pos tower 1 1 global only 3 # pos_z_Gbal_twr_n030;
+pos_x_Gbal_twr_n015 pos m x Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy state pos tower 1 0 global only 1 # pos_x_Gbal_twr_n015;
+pos_y_Gbal_twr_n015 pos m y Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy state pos tower 1 0 global only 2 # pos_y_Gbal_twr_n015;
+pos_z_Gbal_twr_n015 pos m z Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy state pos tower 1 0 global only 3 # pos_z_Gbal_twr_n015;
+pos_x_Gbal_mnp_n015 pos m x Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy state pos monopile 9 1 global only 1 # pos_x_Gbal_mnp_n015;
+pos_y_Gbal_mnp_n015 pos m y Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy state pos monopile 9 1 global only 2 # pos_y_Gbal_mnp_n015;
+pos_z_Gbal_mnp_n015 pos m z Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy state pos monopile 9 1 global only 3 # pos_z_Gbal_mnp_n015;
+pos_x_Gbal_mnp_n010 pos m x Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy state pos monopile 8 1 global only 1 # pos_x_Gbal_mnp_n010;
+pos_y_Gbal_mnp_n010 pos m y Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy state pos monopile 8 1 global only 2 # pos_y_Gbal_mnp_n010;
+pos_z_Gbal_mnp_n010 pos m z Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy state pos monopile 8 1 global only 3 # pos_z_Gbal_mnp_n010;
+pos_x_Gbal_mnp_n005 pos m x Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy state pos monopile 7 1 global only 1 # pos_x_Gbal_mnp_n005;
+pos_y_Gbal_mnp_n005 pos m y Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy state pos monopile 7 1 global only 2 # pos_y_Gbal_mnp_n005;
+pos_z_Gbal_mnp_n005 pos m z Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy state pos monopile 7 1 global only 3 # pos_z_Gbal_mnp_n005;
+pos_x_Gbal_mnp_p000 pos m x Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy state pos monopile 6 1 global only 1 # pos_x_Gbal_mnp_p000;
+pos_y_Gbal_mnp_p000 pos m y Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy state pos monopile 6 1 global only 2 # pos_y_Gbal_mnp_p000;
+pos_z_Gbal_mnp_p000 pos m z Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy state pos monopile 6 1 global only 3 # pos_z_Gbal_mnp_p000;
+pos_x_Gbal_mnp_p005 pos m x Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy state pos monopile 5 1 global only 1 # pos_x_Gbal_mnp_p005;
+pos_y_Gbal_mnp_p005 pos m y Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy state pos monopile 5 1 global only 2 # pos_y_Gbal_mnp_p005;
+pos_z_Gbal_mnp_p005 pos m z Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy state pos monopile 5 1 global only 3 # pos_z_Gbal_mnp_p005;
+pos_x_Gbal_mnp_p010 pos m x Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy state pos monopile 4 1 global only 1 # pos_x_Gbal_mnp_p010;
+pos_y_Gbal_mnp_p010 pos m y Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy state pos monopile 4 1 global only 2 # pos_y_Gbal_mnp_p010;
+pos_z_Gbal_mnp_p010 pos m z Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy state pos monopile 4 1 global only 3 # pos_z_Gbal_mnp_p010;
+pos_x_Gbal_mnp_p015 pos m x Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy state pos monopile 3 1 global only 1 # pos_x_Gbal_mnp_p015;
+pos_y_Gbal_mnp_p015 pos m y Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy state pos monopile 3 1 global only 2 # pos_y_Gbal_mnp_p015;
+pos_z_Gbal_mnp_p015 pos m z Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy state pos monopile 3 1 global only 3 # pos_z_Gbal_mnp_p015;
+pos_x_Gbal_mnp_p020 pos m x Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy state pos monopile 2 1 global only 1 # pos_x_Gbal_mnp_p020;
+pos_y_Gbal_mnp_p020 pos m y Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy state pos monopile 2 1 global only 2 # pos_y_Gbal_mnp_p020;
+pos_z_Gbal_mnp_p020 pos m z Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy state pos monopile 2 1 global only 3 # pos_z_Gbal_mnp_p020;
+pos_x_Gbal_mnp_p025 pos m x Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy state pos monopile 1 1 global only 1 # pos_x_Gbal_mnp_p025;
+pos_y_Gbal_mnp_p025 pos m y Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy state pos monopile 1 1 global only 2 # pos_y_Gbal_mnp_p025;
+pos_z_Gbal_mnp_p025 pos m z Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy state pos monopile 1 1 global only 3 # pos_z_Gbal_mnp_p025;
+pos_x_Gbal_mnp_p030 pos m x Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy state pos monopile 1 0 global only 1 # pos_x_Gbal_mnp_p030;
+pos_y_Gbal_mnp_p030 pos m y Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy state pos monopile 1 0 global only 2 # pos_y_Gbal_mnp_p030;
+pos_z_Gbal_mnp_p030 pos m z Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy state pos monopile 1 0 global only 3 # pos_z_Gbal_mnp_p030;
+pos_x_Gbal_emb-mnp_p030 pos m x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy state pos embedded_monopile 9 1 global only 1 # pos_x_Gbal_emb-mnp_p030;
+pos_y_Gbal_emb-mnp_p030 pos m y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy state pos embedded_monopile 9 1 global only 2 # pos_y_Gbal_emb-mnp_p030;
+pos_z_Gbal_emb-mnp_p030 pos m z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy state pos embedded_monopile 9 1 global only 3 # pos_z_Gbal_emb-mnp_p030;
+pos_x_Gbal_emb-mnp_p035 pos m x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy state pos embedded_monopile 8 1 global only 1 # pos_x_Gbal_emb-mnp_p035;
+pos_y_Gbal_emb-mnp_p035 pos m y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy state pos embedded_monopile 8 1 global only 2 # pos_y_Gbal_emb-mnp_p035;
+pos_z_Gbal_emb-mnp_p035 pos m z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy state pos embedded_monopile 8 1 global only 3 # pos_z_Gbal_emb-mnp_p035;
+pos_x_Gbal_emb-mnp_p040 pos m x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy state pos embedded_monopile 7 1 global only 1 # pos_x_Gbal_emb-mnp_p040;
+pos_y_Gbal_emb-mnp_p040 pos m y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy state pos embedded_monopile 7 1 global only 2 # pos_y_Gbal_emb-mnp_p040;
+pos_z_Gbal_emb-mnp_p040 pos m z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy state pos embedded_monopile 7 1 global only 3 # pos_z_Gbal_emb-mnp_p040;
+pos_x_Gbal_emb-mnp_p045 pos m x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy state pos embedded_monopile 6 1 global only 1 # pos_x_Gbal_emb-mnp_p045;
+pos_y_Gbal_emb-mnp_p045 pos m y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy state pos embedded_monopile 6 1 global only 2 # pos_y_Gbal_emb-mnp_p045;
+pos_z_Gbal_emb-mnp_p045 pos m z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy state pos embedded_monopile 6 1 global only 3 # pos_z_Gbal_emb-mnp_p045;
+pos_x_Gbal_emb-mnp_p050 pos m x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy state pos embedded_monopile 5 1 global only 1 # pos_x_Gbal_emb-mnp_p050;
+pos_y_Gbal_emb-mnp_p050 pos m y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy state pos embedded_monopile 5 1 global only 2 # pos_y_Gbal_emb-mnp_p050;
+pos_z_Gbal_emb-mnp_p050 pos m z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy state pos embedded_monopile 5 1 global only 3 # pos_z_Gbal_emb-mnp_p050;
+pos_x_Gbal_emb-mnp_p055 pos m x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy state pos embedded_monopile 4 1 global only 1 # pos_x_Gbal_emb-mnp_p055;
+pos_y_Gbal_emb-mnp_p055 pos m y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy state pos embedded_monopile 4 1 global only 2 # pos_y_Gbal_emb-mnp_p055;
+pos_z_Gbal_emb-mnp_p055 pos m z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy state pos embedded_monopile 4 1 global only 3 # pos_z_Gbal_emb-mnp_p055;
+pos_x_Gbal_emb-mnp_p060 pos m x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy state pos embedded_monopile 3 1 global only 1 # pos_x_Gbal_emb-mnp_p060;
+pos_y_Gbal_emb-mnp_p060 pos m y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy state pos embedded_monopile 3 1 global only 2 # pos_y_Gbal_emb-mnp_p060;
+pos_z_Gbal_emb-mnp_p060 pos m z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy state pos embedded_monopile 3 1 global only 3 # pos_z_Gbal_emb-mnp_p060;
+pos_x_Gbal_emb-mnp_p065 pos m x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy state pos embedded_monopile 2 1 global only 1 # pos_x_Gbal_emb-mnp_p065;
+pos_y_Gbal_emb-mnp_p065 pos m y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy state pos embedded_monopile 2 1 global only 2 # pos_y_Gbal_emb-mnp_p065;
+pos_z_Gbal_emb-mnp_p065 pos m z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy state pos embedded_monopile 2 1 global only 3 # pos_z_Gbal_emb-mnp_p065;
+pos_x_Gbal_emb-mnp_p070 pos m x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy state pos embedded_monopile 1 1 global only 1 # pos_x_Gbal_emb-mnp_p070;
+pos_y_Gbal_emb-mnp_p070 pos m y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy state pos embedded_monopile 1 1 global only 2 # pos_y_Gbal_emb-mnp_p070;
+pos_z_Gbal_emb-mnp_p070 pos m z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy state pos embedded_monopile 1 1 global only 3 # pos_z_Gbal_emb-mnp_p070;
+pos_x_Gbal_emb-mnp_p075 pos m x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy state pos embedded_monopile 1 0 global only 1 # pos_x_Gbal_emb-mnp_p075;
+pos_y_Gbal_emb-mnp_p075 pos m y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy state pos embedded_monopile 1 0 global only 2 # pos_y_Gbal_emb-mnp_p075;
+pos_z_Gbal_emb-mnp_p075 pos m z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy state pos embedded_monopile 1 0 global only 3 # pos_z_Gbal_emb-mnp_p075;
+pos_x_Lcal:bld1_bld1_p000 pos m x Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state pos blade1 1 0 blade1 only 1 # pos_x_Lcal:bld1_bld1_p000;
+pos_y_Lcal:bld1_bld1_p000 pos m y Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state pos blade1 1 0 blade1 only 2 # pos_y_Lcal:bld1_bld1_p000;
+pos_z_Lcal:bld1_bld1_p000 pos m z Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state pos blade1 1 0 blade1 only 3 # pos_z_Lcal:bld1_bld1_p000;
+pos_x_Lcal:bld1_bld1_p012 pos m x Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state pos blade1 10 1 blade1 only 1 # pos_x_Lcal:bld1_bld1_p012;
+pos_y_Lcal:bld1_bld1_p012 pos m y Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state pos blade1 10 1 blade1 only 2 # pos_y_Lcal:bld1_bld1_p012;
+pos_z_Lcal:bld1_bld1_p012 pos m z Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state pos blade1 10 1 blade1 only 3 # pos_z_Lcal:bld1_bld1_p012;
+pos_x_Lcal:bld1_bld1_p023 pos m x Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state pos blade1 16 1 blade1 only 1 # pos_x_Lcal:bld1_bld1_p023;
+pos_y_Lcal:bld1_bld1_p023 pos m y Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state pos blade1 16 1 blade1 only 2 # pos_y_Lcal:bld1_bld1_p023;
+pos_z_Lcal:bld1_bld1_p023 pos m z Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state pos blade1 16 1 blade1 only 3 # pos_z_Lcal:bld1_bld1_p023;
+pos_x_Lcal:bld1_bld1_p035 pos m x Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state pos blade1 19 1 blade1 only 1 # pos_x_Lcal:bld1_bld1_p035;
+pos_y_Lcal:bld1_bld1_p035 pos m y Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state pos blade1 19 1 blade1 only 2 # pos_y_Lcal:bld1_bld1_p035;
+pos_z_Lcal:bld1_bld1_p035 pos m z Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state pos blade1 19 1 blade1 only 3 # pos_z_Lcal:bld1_bld1_p035;
+pos_x_Lcal:bld1_bld1_p047 pos m x Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state pos blade1 21 1 blade1 only 1 # pos_x_Lcal:bld1_bld1_p047;
+pos_y_Lcal:bld1_bld1_p047 pos m y Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state pos blade1 21 1 blade1 only 2 # pos_y_Lcal:bld1_bld1_p047;
+pos_z_Lcal:bld1_bld1_p047 pos m z Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state pos blade1 21 1 blade1 only 3 # pos_z_Lcal:bld1_bld1_p047;
+pos_x_Lcal:bld1_bld1_p059 pos m x Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state pos blade1 23 1 blade1 only 1 # pos_x_Lcal:bld1_bld1_p059;
+pos_y_Lcal:bld1_bld1_p059 pos m y Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state pos blade1 23 1 blade1 only 2 # pos_y_Lcal:bld1_bld1_p059;
+pos_z_Lcal:bld1_bld1_p059 pos m z Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state pos blade1 23 1 blade1 only 3 # pos_z_Lcal:bld1_bld1_p059;
+pos_x_Lcal:bld1_bld1_p070 pos m x Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state pos blade1 25 1 blade1 only 1 # pos_x_Lcal:bld1_bld1_p070;
+pos_y_Lcal:bld1_bld1_p070 pos m y Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state pos blade1 25 1 blade1 only 2 # pos_y_Lcal:bld1_bld1_p070;
+pos_z_Lcal:bld1_bld1_p070 pos m z Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state pos blade1 25 1 blade1 only 3 # pos_z_Lcal:bld1_bld1_p070;
+pos_x_Lcal:bld1_bld1_p082 pos m x Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state pos blade1 27 1 blade1 only 1 # pos_x_Lcal:bld1_bld1_p082;
+pos_y_Lcal:bld1_bld1_p082 pos m y Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state pos blade1 27 1 blade1 only 2 # pos_y_Lcal:bld1_bld1_p082;
+pos_z_Lcal:bld1_bld1_p082 pos m z Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state pos blade1 27 1 blade1 only 3 # pos_z_Lcal:bld1_bld1_p082;
+pos_x_Lcal:bld1_bld1_p094 pos m x Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state pos blade1 29 1 blade1 only 1 # pos_x_Lcal:bld1_bld1_p094;
+pos_y_Lcal:bld1_bld1_p094 pos m y Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state pos blade1 29 1 blade1 only 2 # pos_y_Lcal:bld1_bld1_p094;
+pos_z_Lcal:bld1_bld1_p094 pos m z Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state pos blade1 29 1 blade1 only 3 # pos_z_Lcal:bld1_bld1_p094;
+pos_x_Lcal:bld1_bld1_p105 pos m x Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state pos blade1 31 1 blade1 only 1 # pos_x_Lcal:bld1_bld1_p105;
+pos_y_Lcal:bld1_bld1_p105 pos m y Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state pos blade1 31 1 blade1 only 2 # pos_y_Lcal:bld1_bld1_p105;
+pos_z_Lcal:bld1_bld1_p105 pos m z Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state pos blade1 31 1 blade1 only 3 # pos_z_Lcal:bld1_bld1_p105;
+pos_x_Lcal:bld1_bld1_p117 pos m x Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state pos blade1 33 1 blade1 only 1 # pos_x_Lcal:bld1_bld1_p117;
+pos_y_Lcal:bld1_bld1_p117 pos m y Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state pos blade1 33 1 blade1 only 2 # pos_y_Lcal:bld1_bld1_p117;
+31
+pos_z_Lcal:bld1_bld1_p117 pos m z Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state pos blade1 33 1 blade1 only 3 # pos_z_Lcal:bld1_bld1_p117;
+pos_x_Lcal:bld2_bld2_p000 pos m x Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state pos blade2 1 0 blade2 only 1 # pos_x_Lcal:bld2_bld2_p000;
+pos_y_Lcal:bld2_bld2_p000 pos m y Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state pos blade2 1 0 blade2 only 2 # pos_y_Lcal:bld2_bld2_p000;
+pos_z_Lcal:bld2_bld2_p000 pos m z Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state pos blade2 1 0 blade2 only 3 # pos_z_Lcal:bld2_bld2_p000;
+pos_x_Lcal:bld2_bld2_p012 pos m x Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state pos blade2 10 1 blade2 only 1 # pos_x_Lcal:bld2_bld2_p012;
+pos_y_Lcal:bld2_bld2_p012 pos m y Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state pos blade2 10 1 blade2 only 2 # pos_y_Lcal:bld2_bld2_p012;
+pos_z_Lcal:bld2_bld2_p012 pos m z Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state pos blade2 10 1 blade2 only 3 # pos_z_Lcal:bld2_bld2_p012;
+pos_x_Lcal:bld2_bld2_p023 pos m x Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state pos blade2 16 1 blade2 only 1 # pos_x_Lcal:bld2_bld2_p023;
+pos_y_Lcal:bld2_bld2_p023 pos m y Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state pos blade2 16 1 blade2 only 2 # pos_y_Lcal:bld2_bld2_p023;
+pos_z_Lcal:bld2_bld2_p023 pos m z Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state pos blade2 16 1 blade2 only 3 # pos_z_Lcal:bld2_bld2_p023;
+pos_x_Lcal:bld2_bld2_p035 pos m x Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state pos blade2 19 1 blade2 only 1 # pos_x_Lcal:bld2_bld2_p035;
+pos_y_Lcal:bld2_bld2_p035 pos m y Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state pos blade2 19 1 blade2 only 2 # pos_y_Lcal:bld2_bld2_p035;
+pos_z_Lcal:bld2_bld2_p035 pos m z Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state pos blade2 19 1 blade2 only 3 # pos_z_Lcal:bld2_bld2_p035;
+pos_x_Lcal:bld2_bld2_p047 pos m x Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state pos blade2 21 1 blade2 only 1 # pos_x_Lcal:bld2_bld2_p047;
+pos_y_Lcal:bld2_bld2_p047 pos m y Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state pos blade2 21 1 blade2 only 2 # pos_y_Lcal:bld2_bld2_p047;
+pos_z_Lcal:bld2_bld2_p047 pos m z Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state pos blade2 21 1 blade2 only 3 # pos_z_Lcal:bld2_bld2_p047;
+pos_x_Lcal:bld2_bld2_p059 pos m x Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state pos blade2 23 1 blade2 only 1 # pos_x_Lcal:bld2_bld2_p059;
+pos_y_Lcal:bld2_bld2_p059 pos m y Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state pos blade2 23 1 blade2 only 2 # pos_y_Lcal:bld2_bld2_p059;
+pos_z_Lcal:bld2_bld2_p059 pos m z Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state pos blade2 23 1 blade2 only 3 # pos_z_Lcal:bld2_bld2_p059;
+pos_x_Lcal:bld2_bld2_p070 pos m x Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state pos blade2 25 1 blade2 only 1 # pos_x_Lcal:bld2_bld2_p070;
+pos_y_Lcal:bld2_bld2_p070 pos m y Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state pos blade2 25 1 blade2 only 2 # pos_y_Lcal:bld2_bld2_p070;
+pos_z_Lcal:bld2_bld2_p070 pos m z Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state pos blade2 25 1 blade2 only 3 # pos_z_Lcal:bld2_bld2_p070;
+pos_x_Lcal:bld2_bld2_p082 pos m x Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state pos blade2 27 1 blade2 only 1 # pos_x_Lcal:bld2_bld2_p082;
+pos_y_Lcal:bld2_bld2_p082 pos m y Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state pos blade2 27 1 blade2 only 2 # pos_y_Lcal:bld2_bld2_p082;
+pos_z_Lcal:bld2_bld2_p082 pos m z Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state pos blade2 27 1 blade2 only 3 # pos_z_Lcal:bld2_bld2_p082;
+pos_x_Lcal:bld2_bld2_p094 pos m x Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state pos blade2 29 1 blade2 only 1 # pos_x_Lcal:bld2_bld2_p094;
+pos_y_Lcal:bld2_bld2_p094 pos m y Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state pos blade2 29 1 blade2 only 2 # pos_y_Lcal:bld2_bld2_p094;
+pos_z_Lcal:bld2_bld2_p094 pos m z Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state pos blade2 29 1 blade2 only 3 # pos_z_Lcal:bld2_bld2_p094;
+pos_x_Lcal:bld2_bld2_p105 pos m x Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state pos blade2 31 1 blade2 only 1 # pos_x_Lcal:bld2_bld2_p105;
+pos_y_Lcal:bld2_bld2_p105 pos m y Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state pos blade2 31 1 blade2 only 2 # pos_y_Lcal:bld2_bld2_p105;
+pos_z_Lcal:bld2_bld2_p105 pos m z Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state pos blade2 31 1 blade2 only 3 # pos_z_Lcal:bld2_bld2_p105;
+pos_x_Lcal:bld2_bld2_p117 pos m x Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state pos blade2 33 1 blade2 only 1 # pos_x_Lcal:bld2_bld2_p117;
+pos_y_Lcal:bld2_bld2_p117 pos m y Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state pos blade2 33 1 blade2 only 2 # pos_y_Lcal:bld2_bld2_p117;
+pos_z_Lcal:bld2_bld2_p117 pos m z Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state pos blade2 33 1 blade2 only 3 # pos_z_Lcal:bld2_bld2_p117;
+pos_x_Lcal:bld3_bld3_p000 pos m x Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state pos blade3 1 0 blade3 only 1 # pos_x_Lcal:bld3_bld3_p000;
+pos_y_Lcal:bld3_bld3_p000 pos m y Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state pos blade3 1 0 blade3 only 2 # pos_y_Lcal:bld3_bld3_p000;
+pos_z_Lcal:bld3_bld3_p000 pos m z Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy state pos blade3 1 0 blade3 only 3 # pos_z_Lcal:bld3_bld3_p000;
+pos_x_Lcal:bld3_bld3_p012 pos m x Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state pos blade3 10 1 blade3 only 1 # pos_x_Lcal:bld3_bld3_p012;
+pos_y_Lcal:bld3_bld3_p012 pos m y Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state pos blade3 10 1 blade3 only 2 # pos_y_Lcal:bld3_bld3_p012;
+pos_z_Lcal:bld3_bld3_p012 pos m z Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy state pos blade3 10 1 blade3 only 3 # pos_z_Lcal:bld3_bld3_p012;
+pos_x_Lcal:bld3_bld3_p023 pos m x Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state pos blade3 16 1 blade3 only 1 # pos_x_Lcal:bld3_bld3_p023;
+pos_y_Lcal:bld3_bld3_p023 pos m y Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state pos blade3 16 1 blade3 only 2 # pos_y_Lcal:bld3_bld3_p023;
+pos_z_Lcal:bld3_bld3_p023 pos m z Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy state pos blade3 16 1 blade3 only 3 # pos_z_Lcal:bld3_bld3_p023;
+pos_x_Lcal:bld3_bld3_p035 pos m x Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state pos blade3 19 1 blade3 only 1 # pos_x_Lcal:bld3_bld3_p035;
+pos_y_Lcal:bld3_bld3_p035 pos m y Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state pos blade3 19 1 blade3 only 2 # pos_y_Lcal:bld3_bld3_p035;
+pos_z_Lcal:bld3_bld3_p035 pos m z Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy state pos blade3 19 1 blade3 only 3 # pos_z_Lcal:bld3_bld3_p035;
+pos_x_Lcal:bld3_bld3_p047 pos m x Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state pos blade3 21 1 blade3 only 1 # pos_x_Lcal:bld3_bld3_p047;
+pos_y_Lcal:bld3_bld3_p047 pos m y Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state pos blade3 21 1 blade3 only 2 # pos_y_Lcal:bld3_bld3_p047;
+pos_z_Lcal:bld3_bld3_p047 pos m z Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy state pos blade3 21 1 blade3 only 3 # pos_z_Lcal:bld3_bld3_p047;
+pos_x_Lcal:bld3_bld3_p059 pos m x Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state pos blade3 23 1 blade3 only 1 # pos_x_Lcal:bld3_bld3_p059;
+pos_y_Lcal:bld3_bld3_p059 pos m y Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state pos blade3 23 1 blade3 only 2 # pos_y_Lcal:bld3_bld3_p059;
+pos_z_Lcal:bld3_bld3_p059 pos m z Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy state pos blade3 23 1 blade3 only 3 # pos_z_Lcal:bld3_bld3_p059;
+pos_x_Lcal:bld3_bld3_p070 pos m x Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state pos blade3 25 1 blade3 only 1 # pos_x_Lcal:bld3_bld3_p070;
+pos_y_Lcal:bld3_bld3_p070 pos m y Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state pos blade3 25 1 blade3 only 2 # pos_y_Lcal:bld3_bld3_p070;
+pos_z_Lcal:bld3_bld3_p070 pos m z Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy state pos blade3 25 1 blade3 only 3 # pos_z_Lcal:bld3_bld3_p070;
+pos_x_Lcal:bld3_bld3_p082 pos m x Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state pos blade3 27 1 blade3 only 1 # pos_x_Lcal:bld3_bld3_p082;
+pos_y_Lcal:bld3_bld3_p082 pos m y Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state pos blade3 27 1 blade3 only 2 # pos_y_Lcal:bld3_bld3_p082;
+pos_z_Lcal:bld3_bld3_p082 pos m z Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy state pos blade3 27 1 blade3 only 3 # pos_z_Lcal:bld3_bld3_p082;
+pos_x_Lcal:bld3_bld3_p094 pos m x Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state pos blade3 29 1 blade3 only 1 # pos_x_Lcal:bld3_bld3_p094;
+pos_y_Lcal:bld3_bld3_p094 pos m y Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state pos blade3 29 1 blade3 only 2 # pos_y_Lcal:bld3_bld3_p094;
+pos_z_Lcal:bld3_bld3_p094 pos m z Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy state pos blade3 29 1 blade3 only 3 # pos_z_Lcal:bld3_bld3_p094;
+pos_x_Lcal:bld3_bld3_p105 pos m x Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state pos blade3 31 1 blade3 only 1 # pos_x_Lcal:bld3_bld3_p105;
+pos_y_Lcal:bld3_bld3_p105 pos m y Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state pos blade3 31 1 blade3 only 2 # pos_y_Lcal:bld3_bld3_p105;
+pos_z_Lcal:bld3_bld3_p105 pos m z Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy state pos blade3 31 1 blade3 only 3 # pos_z_Lcal:bld3_bld3_p105;
+pos_x_Lcal:bld3_bld3_p117 pos m x Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state pos blade3 33 1 blade3 only 1 # pos_x_Lcal:bld3_bld3_p117;
+pos_y_Lcal:bld3_bld3_p117 pos m y Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state pos blade3 33 1 blade3 only 2 # pos_y_Lcal:bld3_bld3_p117;
+pos_z_Lcal:bld3_bld3_p117 pos m z Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy state pos blade3 33 1 blade3 only 3 # pos_z_Lcal:bld3_bld3_p117;
+32
+Channel id Sensor type Unit dir Cood key Coord. system comp. key Structural comp. x-coord y-coord z-coord node hawc2 command
+rot_q0_Gbal_twr_n144 rot rad q0 Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy state_rot eulerp tower 9 1 global only 1 # rot_q0_Gbal_twr_n144;
+rot_q1_Gbal_twr_n144 rot rad q1 Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy state_rot eulerp tower 9 1 global only 2 # rot_q1_Gbal_twr_n144;
+rot_q2_Gbal_twr_n144 rot rad q2 Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy state_rot eulerp tower 9 1 global only 3 # rot_q2_Gbal_twr_n144;
+rot_q3_Gbal_twr_n144 rot rad q3 Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy state_rot eulerp tower 9 1 global only 4 # rot_q3_Gbal_twr_n144;
+rot_q0_Gbal_twr_n135 rot rad q0 Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy state_rot eulerp tower 8 1 global only 1 # rot_q0_Gbal_twr_n135;
+rot_q1_Gbal_twr_n135 rot rad q1 Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy state_rot eulerp tower 8 1 global only 2 # rot_q1_Gbal_twr_n135;
+rot_q2_Gbal_twr_n135 rot rad q2 Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy state_rot eulerp tower 8 1 global only 3 # rot_q2_Gbal_twr_n135;
+rot_q3_Gbal_twr_n135 rot rad q3 Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy state_rot eulerp tower 8 1 global only 4 # rot_q3_Gbal_twr_n135;
+rot_q0_Gbal_twr_n120 rot rad q0 Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy state_rot eulerp tower 7 1 global only 1 # rot_q0_Gbal_twr_n120;
+rot_q1_Gbal_twr_n120 rot rad q1 Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy state_rot eulerp tower 7 1 global only 2 # rot_q1_Gbal_twr_n120;
+rot_q2_Gbal_twr_n120 rot rad q2 Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy state_rot eulerp tower 7 1 global only 3 # rot_q2_Gbal_twr_n120;
+rot_q3_Gbal_twr_n120 rot rad q3 Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy state_rot eulerp tower 7 1 global only 4 # rot_q3_Gbal_twr_n120;
+rot_q0_Gbal_twr_n105 rot rad q0 Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy state_rot eulerp tower 6 1 global only 1 # rot_q0_Gbal_twr_n105;
+rot_q1_Gbal_twr_n105 rot rad q1 Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy state_rot eulerp tower 6 1 global only 2 # rot_q1_Gbal_twr_n105;
+rot_q2_Gbal_twr_n105 rot rad q2 Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy state_rot eulerp tower 6 1 global only 3 # rot_q2_Gbal_twr_n105;
+rot_q3_Gbal_twr_n105 rot rad q3 Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy state_rot eulerp tower 6 1 global only 4 # rot_q3_Gbal_twr_n105;
+rot_q0_Gbal_twr_n090 rot rad q0 Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy state_rot eulerp tower 5 1 global only 1 # rot_q0_Gbal_twr_n090;
+rot_q1_Gbal_twr_n090 rot rad q1 Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy state_rot eulerp tower 5 1 global only 2 # rot_q1_Gbal_twr_n090;
+rot_q2_Gbal_twr_n090 rot rad q2 Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy state_rot eulerp tower 5 1 global only 3 # rot_q2_Gbal_twr_n090;
+rot_q3_Gbal_twr_n090 rot rad q3 Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy state_rot eulerp tower 5 1 global only 4 # rot_q3_Gbal_twr_n090;
+rot_q0_Gbal_twr_n075 rot rad q0 Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy state_rot eulerp tower 4 1 global only 1 # rot_q0_Gbal_twr_n075;
+rot_q1_Gbal_twr_n075 rot rad q1 Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy state_rot eulerp tower 4 1 global only 2 # rot_q1_Gbal_twr_n075;
+rot_q2_Gbal_twr_n075 rot rad q2 Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy state_rot eulerp tower 4 1 global only 3 # rot_q2_Gbal_twr_n075;
+rot_q3_Gbal_twr_n075 rot rad q3 Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy state_rot eulerp tower 4 1 global only 4 # rot_q3_Gbal_twr_n075;
+rot_q0_Gbal_twr_n060 rot rad q0 Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy state_rot eulerp tower 3 1 global only 1 # rot_q0_Gbal_twr_n060;
+rot_q1_Gbal_twr_n060 rot rad q1 Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy state_rot eulerp tower 3 1 global only 2 # rot_q1_Gbal_twr_n060;
+rot_q2_Gbal_twr_n060 rot rad q2 Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy state_rot eulerp tower 3 1 global only 3 # rot_q2_Gbal_twr_n060;
+rot_q3_Gbal_twr_n060 rot rad q3 Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy state_rot eulerp tower 3 1 global only 4 # rot_q3_Gbal_twr_n060;
+rot_q0_Gbal_twr_n045 rot rad q0 Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy state_rot eulerp tower 2 1 global only 1 # rot_q0_Gbal_twr_n045;
+rot_q1_Gbal_twr_n045 rot rad q1 Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy state_rot eulerp tower 2 1 global only 2 # rot_q1_Gbal_twr_n045;
+rot_q2_Gbal_twr_n045 rot rad q2 Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy state_rot eulerp tower 2 1 global only 3 # rot_q2_Gbal_twr_n045;
+rot_q3_Gbal_twr_n045 rot rad q3 Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy state_rot eulerp tower 2 1 global only 4 # rot_q3_Gbal_twr_n045;
+rot_q0_Gbal_twr_n030 rot rad q0 Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy state_rot eulerp tower 1 1 global only 1 # rot_q0_Gbal_twr_n030;
+rot_q1_Gbal_twr_n030 rot rad q1 Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy state_rot eulerp tower 1 1 global only 2 # rot_q1_Gbal_twr_n030;
+rot_q2_Gbal_twr_n030 rot rad q2 Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy state_rot eulerp tower 1 1 global only 3 # rot_q2_Gbal_twr_n030;
+rot_q3_Gbal_twr_n030 rot rad q3 Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy state_rot eulerp tower 1 1 global only 4 # rot_q3_Gbal_twr_n030;
+rot_q0_Gbal_twr_n015 rot rad q0 Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy state_rot eulerp tower 1 0 global only 1 # rot_q0_Gbal_twr_n015;
+rot_q1_Gbal_twr_n015 rot rad q1 Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy state_rot eulerp tower 1 0 global only 2 # rot_q1_Gbal_twr_n015;
+rot_q2_Gbal_twr_n015 rot rad q2 Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy state_rot eulerp tower 1 0 global only 3 # rot_q2_Gbal_twr_n015;
+rot_q3_Gbal_twr_n015 rot rad q3 Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy state_rot eulerp tower 1 0 global only 4 # rot_q3_Gbal_twr_n015;
+rot_q0_Gbal_mnp_n015 rot rad q0 Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy state_rot eulerp monopile 9 1 global only 1 # rot_q0_Gbal_mnp_n015;
+rot_q1_Gbal_mnp_n015 rot rad q1 Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy state_rot eulerp monopile 9 1 global only 2 # rot_q1_Gbal_mnp_n015;
+rot_q2_Gbal_mnp_n015 rot rad q2 Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy state_rot eulerp monopile 9 1 global only 3 # rot_q2_Gbal_mnp_n015;
+rot_q3_Gbal_mnp_n015 rot rad q3 Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy state_rot eulerp monopile 9 1 global only 4 # rot_q3_Gbal_mnp_n015;
+rot_q0_Gbal_mnp_n010 rot rad q0 Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy state_rot eulerp monopile 8 1 global only 1 # rot_q0_Gbal_mnp_n010;
+rot_q1_Gbal_mnp_n010 rot rad q1 Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy state_rot eulerp monopile 8 1 global only 2 # rot_q1_Gbal_mnp_n010;
+rot_q2_Gbal_mnp_n010 rot rad q2 Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy state_rot eulerp monopile 8 1 global only 3 # rot_q2_Gbal_mnp_n010;
+rot_q3_Gbal_mnp_n010 rot rad q3 Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy state_rot eulerp monopile 8 1 global only 4 # rot_q3_Gbal_mnp_n010;
+rot_q0_Gbal_mnp_n005 rot rad q0 Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy state_rot eulerp monopile 7 1 global only 1 # rot_q0_Gbal_mnp_n005;
+rot_q1_Gbal_mnp_n005 rot rad q1 Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy state_rot eulerp monopile 7 1 global only 2 # rot_q1_Gbal_mnp_n005;
+rot_q2_Gbal_mnp_n005 rot rad q2 Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy state_rot eulerp monopile 7 1 global only 3 # rot_q2_Gbal_mnp_n005;
+rot_q3_Gbal_mnp_n005 rot rad q3 Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy state_rot eulerp monopile 7 1 global only 4 # rot_q3_Gbal_mnp_n005;
+rot_q0_Gbal_mnp_p000 rot rad q0 Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy state_rot eulerp monopile 6 1 global only 1 # rot_q0_Gbal_mnp_p000;
+rot_q1_Gbal_mnp_p000 rot rad q1 Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy state_rot eulerp monopile 6 1 global only 2 # rot_q1_Gbal_mnp_p000;
+rot_q2_Gbal_mnp_p000 rot rad q2 Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy state_rot eulerp monopile 6 1 global only 3 # rot_q2_Gbal_mnp_p000;
+rot_q3_Gbal_mnp_p000 rot rad q3 Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy state_rot eulerp monopile 6 1 global only 4 # rot_q3_Gbal_mnp_p000;
+rot_q0_Gbal_mnp_p005 rot rad q0 Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy state_rot eulerp monopile 5 1 global only 1 # rot_q0_Gbal_mnp_p005;
+rot_q1_Gbal_mnp_p005 rot rad q1 Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy state_rot eulerp monopile 5 1 global only 2 # rot_q1_Gbal_mnp_p005;
+rot_q2_Gbal_mnp_p005 rot rad q2 Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy state_rot eulerp monopile 5 1 global only 3 # rot_q2_Gbal_mnp_p005;
+rot_q3_Gbal_mnp_p005 rot rad q3 Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy state_rot eulerp monopile 5 1 global only 4 # rot_q3_Gbal_mnp_p005;
+rot_q0_Gbal_mnp_p010 rot rad q0 Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy state_rot eulerp monopile 4 1 global only 1 # rot_q0_Gbal_mnp_p010;
+rot_q1_Gbal_mnp_p010 rot rad q1 Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy state_rot eulerp monopile 4 1 global only 2 # rot_q1_Gbal_mnp_p010;
+rot_q2_Gbal_mnp_p010 rot rad q2 Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy state_rot eulerp monopile 4 1 global only 3 # rot_q2_Gbal_mnp_p010;
+rot_q3_Gbal_mnp_p010 rot rad q3 Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy state_rot eulerp monopile 4 1 global only 4 # rot_q3_Gbal_mnp_p010;
+rot_q0_Gbal_mnp_p015 rot rad q0 Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy state_rot eulerp monopile 3 1 global only 1 # rot_q0_Gbal_mnp_p015;
+rot_q1_Gbal_mnp_p015 rot rad q1 Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy state_rot eulerp monopile 3 1 global only 2 # rot_q1_Gbal_mnp_p015;
+rot_q2_Gbal_mnp_p015 rot rad q2 Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy state_rot eulerp monopile 3 1 global only 3 # rot_q2_Gbal_mnp_p015;
+rot_q3_Gbal_mnp_p015 rot rad q3 Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy state_rot eulerp monopile 3 1 global only 4 # rot_q3_Gbal_mnp_p015;
+rot_q0_Gbal_mnp_p020 rot rad q0 Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy state_rot eulerp monopile 2 1 global only 1 # rot_q0_Gbal_mnp_p020;
+rot_q1_Gbal_mnp_p020 rot rad q1 Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy state_rot eulerp monopile 2 1 global only 2 # rot_q1_Gbal_mnp_p020;
+rot_q2_Gbal_mnp_p020 rot rad q2 Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy state_rot eulerp monopile 2 1 global only 3 # rot_q2_Gbal_mnp_p020;
+rot_q3_Gbal_mnp_p020 rot rad q3 Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy state_rot eulerp monopile 2 1 global only 4 # rot_q3_Gbal_mnp_p020;
+rot_q0_Gbal_mnp_p025 rot rad q0 Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy state_rot eulerp monopile 1 1 global only 1 # rot_q0_Gbal_mnp_p025;
+rot_q1_Gbal_mnp_p025 rot rad q1 Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy state_rot eulerp monopile 1 1 global only 2 # rot_q1_Gbal_mnp_p025;
+rot_q2_Gbal_mnp_p025 rot rad q2 Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy state_rot eulerp monopile 1 1 global only 3 # rot_q2_Gbal_mnp_p025;
+rot_q3_Gbal_mnp_p025 rot rad q3 Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy state_rot eulerp monopile 1 1 global only 4 # rot_q3_Gbal_mnp_p025;
+rot_q0_Gbal_mnp_p030 rot rad q0 Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy state_rot eulerp monopile 1 0 global only 1 # rot_q0_Gbal_mnp_p030;
+rot_q1_Gbal_mnp_p030 rot rad q1 Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy state_rot eulerp monopile 1 0 global only 2 # rot_q1_Gbal_mnp_p030;
+rot_q2_Gbal_mnp_p030 rot rad q2 Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy state_rot eulerp monopile 1 0 global only 3 # rot_q2_Gbal_mnp_p030;
+rot_q3_Gbal_mnp_p030 rot rad q3 Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy state_rot eulerp monopile 1 0 global only 4 # rot_q3_Gbal_mnp_p030;
+rot_q0_Gbal_emb-mnp_p030 rot rad q0 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy state_rot eulerp embedded_monopile 9 1 global only 1 # rot_q0_Gbal_emb-mnp_p030;
+rot_q1_Gbal_emb-mnp_p030 rot rad q1 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy state_rot eulerp embedded_monopile 9 1 global only 2 # rot_q1_Gbal_emb-mnp_p030;
+rot_q2_Gbal_emb-mnp_p030 rot rad q2 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy state_rot eulerp embedded_monopile 9 1 global only 3 # rot_q2_Gbal_emb-mnp_p030;
+rot_q3_Gbal_emb-mnp_p030 rot rad q3 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy state_rot eulerp embedded_monopile 9 1 global only 4 # rot_q3_Gbal_emb-mnp_p030;
+rot_q0_Gbal_emb-mnp_p035 rot rad q0 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy state_rot eulerp embedded_monopile 8 1 global only 1 # rot_q0_Gbal_emb-mnp_p035;
+rot_q1_Gbal_emb-mnp_p035 rot rad q1 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy state_rot eulerp embedded_monopile 8 1 global only 2 # rot_q1_Gbal_emb-mnp_p035;
+rot_q2_Gbal_emb-mnp_p035 rot rad q2 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy state_rot eulerp embedded_monopile 8 1 global only 3 # rot_q2_Gbal_emb-mnp_p035;
+rot_q3_Gbal_emb-mnp_p035 rot rad q3 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy state_rot eulerp embedded_monopile 8 1 global only 4 # rot_q3_Gbal_emb-mnp_p035;
+rot_q0_Gbal_emb-mnp_p040 rot rad q0 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy state_rot eulerp embedded_monopile 7 1 global only 1 # rot_q0_Gbal_emb-mnp_p040;
+rot_q1_Gbal_emb-mnp_p040 rot rad q1 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy state_rot eulerp embedded_monopile 7 1 global only 2 # rot_q1_Gbal_emb-mnp_p040;
+rot_q2_Gbal_emb-mnp_p040 rot rad q2 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy state_rot eulerp embedded_monopile 7 1 global only 3 # rot_q2_Gbal_emb-mnp_p040;
+rot_q3_Gbal_emb-mnp_p040 rot rad q3 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy state_rot eulerp embedded_monopile 7 1 global only 4 # rot_q3_Gbal_emb-mnp_p040;
+rot_q0_Gbal_emb-mnp_p045 rot rad q0 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy state_rot eulerp embedded_monopile 6 1 global only 1 # rot_q0_Gbal_emb-mnp_p045;
+rot_q1_Gbal_emb-mnp_p045 rot rad q1 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy state_rot eulerp embedded_monopile 6 1 global only 2 # rot_q1_Gbal_emb-mnp_p045;
+rot_q2_Gbal_emb-mnp_p045 rot rad q2 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy state_rot eulerp embedded_monopile 6 1 global only 3 # rot_q2_Gbal_emb-mnp_p045;
+rot_q3_Gbal_emb-mnp_p045 rot rad q3 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy state_rot eulerp embedded_monopile 6 1 global only 4 # rot_q3_Gbal_emb-mnp_p045;
+rot_q0_Gbal_emb-mnp_p050 rot rad q0 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy state_rot eulerp embedded_monopile 5 1 global only 1 # rot_q0_Gbal_emb-mnp_p050;
+rot_q1_Gbal_emb-mnp_p050 rot rad q1 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy state_rot eulerp embedded_monopile 5 1 global only 2 # rot_q1_Gbal_emb-mnp_p050;
+rot_q2_Gbal_emb-mnp_p050 rot rad q2 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy state_rot eulerp embedded_monopile 5 1 global only 3 # rot_q2_Gbal_emb-mnp_p050;
+rot_q3_Gbal_emb-mnp_p050 rot rad q3 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy state_rot eulerp embedded_monopile 5 1 global only 4 # rot_q3_Gbal_emb-mnp_p050;
+rot_q0_Gbal_emb-mnp_p055 rot rad q0 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy state_rot eulerp embedded_monopile 4 1 global only 1 # rot_q0_Gbal_emb-mnp_p055;
+rot_q1_Gbal_emb-mnp_p055 rot rad q1 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy state_rot eulerp embedded_monopile 4 1 global only 2 # rot_q1_Gbal_emb-mnp_p055;
+rot_q2_Gbal_emb-mnp_p055 rot rad q2 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy state_rot eulerp embedded_monopile 4 1 global only 3 # rot_q2_Gbal_emb-mnp_p055;
+rot_q3_Gbal_emb-mnp_p055 rot rad q3 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy state_rot eulerp embedded_monopile 4 1 global only 4 # rot_q3_Gbal_emb-mnp_p055;
+rot_q0_Gbal_emb-mnp_p060 rot rad q0 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy state_rot eulerp embedded_monopile 3 1 global only 1 # rot_q0_Gbal_emb-mnp_p060;
+rot_q1_Gbal_emb-mnp_p060 rot rad q1 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy state_rot eulerp embedded_monopile 3 1 global only 2 # rot_q1_Gbal_emb-mnp_p060;
+rot_q2_Gbal_emb-mnp_p060 rot rad q2 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy state_rot eulerp embedded_monopile 3 1 global only 3 # rot_q2_Gbal_emb-mnp_p060;
+rot_q3_Gbal_emb-mnp_p060 rot rad q3 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy state_rot eulerp embedded_monopile 3 1 global only 4 # rot_q3_Gbal_emb-mnp_p060;
+rot_q0_Gbal_emb-mnp_p065 rot rad q0 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy state_rot eulerp embedded_monopile 2 1 global only 1 # rot_q0_Gbal_emb-mnp_p065;
+rot_q1_Gbal_emb-mnp_p065 rot rad q1 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy state_rot eulerp embedded_monopile 2 1 global only 2 # rot_q1_Gbal_emb-mnp_p065;
+rot_q2_Gbal_emb-mnp_p065 rot rad q2 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy state_rot eulerp embedded_monopile 2 1 global only 3 # rot_q2_Gbal_emb-mnp_p065;
+rot_q3_Gbal_emb-mnp_p065 rot rad q3 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy state_rot eulerp embedded_monopile 2 1 global only 4 # rot_q3_Gbal_emb-mnp_p065;
+rot_q0_Gbal_emb-mnp_p070 rot rad q0 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy state_rot eulerp embedded_monopile 1 1 global only 1 # rot_q0_Gbal_emb-mnp_p070;
+rot_q1_Gbal_emb-mnp_p070 rot rad q1 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy state_rot eulerp embedded_monopile 1 1 global only 2 # rot_q1_Gbal_emb-mnp_p070;
+rot_q2_Gbal_emb-mnp_p070 rot rad q2 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy state_rot eulerp embedded_monopile 1 1 global only 3 # rot_q2_Gbal_emb-mnp_p070;
+rot_q3_Gbal_emb-mnp_p070 rot rad q3 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy state_rot eulerp embedded_monopile 1 1 global only 4 # rot_q3_Gbal_emb-mnp_p070;
+rot_q0_Gbal_emb-mnp_p075 rot rad q0 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy state_rot eulerp embedded_monopile 1 0 global only 1 # rot_q0_Gbal_emb-mnp_p075;
+rot_q1_Gbal_emb-mnp_p075 rot rad q1 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy state_rot eulerp embedded_monopile 1 0 global only 2 # rot_q1_Gbal_emb-mnp_p075;
+rot_q2_Gbal_emb-mnp_p075 rot rad q2 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy state_rot eulerp embedded_monopile 1 0 global only 3 # rot_q2_Gbal_emb-mnp_p075;
+rot_q3_Gbal_emb-mnp_p075 rot rad q3 Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy state_rot eulerp embedded_monopile 1 0 global only 4 # rot_q3_Gbal_emb-mnp_p075;
+33
+Channel id Sensor type Unit dir Cood key Coord. system comp. key Structural comp. x-coord y-coord z-coord node hawc2 command
+moment_x_Gbal_twr_n144 moment Nm x Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy momentvec tower 9 2 global only 1 # moment_x_Gbal_twr_n144;
+moment_y_Gbal_twr_n144 moment Nm y Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy momentvec tower 9 2 global only 2 # moment_y_Gbal_twr_n144;
+moment_z_Gbal_twr_n144 moment Nm z Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy momentvec tower 9 2 global only 3 # moment_z_Gbal_twr_n144;
+moment_x_Gbal_twr_n135 moment Nm x Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy momentvec tower 8 2 global only 1 # moment_x_Gbal_twr_n135;
+moment_y_Gbal_twr_n135 moment Nm y Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy momentvec tower 8 2 global only 2 # moment_y_Gbal_twr_n135;
+moment_z_Gbal_twr_n135 moment Nm z Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy momentvec tower 8 2 global only 3 # moment_z_Gbal_twr_n135;
+moment_x_Gbal_twr_n120 moment Nm x Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy momentvec tower 7 2 global only 1 # moment_x_Gbal_twr_n120;
+moment_y_Gbal_twr_n120 moment Nm y Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy momentvec tower 7 2 global only 2 # moment_y_Gbal_twr_n120;
+moment_z_Gbal_twr_n120 moment Nm z Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy momentvec tower 7 2 global only 3 # moment_z_Gbal_twr_n120;
+moment_x_Gbal_twr_n105 moment Nm x Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy momentvec tower 6 2 global only 1 # moment_x_Gbal_twr_n105;
+moment_y_Gbal_twr_n105 moment Nm y Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy momentvec tower 6 2 global only 2 # moment_y_Gbal_twr_n105;
+moment_z_Gbal_twr_n105 moment Nm z Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy momentvec tower 6 2 global only 3 # moment_z_Gbal_twr_n105;
+moment_x_Gbal_twr_n090 moment Nm x Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy momentvec tower 5 2 global only 1 # moment_x_Gbal_twr_n090;
+moment_y_Gbal_twr_n090 moment Nm y Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy momentvec tower 5 2 global only 2 # moment_y_Gbal_twr_n090;
+moment_z_Gbal_twr_n090 moment Nm z Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy momentvec tower 5 2 global only 3 # moment_z_Gbal_twr_n090;
+moment_x_Gbal_twr_n075 moment Nm x Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy momentvec tower 4 2 global only 1 # moment_x_Gbal_twr_n075;
+moment_y_Gbal_twr_n075 moment Nm y Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy momentvec tower 4 2 global only 2 # moment_y_Gbal_twr_n075;
+moment_z_Gbal_twr_n075 moment Nm z Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy momentvec tower 4 2 global only 3 # moment_z_Gbal_twr_n075;
+moment_x_Gbal_twr_n060 moment Nm x Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy momentvec tower 3 2 global only 1 # moment_x_Gbal_twr_n060;
+moment_y_Gbal_twr_n060 moment Nm y Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy momentvec tower 3 2 global only 2 # moment_y_Gbal_twr_n060;
+moment_z_Gbal_twr_n060 moment Nm z Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy momentvec tower 3 2 global only 3 # moment_z_Gbal_twr_n060;
+moment_x_Gbal_twr_n045 moment Nm x Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy momentvec tower 2 2 global only 1 # moment_x_Gbal_twr_n045;
+moment_y_Gbal_twr_n045 moment Nm y Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy momentvec tower 2 2 global only 2 # moment_y_Gbal_twr_n045;
+moment_z_Gbal_twr_n045 moment Nm z Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy momentvec tower 2 2 global only 3 # moment_z_Gbal_twr_n045;
+moment_x_Gbal_twr_n030 moment Nm x Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy momentvec tower 1 2 global only 1 # moment_x_Gbal_twr_n030;
+moment_y_Gbal_twr_n030 moment Nm y Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy momentvec tower 1 2 global only 2 # moment_y_Gbal_twr_n030;
+moment_z_Gbal_twr_n030 moment Nm z Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy momentvec tower 1 2 global only 3 # moment_z_Gbal_twr_n030;
+moment_x_Gbal_twr_n015 moment Nm x Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy momentvec tower 1 1 global only 1 # moment_x_Gbal_twr_n015;
+moment_y_Gbal_twr_n015 moment Nm y Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy momentvec tower 1 1 global only 2 # moment_y_Gbal_twr_n015;
+moment_z_Gbal_twr_n015 moment Nm z Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy momentvec tower 1 1 global only 3 # moment_z_Gbal_twr_n015;
+moment_x_Gbal_mnp_n015 moment Nm x Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy momentvec monopile 9 2 global only 1 # moment_x_Gbal_mnp_n015;
+moment_y_Gbal_mnp_n015 moment Nm y Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy momentvec monopile 9 2 global only 2 # moment_y_Gbal_mnp_n015;
+moment_z_Gbal_mnp_n015 moment Nm z Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy momentvec monopile 9 2 global only 3 # moment_z_Gbal_mnp_n015;
+moment_x_Gbal_mnp_n010 moment Nm x Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy momentvec monopile 8 2 global only 1 # moment_x_Gbal_mnp_n010;
+moment_y_Gbal_mnp_n010 moment Nm y Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy momentvec monopile 8 2 global only 2 # moment_y_Gbal_mnp_n010;
+moment_z_Gbal_mnp_n010 moment Nm z Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy momentvec monopile 8 2 global only 3 # moment_z_Gbal_mnp_n010;
+moment_x_Gbal_mnp_n005 moment Nm x Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy momentvec monopile 7 2 global only 1 # moment_x_Gbal_mnp_n005;
+moment_y_Gbal_mnp_n005 moment Nm y Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy momentvec monopile 7 2 global only 2 # moment_y_Gbal_mnp_n005;
+moment_z_Gbal_mnp_n005 moment Nm z Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy momentvec monopile 7 2 global only 3 # moment_z_Gbal_mnp_n005;
+moment_x_Gbal_mnp_p000 moment Nm x Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy momentvec monopile 6 2 global only 1 # moment_x_Gbal_mnp_p000;
+moment_y_Gbal_mnp_p000 moment Nm y Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy momentvec monopile 6 2 global only 2 # moment_y_Gbal_mnp_p000;
+moment_z_Gbal_mnp_p000 moment Nm z Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy momentvec monopile 6 2 global only 3 # moment_z_Gbal_mnp_p000;
+moment_x_Gbal_mnp_p005 moment Nm x Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy momentvec monopile 5 2 global only 1 # moment_x_Gbal_mnp_p005;
+moment_y_Gbal_mnp_p005 moment Nm y Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy momentvec monopile 5 2 global only 2 # moment_y_Gbal_mnp_p005;
+moment_z_Gbal_mnp_p005 moment Nm z Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy momentvec monopile 5 2 global only 3 # moment_z_Gbal_mnp_p005;
+moment_x_Gbal_mnp_p010 moment Nm x Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy momentvec monopile 4 2 global only 1 # moment_x_Gbal_mnp_p010;
+moment_y_Gbal_mnp_p010 moment Nm y Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy momentvec monopile 4 2 global only 2 # moment_y_Gbal_mnp_p010;
+moment_z_Gbal_mnp_p010 moment Nm z Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy momentvec monopile 4 2 global only 3 # moment_z_Gbal_mnp_p010;
+moment_x_Gbal_mnp_p015 moment Nm x Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy momentvec monopile 3 2 global only 1 # moment_x_Gbal_mnp_p015;
+moment_y_Gbal_mnp_p015 moment Nm y Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy momentvec monopile 3 2 global only 2 # moment_y_Gbal_mnp_p015;
+moment_z_Gbal_mnp_p015 moment Nm z Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy momentvec monopile 3 2 global only 3 # moment_z_Gbal_mnp_p015;
+moment_x_Gbal_mnp_p020 moment Nm x Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy momentvec monopile 2 2 global only 1 # moment_x_Gbal_mnp_p020;
+moment_y_Gbal_mnp_p020 moment Nm y Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy momentvec monopile 2 2 global only 2 # moment_y_Gbal_mnp_p020;
+moment_z_Gbal_mnp_p020 moment Nm z Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy momentvec monopile 2 2 global only 3 # moment_z_Gbal_mnp_p020;
+moment_x_Gbal_mnp_p025 moment Nm x Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy momentvec monopile 1 2 global only 1 # moment_x_Gbal_mnp_p025;
+moment_y_Gbal_mnp_p025 moment Nm y Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy momentvec monopile 1 2 global only 2 # moment_y_Gbal_mnp_p025;
+moment_z_Gbal_mnp_p025 moment Nm z Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy momentvec monopile 1 2 global only 3 # moment_z_Gbal_mnp_p025;
+moment_x_Gbal_mnp_p030 moment Nm x Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy momentvec monopile 1 1 global only 1 # moment_x_Gbal_mnp_p030;
+moment_y_Gbal_mnp_p030 moment Nm y Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy momentvec monopile 1 1 global only 2 # moment_y_Gbal_mnp_p030;
+moment_z_Gbal_mnp_p030 moment Nm z Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy momentvec monopile 1 1 global only 3 # moment_z_Gbal_mnp_p030;
+moment_x_Gbal_emb-mnp_p030 moment Nm x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy momentvec embedded_monopile 9 2 global only 1 # moment_x_Gbal_emb-mnp_p030;
+moment_y_Gbal_emb-mnp_p030 moment Nm y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy momentvec embedded_monopile 9 2 global only 2 # moment_y_Gbal_emb-mnp_p030;
+moment_z_Gbal_emb-mnp_p030 moment Nm z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy momentvec embedded_monopile 9 2 global only 3 # moment_z_Gbal_emb-mnp_p030;
+moment_x_Gbal_emb-mnp_p035 moment Nm x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy momentvec embedded_monopile 8 2 global only 1 # moment_x_Gbal_emb-mnp_p035;
+moment_y_Gbal_emb-mnp_p035 moment Nm y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy momentvec embedded_monopile 8 2 global only 2 # moment_y_Gbal_emb-mnp_p035;
+moment_z_Gbal_emb-mnp_p035 moment Nm z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy momentvec embedded_monopile 8 2 global only 3 # moment_z_Gbal_emb-mnp_p035;
+moment_x_Gbal_emb-mnp_p040 moment Nm x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy momentvec embedded_monopile 7 2 global only 1 # moment_x_Gbal_emb-mnp_p040;
+moment_y_Gbal_emb-mnp_p040 moment Nm y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy momentvec embedded_monopile 7 2 global only 2 # moment_y_Gbal_emb-mnp_p040;
+moment_z_Gbal_emb-mnp_p040 moment Nm z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy momentvec embedded_monopile 7 2 global only 3 # moment_z_Gbal_emb-mnp_p040;
+moment_x_Gbal_emb-mnp_p045 moment Nm x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy momentvec embedded_monopile 6 2 global only 1 # moment_x_Gbal_emb-mnp_p045;
+moment_y_Gbal_emb-mnp_p045 moment Nm y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy momentvec embedded_monopile 6 2 global only 2 # moment_y_Gbal_emb-mnp_p045;
+moment_z_Gbal_emb-mnp_p045 moment Nm z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy momentvec embedded_monopile 6 2 global only 3 # moment_z_Gbal_emb-mnp_p045;
+moment_x_Gbal_emb-mnp_p050 moment Nm x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy momentvec embedded_monopile 5 2 global only 1 # moment_x_Gbal_emb-mnp_p050;
+moment_y_Gbal_emb-mnp_p050 moment Nm y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy momentvec embedded_monopile 5 2 global only 2 # moment_y_Gbal_emb-mnp_p050;
+moment_z_Gbal_emb-mnp_p050 moment Nm z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy momentvec embedded_monopile 5 2 global only 3 # moment_z_Gbal_emb-mnp_p050;
+moment_x_Gbal_emb-mnp_p055 moment Nm x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy momentvec embedded_monopile 4 2 global only 1 # moment_x_Gbal_emb-mnp_p055;
+moment_y_Gbal_emb-mnp_p055 moment Nm y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy momentvec embedded_monopile 4 2 global only 2 # moment_y_Gbal_emb-mnp_p055;
+moment_z_Gbal_emb-mnp_p055 moment Nm z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy momentvec embedded_monopile 4 2 global only 3 # moment_z_Gbal_emb-mnp_p055;
+moment_x_Gbal_emb-mnp_p060 moment Nm x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy momentvec embedded_monopile 3 2 global only 1 # moment_x_Gbal_emb-mnp_p060;
+moment_y_Gbal_emb-mnp_p060 moment Nm y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy momentvec embedded_monopile 3 2 global only 2 # moment_y_Gbal_emb-mnp_p060;
+moment_z_Gbal_emb-mnp_p060 moment Nm z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy momentvec embedded_monopile 3 2 global only 3 # moment_z_Gbal_emb-mnp_p060;
+moment_x_Gbal_emb-mnp_p065 moment Nm x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy momentvec embedded_monopile 2 2 global only 1 # moment_x_Gbal_emb-mnp_p065;
+moment_y_Gbal_emb-mnp_p065 moment Nm y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy momentvec embedded_monopile 2 2 global only 2 # moment_y_Gbal_emb-mnp_p065;
+moment_z_Gbal_emb-mnp_p065 moment Nm z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy momentvec embedded_monopile 2 2 global only 3 # moment_z_Gbal_emb-mnp_p065;
+moment_x_Gbal_emb-mnp_p070 moment Nm x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy momentvec embedded_monopile 1 2 global only 1 # moment_x_Gbal_emb-mnp_p070;
+moment_y_Gbal_emb-mnp_p070 moment Nm y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy momentvec embedded_monopile 1 2 global only 2 # moment_y_Gbal_emb-mnp_p070;
+moment_z_Gbal_emb-mnp_p070 moment Nm z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy momentvec embedded_monopile 1 2 global only 3 # moment_z_Gbal_emb-mnp_p070;
+moment_x_Gbal_emb-mnp_p075 moment Nm x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy momentvec embedded_monopile 1 1 global only 1 # moment_x_Gbal_emb-mnp_p075;
+moment_y_Gbal_emb-mnp_p075 moment Nm y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy momentvec embedded_monopile 1 1 global only 2 # moment_y_Gbal_emb-mnp_p075;
+moment_z_Gbal_emb-mnp_p075 moment Nm z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy momentvec embedded_monopile 1 1 global only 3 # moment_z_Gbal_emb-mnp_p075;
+moment_x_Lcal:bld1_bld1_p000 moment Nm x Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy momentvec blade1 1 1 blade1 only 1 # moment_x_Lcal:bld1_bld1_p000;
+moment_y_Lcal:bld1_bld1_p000 moment Nm y Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy momentvec blade1 1 1 blade1 only 2 # moment_y_Lcal:bld1_bld1_p000;
+moment_z_Lcal:bld1_bld1_p000 moment Nm z Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy momentvec blade1 1 1 blade1 only 3 # moment_z_Lcal:bld1_bld1_p000;
+moment_x_Lcal:bld1_bld1_p012 moment Nm x Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy momentvec blade1 10 2 blade1 only 1 # moment_x_Lcal:bld1_bld1_p012;
+moment_y_Lcal:bld1_bld1_p012 moment Nm y Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy momentvec blade1 10 2 blade1 only 2 # moment_y_Lcal:bld1_bld1_p012;
+moment_z_Lcal:bld1_bld1_p012 moment Nm z Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy momentvec blade1 10 2 blade1 only 3 # moment_z_Lcal:bld1_bld1_p012;
+moment_x_Lcal:bld1_bld1_p023 moment Nm x Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy momentvec blade1 16 2 blade1 only 1 # moment_x_Lcal:bld1_bld1_p023;
+moment_y_Lcal:bld1_bld1_p023 moment Nm y Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy momentvec blade1 16 2 blade1 only 2 # moment_y_Lcal:bld1_bld1_p023;
+moment_z_Lcal:bld1_bld1_p023 moment Nm z Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy momentvec blade1 16 2 blade1 only 3 # moment_z_Lcal:bld1_bld1_p023;
+moment_x_Lcal:bld1_bld1_p035 moment Nm x Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy momentvec blade1 19 2 blade1 only 1 # moment_x_Lcal:bld1_bld1_p035;
+moment_y_Lcal:bld1_bld1_p035 moment Nm y Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy momentvec blade1 19 2 blade1 only 2 # moment_y_Lcal:bld1_bld1_p035;
+moment_z_Lcal:bld1_bld1_p035 moment Nm z Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy momentvec blade1 19 2 blade1 only 3 # moment_z_Lcal:bld1_bld1_p035;
+moment_x_Lcal:bld1_bld1_p047 moment Nm x Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy momentvec blade1 21 2 blade1 only 1 # moment_x_Lcal:bld1_bld1_p047;
+moment_y_Lcal:bld1_bld1_p047 moment Nm y Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy momentvec blade1 21 2 blade1 only 2 # moment_y_Lcal:bld1_bld1_p047;
+moment_z_Lcal:bld1_bld1_p047 moment Nm z Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy momentvec blade1 21 2 blade1 only 3 # moment_z_Lcal:bld1_bld1_p047;
+moment_x_Lcal:bld1_bld1_p059 moment Nm x Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy momentvec blade1 23 2 blade1 only 1 # moment_x_Lcal:bld1_bld1_p059;
+moment_y_Lcal:bld1_bld1_p059 moment Nm y Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy momentvec blade1 23 2 blade1 only 2 # moment_y_Lcal:bld1_bld1_p059;
+moment_z_Lcal:bld1_bld1_p059 moment Nm z Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy momentvec blade1 23 2 blade1 only 3 # moment_z_Lcal:bld1_bld1_p059;
+moment_x_Lcal:bld1_bld1_p070 moment Nm x Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy momentvec blade1 25 2 blade1 only 1 # moment_x_Lcal:bld1_bld1_p070;
+moment_y_Lcal:bld1_bld1_p070 moment Nm y Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy momentvec blade1 25 2 blade1 only 2 # moment_y_Lcal:bld1_bld1_p070;
+moment_z_Lcal:bld1_bld1_p070 moment Nm z Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy momentvec blade1 25 2 blade1 only 3 # moment_z_Lcal:bld1_bld1_p070;
+moment_x_Lcal:bld1_bld1_p082 moment Nm x Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy momentvec blade1 27 2 blade1 only 1 # moment_x_Lcal:bld1_bld1_p082;
+moment_y_Lcal:bld1_bld1_p082 moment Nm y Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy momentvec blade1 27 2 blade1 only 2 # moment_y_Lcal:bld1_bld1_p082;
+moment_z_Lcal:bld1_bld1_p082 moment Nm z Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy momentvec blade1 27 2 blade1 only 3 # moment_z_Lcal:bld1_bld1_p082;
+moment_x_Lcal:bld1_bld1_p094 moment Nm x Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy momentvec blade1 29 2 blade1 only 1 # moment_x_Lcal:bld1_bld1_p094;
+moment_y_Lcal:bld1_bld1_p094 moment Nm y Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy momentvec blade1 29 2 blade1 only 2 # moment_y_Lcal:bld1_bld1_p094;
+moment_z_Lcal:bld1_bld1_p094 moment Nm z Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy momentvec blade1 29 2 blade1 only 3 # moment_z_Lcal:bld1_bld1_p094;
+moment_x_Lcal:bld1_bld1_p105 moment Nm x Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy momentvec blade1 31 2 blade1 only 1 # moment_x_Lcal:bld1_bld1_p105;
+moment_y_Lcal:bld1_bld1_p105 moment Nm y Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy momentvec blade1 31 2 blade1 only 2 # moment_y_Lcal:bld1_bld1_p105;
+moment_z_Lcal:bld1_bld1_p105 moment Nm z Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy momentvec blade1 31 2 blade1 only 3 # moment_z_Lcal:bld1_bld1_p105;
+moment_x_Lcal:bld1_bld1_p117 moment Nm x Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy momentvec blade1 33 2 blade1 only 1 # moment_x_Lcal:bld1_bld1_p117;
+moment_y_Lcal:bld1_bld1_p117 moment Nm y Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy momentvec blade1 33 2 blade1 only 2 # moment_y_Lcal:bld1_bld1_p117;
+moment_z_Lcal:bld1_bld1_p117 moment Nm z Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy momentvec blade1 33 2 blade1 only 3 # moment_z_Lcal:bld1_bld1_p117;
+moment_x_Lcal:bld2_bld2_p000 moment Nm x Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy momentvec blade2 1 1 blade2 only 1 # moment_x_Lcal:bld2_bld2_p000;
+moment_y_Lcal:bld2_bld2_p000 moment Nm y Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy momentvec blade2 1 1 blade2 only 2 # moment_y_Lcal:bld2_bld2_p000;
+moment_z_Lcal:bld2_bld2_p000 moment Nm z Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy momentvec blade2 1 1 blade2 only 3 # moment_z_Lcal:bld2_bld2_p000;
+moment_x_Lcal:bld2_bld2_p012 moment Nm x Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy momentvec blade2 10 2 blade2 only 1 # moment_x_Lcal:bld2_bld2_p012;
+moment_y_Lcal:bld2_bld2_p012 moment Nm y Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy momentvec blade2 10 2 blade2 only 2 # moment_y_Lcal:bld2_bld2_p012;
+34
+moment_z_Lcal:bld2_bld2_p012 moment Nm z Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy momentvec blade2 10 2 blade2 only 3 # moment_z_Lcal:bld2_bld2_p012;
+moment_x_Lcal:bld2_bld2_p023 moment Nm x Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy momentvec blade2 16 2 blade2 only 1 # moment_x_Lcal:bld2_bld2_p023;
+moment_y_Lcal:bld2_bld2_p023 moment Nm y Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy momentvec blade2 16 2 blade2 only 2 # moment_y_Lcal:bld2_bld2_p023;
+moment_z_Lcal:bld2_bld2_p023 moment Nm z Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy momentvec blade2 16 2 blade2 only 3 # moment_z_Lcal:bld2_bld2_p023;
+moment_x_Lcal:bld2_bld2_p035 moment Nm x Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy momentvec blade2 19 2 blade2 only 1 # moment_x_Lcal:bld2_bld2_p035;
+moment_y_Lcal:bld2_bld2_p035 moment Nm y Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy momentvec blade2 19 2 blade2 only 2 # moment_y_Lcal:bld2_bld2_p035;
+moment_z_Lcal:bld2_bld2_p035 moment Nm z Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy momentvec blade2 19 2 blade2 only 3 # moment_z_Lcal:bld2_bld2_p035;
+moment_x_Lcal:bld2_bld2_p047 moment Nm x Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy momentvec blade2 21 2 blade2 only 1 # moment_x_Lcal:bld2_bld2_p047;
+moment_y_Lcal:bld2_bld2_p047 moment Nm y Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy momentvec blade2 21 2 blade2 only 2 # moment_y_Lcal:bld2_bld2_p047;
+moment_z_Lcal:bld2_bld2_p047 moment Nm z Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy momentvec blade2 21 2 blade2 only 3 # moment_z_Lcal:bld2_bld2_p047;
+moment_x_Lcal:bld2_bld2_p059 moment Nm x Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy momentvec blade2 23 2 blade2 only 1 # moment_x_Lcal:bld2_bld2_p059;
+moment_y_Lcal:bld2_bld2_p059 moment Nm y Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy momentvec blade2 23 2 blade2 only 2 # moment_y_Lcal:bld2_bld2_p059;
+moment_z_Lcal:bld2_bld2_p059 moment Nm z Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy momentvec blade2 23 2 blade2 only 3 # moment_z_Lcal:bld2_bld2_p059;
+moment_x_Lcal:bld2_bld2_p070 moment Nm x Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy momentvec blade2 25 2 blade2 only 1 # moment_x_Lcal:bld2_bld2_p070;
+moment_y_Lcal:bld2_bld2_p070 moment Nm y Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy momentvec blade2 25 2 blade2 only 2 # moment_y_Lcal:bld2_bld2_p070;
+moment_z_Lcal:bld2_bld2_p070 moment Nm z Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy momentvec blade2 25 2 blade2 only 3 # moment_z_Lcal:bld2_bld2_p070;
+moment_x_Lcal:bld2_bld2_p082 moment Nm x Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy momentvec blade2 27 2 blade2 only 1 # moment_x_Lcal:bld2_bld2_p082;
+moment_y_Lcal:bld2_bld2_p082 moment Nm y Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy momentvec blade2 27 2 blade2 only 2 # moment_y_Lcal:bld2_bld2_p082;
+moment_z_Lcal:bld2_bld2_p082 moment Nm z Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy momentvec blade2 27 2 blade2 only 3 # moment_z_Lcal:bld2_bld2_p082;
+moment_x_Lcal:bld2_bld2_p094 moment Nm x Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy momentvec blade2 29 2 blade2 only 1 # moment_x_Lcal:bld2_bld2_p094;
+moment_y_Lcal:bld2_bld2_p094 moment Nm y Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy momentvec blade2 29 2 blade2 only 2 # moment_y_Lcal:bld2_bld2_p094;
+moment_z_Lcal:bld2_bld2_p094 moment Nm z Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy momentvec blade2 29 2 blade2 only 3 # moment_z_Lcal:bld2_bld2_p094;
+moment_x_Lcal:bld2_bld2_p105 moment Nm x Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy momentvec blade2 31 2 blade2 only 1 # moment_x_Lcal:bld2_bld2_p105;
+moment_y_Lcal:bld2_bld2_p105 moment Nm y Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy momentvec blade2 31 2 blade2 only 2 # moment_y_Lcal:bld2_bld2_p105;
+moment_z_Lcal:bld2_bld2_p105 moment Nm z Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy momentvec blade2 31 2 blade2 only 3 # moment_z_Lcal:bld2_bld2_p105;
+moment_x_Lcal:bld2_bld2_p117 moment Nm x Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy momentvec blade2 33 2 blade2 only 1 # moment_x_Lcal:bld2_bld2_p117;
+moment_y_Lcal:bld2_bld2_p117 moment Nm y Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy momentvec blade2 33 2 blade2 only 2 # moment_y_Lcal:bld2_bld2_p117;
+moment_z_Lcal:bld2_bld2_p117 moment Nm z Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy momentvec blade2 33 2 blade2 only 3 # moment_z_Lcal:bld2_bld2_p117;
+moment_x_Lcal:bld3_bld3_p000 moment Nm x Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy momentvec blade3 1 1 blade3 only 1 # moment_x_Lcal:bld3_bld3_p000;
+moment_y_Lcal:bld3_bld3_p000 moment Nm y Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy momentvec blade3 1 1 blade3 only 2 # moment_y_Lcal:bld3_bld3_p000;
+moment_z_Lcal:bld3_bld3_p000 moment Nm z Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy momentvec blade3 1 1 blade3 only 3 # moment_z_Lcal:bld3_bld3_p000;
+moment_x_Lcal:bld3_bld3_p012 moment Nm x Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy momentvec blade3 10 2 blade3 only 1 # moment_x_Lcal:bld3_bld3_p012;
+moment_y_Lcal:bld3_bld3_p012 moment Nm y Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy momentvec blade3 10 2 blade3 only 2 # moment_y_Lcal:bld3_bld3_p012;
+moment_z_Lcal:bld3_bld3_p012 moment Nm z Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy momentvec blade3 10 2 blade3 only 3 # moment_z_Lcal:bld3_bld3_p012;
+moment_x_Lcal:bld3_bld3_p023 moment Nm x Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy momentvec blade3 16 2 blade3 only 1 # moment_x_Lcal:bld3_bld3_p023;
+moment_y_Lcal:bld3_bld3_p023 moment Nm y Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy momentvec blade3 16 2 blade3 only 2 # moment_y_Lcal:bld3_bld3_p023;
+moment_z_Lcal:bld3_bld3_p023 moment Nm z Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy momentvec blade3 16 2 blade3 only 3 # moment_z_Lcal:bld3_bld3_p023;
+moment_x_Lcal:bld3_bld3_p035 moment Nm x Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy momentvec blade3 19 2 blade3 only 1 # moment_x_Lcal:bld3_bld3_p035;
+moment_y_Lcal:bld3_bld3_p035 moment Nm y Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy momentvec blade3 19 2 blade3 only 2 # moment_y_Lcal:bld3_bld3_p035;
+moment_z_Lcal:bld3_bld3_p035 moment Nm z Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy momentvec blade3 19 2 blade3 only 3 # moment_z_Lcal:bld3_bld3_p035;
+moment_x_Lcal:bld3_bld3_p047 moment Nm x Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy momentvec blade3 21 2 blade3 only 1 # moment_x_Lcal:bld3_bld3_p047;
+moment_y_Lcal:bld3_bld3_p047 moment Nm y Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy momentvec blade3 21 2 blade3 only 2 # moment_y_Lcal:bld3_bld3_p047;
+moment_z_Lcal:bld3_bld3_p047 moment Nm z Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy momentvec blade3 21 2 blade3 only 3 # moment_z_Lcal:bld3_bld3_p047;
+moment_x_Lcal:bld3_bld3_p059 moment Nm x Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy momentvec blade3 23 2 blade3 only 1 # moment_x_Lcal:bld3_bld3_p059;
+moment_y_Lcal:bld3_bld3_p059 moment Nm y Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy momentvec blade3 23 2 blade3 only 2 # moment_y_Lcal:bld3_bld3_p059;
+moment_z_Lcal:bld3_bld3_p059 moment Nm z Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy momentvec blade3 23 2 blade3 only 3 # moment_z_Lcal:bld3_bld3_p059;
+moment_x_Lcal:bld3_bld3_p070 moment Nm x Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy momentvec blade3 25 2 blade3 only 1 # moment_x_Lcal:bld3_bld3_p070;
+moment_y_Lcal:bld3_bld3_p070 moment Nm y Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy momentvec blade3 25 2 blade3 only 2 # moment_y_Lcal:bld3_bld3_p070;
+moment_z_Lcal:bld3_bld3_p070 moment Nm z Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy momentvec blade3 25 2 blade3 only 3 # moment_z_Lcal:bld3_bld3_p070;
+moment_x_Lcal:bld3_bld3_p082 moment Nm x Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy momentvec blade3 27 2 blade3 only 1 # moment_x_Lcal:bld3_bld3_p082;
+moment_y_Lcal:bld3_bld3_p082 moment Nm y Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy momentvec blade3 27 2 blade3 only 2 # moment_y_Lcal:bld3_bld3_p082;
+moment_z_Lcal:bld3_bld3_p082 moment Nm z Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy momentvec blade3 27 2 blade3 only 3 # moment_z_Lcal:bld3_bld3_p082;
+moment_x_Lcal:bld3_bld3_p094 moment Nm x Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy momentvec blade3 29 2 blade3 only 1 # moment_x_Lcal:bld3_bld3_p094;
+moment_y_Lcal:bld3_bld3_p094 moment Nm y Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy momentvec blade3 29 2 blade3 only 2 # moment_y_Lcal:bld3_bld3_p094;
+moment_z_Lcal:bld3_bld3_p094 moment Nm z Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy momentvec blade3 29 2 blade3 only 3 # moment_z_Lcal:bld3_bld3_p094;
+moment_x_Lcal:bld3_bld3_p105 moment Nm x Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy momentvec blade3 31 2 blade3 only 1 # moment_x_Lcal:bld3_bld3_p105;
+moment_y_Lcal:bld3_bld3_p105 moment Nm y Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy momentvec blade3 31 2 blade3 only 2 # moment_y_Lcal:bld3_bld3_p105;
+moment_z_Lcal:bld3_bld3_p105 moment Nm z Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy momentvec blade3 31 2 blade3 only 3 # moment_z_Lcal:bld3_bld3_p105;
+moment_x_Lcal:bld3_bld3_p117 moment Nm x Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy momentvec blade3 33 2 blade3 only 1 # moment_x_Lcal:bld3_bld3_p117;
+moment_y_Lcal:bld3_bld3_p117 moment Nm y Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy momentvec blade3 33 2 blade3 only 2 # moment_y_Lcal:bld3_bld3_p117;
+moment_z_Lcal:bld3_bld3_p117 moment Nm z Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy momentvec blade3 33 2 blade3 only 3 # moment_z_Lcal:bld3_bld3_p117;
+35
+Channel id Sensor type Unit dir Cood key Coord. system comp. key Structural comp. x-coord y-coord z-coord node hawc2 command
+force_x_Gbal_twr_n144 force N x Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy forcevec tower 9 2 global only 1 # force_x_Gbal_twr_n144;
+force_y_Gbal_twr_n144 force N y Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy forcevec tower 9 2 global only 2 # force_y_Gbal_twr_n144;
+force_z_Gbal_twr_n144 force N z Gbal global twr tower 0.00E+00 0.00E+00 -1.44E+02 10 mbdy forcevec tower 9 2 global only 3 # force_z_Gbal_twr_n144;
+force_x_Gbal_twr_n135 force N x Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy forcevec tower 8 2 global only 1 # force_x_Gbal_twr_n135;
+force_y_Gbal_twr_n135 force N y Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy forcevec tower 8 2 global only 2 # force_y_Gbal_twr_n135;
+force_z_Gbal_twr_n135 force N z Gbal global twr tower 0.00E+00 0.00E+00 -1.35E+02 9 mbdy forcevec tower 8 2 global only 3 # force_z_Gbal_twr_n135;
+force_x_Gbal_twr_n120 force N x Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy forcevec tower 7 2 global only 1 # force_x_Gbal_twr_n120;
+force_y_Gbal_twr_n120 force N y Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy forcevec tower 7 2 global only 2 # force_y_Gbal_twr_n120;
+force_z_Gbal_twr_n120 force N z Gbal global twr tower 0.00E+00 0.00E+00 -1.20E+02 8 mbdy forcevec tower 7 2 global only 3 # force_z_Gbal_twr_n120;
+force_x_Gbal_twr_n105 force N x Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy forcevec tower 6 2 global only 1 # force_x_Gbal_twr_n105;
+force_y_Gbal_twr_n105 force N y Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy forcevec tower 6 2 global only 2 # force_y_Gbal_twr_n105;
+force_z_Gbal_twr_n105 force N z Gbal global twr tower 0.00E+00 0.00E+00 -1.05E+02 7 mbdy forcevec tower 6 2 global only 3 # force_z_Gbal_twr_n105;
+force_x_Gbal_twr_n090 force N x Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy forcevec tower 5 2 global only 1 # force_x_Gbal_twr_n090;
+force_y_Gbal_twr_n090 force N y Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy forcevec tower 5 2 global only 2 # force_y_Gbal_twr_n090;
+force_z_Gbal_twr_n090 force N z Gbal global twr tower 0.00E+00 0.00E+00 -9.00E+01 6 mbdy forcevec tower 5 2 global only 3 # force_z_Gbal_twr_n090;
+force_x_Gbal_twr_n075 force N x Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy forcevec tower 4 2 global only 1 # force_x_Gbal_twr_n075;
+force_y_Gbal_twr_n075 force N y Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy forcevec tower 4 2 global only 2 # force_y_Gbal_twr_n075;
+force_z_Gbal_twr_n075 force N z Gbal global twr tower 0.00E+00 0.00E+00 -7.50E+01 5 mbdy forcevec tower 4 2 global only 3 # force_z_Gbal_twr_n075;
+force_x_Gbal_twr_n060 force N x Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy forcevec tower 3 2 global only 1 # force_x_Gbal_twr_n060;
+force_y_Gbal_twr_n060 force N y Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy forcevec tower 3 2 global only 2 # force_y_Gbal_twr_n060;
+force_z_Gbal_twr_n060 force N z Gbal global twr tower 0.00E+00 0.00E+00 -6.00E+01 4 mbdy forcevec tower 3 2 global only 3 # force_z_Gbal_twr_n060;
+force_x_Gbal_twr_n045 force N x Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy forcevec tower 2 2 global only 1 # force_x_Gbal_twr_n045;
+force_y_Gbal_twr_n045 force N y Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy forcevec tower 2 2 global only 2 # force_y_Gbal_twr_n045;
+force_z_Gbal_twr_n045 force N z Gbal global twr tower 0.00E+00 0.00E+00 -4.50E+01 3 mbdy forcevec tower 2 2 global only 3 # force_z_Gbal_twr_n045;
+force_x_Gbal_twr_n030 force N x Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy forcevec tower 1 2 global only 1 # force_x_Gbal_twr_n030;
+force_y_Gbal_twr_n030 force N y Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy forcevec tower 1 2 global only 2 # force_y_Gbal_twr_n030;
+force_z_Gbal_twr_n030 force N z Gbal global twr tower 0.00E+00 0.00E+00 -3.00E+01 2 mbdy forcevec tower 1 2 global only 3 # force_z_Gbal_twr_n030;
+force_x_Gbal_twr_n015 force N x Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy forcevec tower 1 1 global only 1 # force_x_Gbal_twr_n015;
+force_y_Gbal_twr_n015 force N y Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy forcevec tower 1 1 global only 2 # force_y_Gbal_twr_n015;
+force_z_Gbal_twr_n015 force N z Gbal global twr tower 0.00E+00 0.00E+00 -1.50E+01 1 mbdy forcevec tower 1 1 global only 3 # force_z_Gbal_twr_n015;
+force_x_Gbal_mnp_n015 force N x Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy forcevec monopile 9 2 global only 1 # force_x_Gbal_mnp_n015;
+force_y_Gbal_mnp_n015 force N y Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy forcevec monopile 9 2 global only 2 # force_y_Gbal_mnp_n015;
+force_z_Gbal_mnp_n015 force N z Gbal global mnp monopile 0.00E+00 0.00E+00 -1.50E+01 10 mbdy forcevec monopile 9 2 global only 3 # force_z_Gbal_mnp_n015;
+force_x_Gbal_mnp_n010 force N x Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy forcevec monopile 8 2 global only 1 # force_x_Gbal_mnp_n010;
+force_y_Gbal_mnp_n010 force N y Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy forcevec monopile 8 2 global only 2 # force_y_Gbal_mnp_n010;
+force_z_Gbal_mnp_n010 force N z Gbal global mnp monopile 0.00E+00 0.00E+00 -1.00E+01 9 mbdy forcevec monopile 8 2 global only 3 # force_z_Gbal_mnp_n010;
+force_x_Gbal_mnp_n005 force N x Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy forcevec monopile 7 2 global only 1 # force_x_Gbal_mnp_n005;
+force_y_Gbal_mnp_n005 force N y Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy forcevec monopile 7 2 global only 2 # force_y_Gbal_mnp_n005;
+force_z_Gbal_mnp_n005 force N z Gbal global mnp monopile 0.00E+00 0.00E+00 -5.00E+00 8 mbdy forcevec monopile 7 2 global only 3 # force_z_Gbal_mnp_n005;
+force_x_Gbal_mnp_p000 force N x Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy forcevec monopile 6 2 global only 1 # force_x_Gbal_mnp_p000;
+force_y_Gbal_mnp_p000 force N y Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy forcevec monopile 6 2 global only 2 # force_y_Gbal_mnp_p000;
+force_z_Gbal_mnp_p000 force N z Gbal global mnp monopile 0.00E+00 0.00E+00 0.00E+00 7 mbdy forcevec monopile 6 2 global only 3 # force_z_Gbal_mnp_p000;
+force_x_Gbal_mnp_p005 force N x Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy forcevec monopile 5 2 global only 1 # force_x_Gbal_mnp_p005;
+force_y_Gbal_mnp_p005 force N y Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy forcevec monopile 5 2 global only 2 # force_y_Gbal_mnp_p005;
+force_z_Gbal_mnp_p005 force N z Gbal global mnp monopile 0.00E+00 0.00E+00 5.00E+00 6 mbdy forcevec monopile 5 2 global only 3 # force_z_Gbal_mnp_p005;
+force_x_Gbal_mnp_p010 force N x Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy forcevec monopile 4 2 global only 1 # force_x_Gbal_mnp_p010;
+force_y_Gbal_mnp_p010 force N y Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy forcevec monopile 4 2 global only 2 # force_y_Gbal_mnp_p010;
+force_z_Gbal_mnp_p010 force N z Gbal global mnp monopile 0.00E+00 0.00E+00 1.00E+01 5 mbdy forcevec monopile 4 2 global only 3 # force_z_Gbal_mnp_p010;
+force_x_Gbal_mnp_p015 force N x Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy forcevec monopile 3 2 global only 1 # force_x_Gbal_mnp_p015;
+force_y_Gbal_mnp_p015 force N y Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy forcevec monopile 3 2 global only 2 # force_y_Gbal_mnp_p015;
+force_z_Gbal_mnp_p015 force N z Gbal global mnp monopile 0.00E+00 0.00E+00 1.50E+01 4 mbdy forcevec monopile 3 2 global only 3 # force_z_Gbal_mnp_p015;
+force_x_Gbal_mnp_p020 force N x Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy forcevec monopile 2 2 global only 1 # force_x_Gbal_mnp_p020;
+force_y_Gbal_mnp_p020 force N y Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy forcevec monopile 2 2 global only 2 # force_y_Gbal_mnp_p020;
+force_z_Gbal_mnp_p020 force N z Gbal global mnp monopile 0.00E+00 0.00E+00 2.00E+01 3 mbdy forcevec monopile 2 2 global only 3 # force_z_Gbal_mnp_p020;
+force_x_Gbal_mnp_p025 force N x Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy forcevec monopile 1 2 global only 1 # force_x_Gbal_mnp_p025;
+force_y_Gbal_mnp_p025 force N y Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy forcevec monopile 1 2 global only 2 # force_y_Gbal_mnp_p025;
+force_z_Gbal_mnp_p025 force N z Gbal global mnp monopile 0.00E+00 0.00E+00 2.50E+01 2 mbdy forcevec monopile 1 2 global only 3 # force_z_Gbal_mnp_p025;
+force_x_Gbal_mnp_p030 force N x Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy forcevec monopile 1 1 global only 1 # force_x_Gbal_mnp_p030;
+force_y_Gbal_mnp_p030 force N y Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy forcevec monopile 1 1 global only 2 # force_y_Gbal_mnp_p030;
+force_z_Gbal_mnp_p030 force N z Gbal global mnp monopile 0.00E+00 0.00E+00 3.00E+01 1 mbdy forcevec monopile 1 1 global only 3 # force_z_Gbal_mnp_p030;
+force_x_Gbal_emb-mnp_p030 force N x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy forcevec embedded_monopile 9 2 global only 1 # force_x_Gbal_emb-mnp_p030;
+force_y_Gbal_emb-mnp_p030 force N y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy forcevec embedded_monopile 9 2 global only 2 # force_y_Gbal_emb-mnp_p030;
+force_z_Gbal_emb-mnp_p030 force N z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.00E+01 10 mbdy forcevec embedded_monopile 9 2 global only 3 # force_z_Gbal_emb-mnp_p030;
+force_x_Gbal_emb-mnp_p035 force N x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy forcevec embedded_monopile 8 2 global only 1 # force_x_Gbal_emb-mnp_p035;
+force_y_Gbal_emb-mnp_p035 force N y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy forcevec embedded_monopile 8 2 global only 2 # force_y_Gbal_emb-mnp_p035;
+force_z_Gbal_emb-mnp_p035 force N z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 3.50E+01 9 mbdy forcevec embedded_monopile 8 2 global only 3 # force_z_Gbal_emb-mnp_p035;
+force_x_Gbal_emb-mnp_p040 force N x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy forcevec embedded_monopile 7 2 global only 1 # force_x_Gbal_emb-mnp_p040;
+force_y_Gbal_emb-mnp_p040 force N y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy forcevec embedded_monopile 7 2 global only 2 # force_y_Gbal_emb-mnp_p040;
+force_z_Gbal_emb-mnp_p040 force N z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.00E+01 8 mbdy forcevec embedded_monopile 7 2 global only 3 # force_z_Gbal_emb-mnp_p040;
+force_x_Gbal_emb-mnp_p045 force N x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy forcevec embedded_monopile 6 2 global only 1 # force_x_Gbal_emb-mnp_p045;
+force_y_Gbal_emb-mnp_p045 force N y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy forcevec embedded_monopile 6 2 global only 2 # force_y_Gbal_emb-mnp_p045;
+force_z_Gbal_emb-mnp_p045 force N z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 4.50E+01 7 mbdy forcevec embedded_monopile 6 2 global only 3 # force_z_Gbal_emb-mnp_p045;
+force_x_Gbal_emb-mnp_p050 force N x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy forcevec embedded_monopile 5 2 global only 1 # force_x_Gbal_emb-mnp_p050;
+force_y_Gbal_emb-mnp_p050 force N y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy forcevec embedded_monopile 5 2 global only 2 # force_y_Gbal_emb-mnp_p050;
+force_z_Gbal_emb-mnp_p050 force N z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.00E+01 6 mbdy forcevec embedded_monopile 5 2 global only 3 # force_z_Gbal_emb-mnp_p050;
+force_x_Gbal_emb-mnp_p055 force N x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy forcevec embedded_monopile 4 2 global only 1 # force_x_Gbal_emb-mnp_p055;
+force_y_Gbal_emb-mnp_p055 force N y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy forcevec embedded_monopile 4 2 global only 2 # force_y_Gbal_emb-mnp_p055;
+force_z_Gbal_emb-mnp_p055 force N z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 5.50E+01 5 mbdy forcevec embedded_monopile 4 2 global only 3 # force_z_Gbal_emb-mnp_p055;
+force_x_Gbal_emb-mnp_p060 force N x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy forcevec embedded_monopile 3 2 global only 1 # force_x_Gbal_emb-mnp_p060;
+force_y_Gbal_emb-mnp_p060 force N y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy forcevec embedded_monopile 3 2 global only 2 # force_y_Gbal_emb-mnp_p060;
+force_z_Gbal_emb-mnp_p060 force N z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.00E+01 4 mbdy forcevec embedded_monopile 3 2 global only 3 # force_z_Gbal_emb-mnp_p060;
+force_x_Gbal_emb-mnp_p065 force N x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy forcevec embedded_monopile 2 2 global only 1 # force_x_Gbal_emb-mnp_p065;
+force_y_Gbal_emb-mnp_p065 force N y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy forcevec embedded_monopile 2 2 global only 2 # force_y_Gbal_emb-mnp_p065;
+force_z_Gbal_emb-mnp_p065 force N z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 6.50E+01 3 mbdy forcevec embedded_monopile 2 2 global only 3 # force_z_Gbal_emb-mnp_p065;
+force_x_Gbal_emb-mnp_p070 force N x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy forcevec embedded_monopile 1 2 global only 1 # force_x_Gbal_emb-mnp_p070;
+force_y_Gbal_emb-mnp_p070 force N y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy forcevec embedded_monopile 1 2 global only 2 # force_y_Gbal_emb-mnp_p070;
+force_z_Gbal_emb-mnp_p070 force N z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.00E+01 2 mbdy forcevec embedded_monopile 1 2 global only 3 # force_z_Gbal_emb-mnp_p070;
+force_x_Gbal_emb-mnp_p075 force N x Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy forcevec embedded_monopile 1 1 global only 1 # force_x_Gbal_emb-mnp_p075;
+force_y_Gbal_emb-mnp_p075 force N y Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy forcevec embedded_monopile 1 1 global only 2 # force_y_Gbal_emb-mnp_p075;
+force_z_Gbal_emb-mnp_p075 force N z Gbal global emb-mnp embedded_monopile 0.00E+00 0.00E+00 7.50E+01 1 mbdy forcevec embedded_monopile 1 1 global only 3 # force_z_Gbal_emb-mnp_p075;
+force_x_Lcal:bld1_bld1_p000 force N x Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy forcevec blade1 1 1 blade1 only 1 # force_x_Lcal:bld1_bld1_p000;
+force_y_Lcal:bld1_bld1_p000 force N y Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy forcevec blade1 1 1 blade1 only 2 # force_y_Lcal:bld1_bld1_p000;
+force_z_Lcal:bld1_bld1_p000 force N z Lcal:bld1 blade1 bld1 blade1 2.28E-02 -6.35E-03 0.00E+00 1 mbdy forcevec blade1 1 1 blade1 only 3 # force_z_Lcal:bld1_bld1_p000;
+force_x_Lcal:bld1_bld1_p012 force N x Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy forcevec blade1 10 2 blade1 only 1 # force_x_Lcal:bld1_bld1_p012;
+force_y_Lcal:bld1_bld1_p012 force N y Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy forcevec blade1 10 2 blade1 only 2 # force_y_Lcal:bld1_bld1_p012;
+force_z_Lcal:bld1_bld1_p012 force N z Lcal:bld1 blade1 bld1 blade1 -4.37E-01 2.38E-01 1.17E+01 11 mbdy forcevec blade1 10 2 blade1 only 3 # force_z_Lcal:bld1_bld1_p012;
+force_x_Lcal:bld1_bld1_p023 force N x Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy forcevec blade1 16 2 blade1 only 1 # force_x_Lcal:bld1_bld1_p023;
+force_y_Lcal:bld1_bld1_p023 force N y Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy forcevec blade1 16 2 blade1 only 2 # force_y_Lcal:bld1_bld1_p023;
+force_z_Lcal:bld1_bld1_p023 force N z Lcal:bld1 blade1 bld1 blade1 -8.99E-01 3.85E-01 2.34E+01 17 mbdy forcevec blade1 16 2 blade1 only 3 # force_z_Lcal:bld1_bld1_p023;
+force_x_Lcal:bld1_bld1_p035 force N x Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy forcevec blade1 19 2 blade1 only 1 # force_x_Lcal:bld1_bld1_p035;
+force_y_Lcal:bld1_bld1_p035 force N y Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy forcevec blade1 19 2 blade1 only 2 # force_y_Lcal:bld1_bld1_p035;
+force_z_Lcal:bld1_bld1_p035 force N z Lcal:bld1 blade1 bld1 blade1 -1.00E+00 3.39E-01 3.51E+01 20 mbdy forcevec blade1 19 2 blade1 only 3 # force_z_Lcal:bld1_bld1_p035;
+force_x_Lcal:bld1_bld1_p047 force N x Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy forcevec blade1 21 2 blade1 only 1 # force_x_Lcal:bld1_bld1_p047;
+force_y_Lcal:bld1_bld1_p047 force N y Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy forcevec blade1 21 2 blade1 only 2 # force_y_Lcal:bld1_bld1_p047;
+force_z_Lcal:bld1_bld1_p047 force N z Lcal:bld1 blade1 bld1 blade1 -9.37E-01 2.49E-01 4.68E+01 22 mbdy forcevec blade1 21 2 blade1 only 3 # force_z_Lcal:bld1_bld1_p047;
+force_x_Lcal:bld1_bld1_p059 force N x Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy forcevec blade1 23 2 blade1 only 1 # force_x_Lcal:bld1_bld1_p059;
+force_y_Lcal:bld1_bld1_p059 force N y Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy forcevec blade1 23 2 blade1 only 2 # force_y_Lcal:bld1_bld1_p059;
+force_z_Lcal:bld1_bld1_p059 force N z Lcal:bld1 blade1 bld1 blade1 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy forcevec blade1 23 2 blade1 only 3 # force_z_Lcal:bld1_bld1_p059;
+force_x_Lcal:bld1_bld1_p070 force N x Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy forcevec blade1 25 2 blade1 only 1 # force_x_Lcal:bld1_bld1_p070;
+force_y_Lcal:bld1_bld1_p070 force N y Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy forcevec blade1 25 2 blade1 only 2 # force_y_Lcal:bld1_bld1_p070;
+force_z_Lcal:bld1_bld1_p070 force N z Lcal:bld1 blade1 bld1 blade1 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy forcevec blade1 25 2 blade1 only 3 # force_z_Lcal:bld1_bld1_p070;
+force_x_Lcal:bld1_bld1_p082 force N x Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy forcevec blade1 27 2 blade1 only 1 # force_x_Lcal:bld1_bld1_p082;
+force_y_Lcal:bld1_bld1_p082 force N y Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy forcevec blade1 27 2 blade1 only 2 # force_y_Lcal:bld1_bld1_p082;
+force_z_Lcal:bld1_bld1_p082 force N z Lcal:bld1 blade1 bld1 blade1 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy forcevec blade1 27 2 blade1 only 3 # force_z_Lcal:bld1_bld1_p082;
+force_x_Lcal:bld1_bld1_p094 force N x Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy forcevec blade1 29 2 blade1 only 1 # force_x_Lcal:bld1_bld1_p094;
+force_y_Lcal:bld1_bld1_p094 force N y Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy forcevec blade1 29 2 blade1 only 2 # force_y_Lcal:bld1_bld1_p094;
+force_z_Lcal:bld1_bld1_p094 force N z Lcal:bld1 blade1 bld1 blade1 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy forcevec blade1 29 2 blade1 only 3 # force_z_Lcal:bld1_bld1_p094;
+force_x_Lcal:bld1_bld1_p105 force N x Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy forcevec blade1 31 2 blade1 only 1 # force_x_Lcal:bld1_bld1_p105;
+force_y_Lcal:bld1_bld1_p105 force N y Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy forcevec blade1 31 2 blade1 only 2 # force_y_Lcal:bld1_bld1_p105;
+force_z_Lcal:bld1_bld1_p105 force N z Lcal:bld1 blade1 bld1 blade1 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy forcevec blade1 31 2 blade1 only 3 # force_z_Lcal:bld1_bld1_p105;
+force_x_Lcal:bld1_bld1_p117 force N x Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy forcevec blade1 33 2 blade1 only 1 # force_x_Lcal:bld1_bld1_p117;
+force_y_Lcal:bld1_bld1_p117 force N y Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy forcevec blade1 33 2 blade1 only 2 # force_y_Lcal:bld1_bld1_p117;
+36
+force_z_Lcal:bld1_bld1_p117 force N z Lcal:bld1 blade1 bld1 blade1 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy forcevec blade1 33 2 blade1 only 3 # force_z_Lcal:bld1_bld1_p117;
+force_x_Lcal:bld2_bld2_p000 force N x Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy forcevec blade2 1 1 blade2 only 1 # force_x_Lcal:bld2_bld2_p000;
+force_y_Lcal:bld2_bld2_p000 force N y Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy forcevec blade2 1 1 blade2 only 2 # force_y_Lcal:bld2_bld2_p000;
+force_z_Lcal:bld2_bld2_p000 force N z Lcal:bld2 blade2 bld2 blade2 2.28E-02 -6.35E-03 0.00E+00 1 mbdy forcevec blade2 1 1 blade2 only 3 # force_z_Lcal:bld2_bld2_p000;
+force_x_Lcal:bld2_bld2_p012 force N x Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy forcevec blade2 10 2 blade2 only 1 # force_x_Lcal:bld2_bld2_p012;
+force_y_Lcal:bld2_bld2_p012 force N y Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy forcevec blade2 10 2 blade2 only 2 # force_y_Lcal:bld2_bld2_p012;
+force_z_Lcal:bld2_bld2_p012 force N z Lcal:bld2 blade2 bld2 blade2 -4.37E-01 2.38E-01 1.17E+01 11 mbdy forcevec blade2 10 2 blade2 only 3 # force_z_Lcal:bld2_bld2_p012;
+force_x_Lcal:bld2_bld2_p023 force N x Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy forcevec blade2 16 2 blade2 only 1 # force_x_Lcal:bld2_bld2_p023;
+force_y_Lcal:bld2_bld2_p023 force N y Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy forcevec blade2 16 2 blade2 only 2 # force_y_Lcal:bld2_bld2_p023;
+force_z_Lcal:bld2_bld2_p023 force N z Lcal:bld2 blade2 bld2 blade2 -8.99E-01 3.85E-01 2.34E+01 17 mbdy forcevec blade2 16 2 blade2 only 3 # force_z_Lcal:bld2_bld2_p023;
+force_x_Lcal:bld2_bld2_p035 force N x Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy forcevec blade2 19 2 blade2 only 1 # force_x_Lcal:bld2_bld2_p035;
+force_y_Lcal:bld2_bld2_p035 force N y Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy forcevec blade2 19 2 blade2 only 2 # force_y_Lcal:bld2_bld2_p035;
+force_z_Lcal:bld2_bld2_p035 force N z Lcal:bld2 blade2 bld2 blade2 -1.00E+00 3.39E-01 3.51E+01 20 mbdy forcevec blade2 19 2 blade2 only 3 # force_z_Lcal:bld2_bld2_p035;
+force_x_Lcal:bld2_bld2_p047 force N x Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy forcevec blade2 21 2 blade2 only 1 # force_x_Lcal:bld2_bld2_p047;
+force_y_Lcal:bld2_bld2_p047 force N y Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy forcevec blade2 21 2 blade2 only 2 # force_y_Lcal:bld2_bld2_p047;
+force_z_Lcal:bld2_bld2_p047 force N z Lcal:bld2 blade2 bld2 blade2 -9.37E-01 2.49E-01 4.68E+01 22 mbdy forcevec blade2 21 2 blade2 only 3 # force_z_Lcal:bld2_bld2_p047;
+force_x_Lcal:bld2_bld2_p059 force N x Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy forcevec blade2 23 2 blade2 only 1 # force_x_Lcal:bld2_bld2_p059;
+force_y_Lcal:bld2_bld2_p059 force N y Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy forcevec blade2 23 2 blade2 only 2 # force_y_Lcal:bld2_bld2_p059;
+force_z_Lcal:bld2_bld2_p059 force N z Lcal:bld2 blade2 bld2 blade2 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy forcevec blade2 23 2 blade2 only 3 # force_z_Lcal:bld2_bld2_p059;
+force_x_Lcal:bld2_bld2_p070 force N x Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy forcevec blade2 25 2 blade2 only 1 # force_x_Lcal:bld2_bld2_p070;
+force_y_Lcal:bld2_bld2_p070 force N y Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy forcevec blade2 25 2 blade2 only 2 # force_y_Lcal:bld2_bld2_p070;
+force_z_Lcal:bld2_bld2_p070 force N z Lcal:bld2 blade2 bld2 blade2 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy forcevec blade2 25 2 blade2 only 3 # force_z_Lcal:bld2_bld2_p070;
+force_x_Lcal:bld2_bld2_p082 force N x Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy forcevec blade2 27 2 blade2 only 1 # force_x_Lcal:bld2_bld2_p082;
+force_y_Lcal:bld2_bld2_p082 force N y Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy forcevec blade2 27 2 blade2 only 2 # force_y_Lcal:bld2_bld2_p082;
+force_z_Lcal:bld2_bld2_p082 force N z Lcal:bld2 blade2 bld2 blade2 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy forcevec blade2 27 2 blade2 only 3 # force_z_Lcal:bld2_bld2_p082;
+force_x_Lcal:bld2_bld2_p094 force N x Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy forcevec blade2 29 2 blade2 only 1 # force_x_Lcal:bld2_bld2_p094;
+force_y_Lcal:bld2_bld2_p094 force N y Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy forcevec blade2 29 2 blade2 only 2 # force_y_Lcal:bld2_bld2_p094;
+force_z_Lcal:bld2_bld2_p094 force N z Lcal:bld2 blade2 bld2 blade2 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy forcevec blade2 29 2 blade2 only 3 # force_z_Lcal:bld2_bld2_p094;
+force_x_Lcal:bld2_bld2_p105 force N x Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy forcevec blade2 31 2 blade2 only 1 # force_x_Lcal:bld2_bld2_p105;
+force_y_Lcal:bld2_bld2_p105 force N y Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy forcevec blade2 31 2 blade2 only 2 # force_y_Lcal:bld2_bld2_p105;
+force_z_Lcal:bld2_bld2_p105 force N z Lcal:bld2 blade2 bld2 blade2 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy forcevec blade2 31 2 blade2 only 3 # force_z_Lcal:bld2_bld2_p105;
+force_x_Lcal:bld2_bld2_p117 force N x Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy forcevec blade2 33 2 blade2 only 1 # force_x_Lcal:bld2_bld2_p117;
+force_y_Lcal:bld2_bld2_p117 force N y Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy forcevec blade2 33 2 blade2 only 2 # force_y_Lcal:bld2_bld2_p117;
+force_z_Lcal:bld2_bld2_p117 force N z Lcal:bld2 blade2 bld2 blade2 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy forcevec blade2 33 2 blade2 only 3 # force_z_Lcal:bld2_bld2_p117;
+force_x_Lcal:bld3_bld3_p000 force N x Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy forcevec blade3 1 1 blade3 only 1 # force_x_Lcal:bld3_bld3_p000;
+force_y_Lcal:bld3_bld3_p000 force N y Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy forcevec blade3 1 1 blade3 only 2 # force_y_Lcal:bld3_bld3_p000;
+force_z_Lcal:bld3_bld3_p000 force N z Lcal:bld3 blade3 bld3 blade3 2.28E-02 -6.35E-03 0.00E+00 1 mbdy forcevec blade3 1 1 blade3 only 3 # force_z_Lcal:bld3_bld3_p000;
+force_x_Lcal:bld3_bld3_p012 force N x Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy forcevec blade3 10 2 blade3 only 1 # force_x_Lcal:bld3_bld3_p012;
+force_y_Lcal:bld3_bld3_p012 force N y Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy forcevec blade3 10 2 blade3 only 2 # force_y_Lcal:bld3_bld3_p012;
+force_z_Lcal:bld3_bld3_p012 force N z Lcal:bld3 blade3 bld3 blade3 -4.37E-01 2.38E-01 1.17E+01 11 mbdy forcevec blade3 10 2 blade3 only 3 # force_z_Lcal:bld3_bld3_p012;
+force_x_Lcal:bld3_bld3_p023 force N x Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy forcevec blade3 16 2 blade3 only 1 # force_x_Lcal:bld3_bld3_p023;
+force_y_Lcal:bld3_bld3_p023 force N y Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy forcevec blade3 16 2 blade3 only 2 # force_y_Lcal:bld3_bld3_p023;
+force_z_Lcal:bld3_bld3_p023 force N z Lcal:bld3 blade3 bld3 blade3 -8.99E-01 3.85E-01 2.34E+01 17 mbdy forcevec blade3 16 2 blade3 only 3 # force_z_Lcal:bld3_bld3_p023;
+force_x_Lcal:bld3_bld3_p035 force N x Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy forcevec blade3 19 2 blade3 only 1 # force_x_Lcal:bld3_bld3_p035;
+force_y_Lcal:bld3_bld3_p035 force N y Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy forcevec blade3 19 2 blade3 only 2 # force_y_Lcal:bld3_bld3_p035;
+force_z_Lcal:bld3_bld3_p035 force N z Lcal:bld3 blade3 bld3 blade3 -1.00E+00 3.39E-01 3.51E+01 20 mbdy forcevec blade3 19 2 blade3 only 3 # force_z_Lcal:bld3_bld3_p035;
+force_x_Lcal:bld3_bld3_p047 force N x Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy forcevec blade3 21 2 blade3 only 1 # force_x_Lcal:bld3_bld3_p047;
+force_y_Lcal:bld3_bld3_p047 force N y Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy forcevec blade3 21 2 blade3 only 2 # force_y_Lcal:bld3_bld3_p047;
+force_z_Lcal:bld3_bld3_p047 force N z Lcal:bld3 blade3 bld3 blade3 -9.37E-01 2.49E-01 4.68E+01 22 mbdy forcevec blade3 21 2 blade3 only 3 # force_z_Lcal:bld3_bld3_p047;
+force_x_Lcal:bld3_bld3_p059 force N x Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy forcevec blade3 23 2 blade3 only 1 # force_x_Lcal:bld3_bld3_p059;
+force_y_Lcal:bld3_bld3_p059 force N y Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy forcevec blade3 23 2 blade3 only 2 # force_y_Lcal:bld3_bld3_p059;
+force_z_Lcal:bld3_bld3_p059 force N z Lcal:bld3 blade3 bld3 blade3 -8.74E-01 -3.16E-02 5.86E+01 24 mbdy forcevec blade3 23 2 blade3 only 3 # force_z_Lcal:bld3_bld3_p059;
+force_x_Lcal:bld3_bld3_p070 force N x Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy forcevec blade3 25 2 blade3 only 1 # force_x_Lcal:bld3_bld3_p070;
+force_y_Lcal:bld3_bld3_p070 force N y Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy forcevec blade3 25 2 blade3 only 2 # force_y_Lcal:bld3_bld3_p070;
+force_z_Lcal:bld3_bld3_p070 force N z Lcal:bld3 blade3 bld3 blade3 -7.74E-01 -4.92E-01 7.03E+01 26 mbdy forcevec blade3 25 2 blade3 only 3 # force_z_Lcal:bld3_bld3_p070;
+force_x_Lcal:bld3_bld3_p082 force N x Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy forcevec blade3 27 2 blade3 only 1 # force_x_Lcal:bld3_bld3_p082;
+force_y_Lcal:bld3_bld3_p082 force N y Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy forcevec blade3 27 2 blade3 only 2 # force_y_Lcal:bld3_bld3_p082;
+force_z_Lcal:bld3_bld3_p082 force N z Lcal:bld3 blade3 bld3 blade3 -6.48E-01 -1.16E+00 8.20E+01 28 mbdy forcevec blade3 27 2 blade3 only 3 # force_z_Lcal:bld3_bld3_p082;
+force_x_Lcal:bld3_bld3_p094 force N x Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy forcevec blade3 29 2 blade3 only 1 # force_x_Lcal:bld3_bld3_p094;
+force_y_Lcal:bld3_bld3_p094 force N y Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy forcevec blade3 29 2 blade3 only 2 # force_y_Lcal:bld3_bld3_p094;
+force_z_Lcal:bld3_bld3_p094 force N z Lcal:bld3 blade3 bld3 blade3 -5.15E-01 -1.98E+00 9.37E+01 30 mbdy forcevec blade3 29 2 blade3 only 3 # force_z_Lcal:bld3_bld3_p094;
+force_x_Lcal:bld3_bld3_p105 force N x Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy forcevec blade3 31 2 blade3 only 1 # force_x_Lcal:bld3_bld3_p105;
+force_y_Lcal:bld3_bld3_p105 force N y Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy forcevec blade3 31 2 blade3 only 2 # force_y_Lcal:bld3_bld3_p105;
+force_z_Lcal:bld3_bld3_p105 force N z Lcal:bld3 blade3 bld3 blade3 -3.73E-01 -2.92E+00 1.05E+02 32 mbdy forcevec blade3 31 2 blade3 only 3 # force_z_Lcal:bld3_bld3_p105;
+force_x_Lcal:bld3_bld3_p117 force N x Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy forcevec blade3 33 2 blade3 only 1 # force_x_Lcal:bld3_bld3_p117;
+force_y_Lcal:bld3_bld3_p117 force N y Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy forcevec blade3 33 2 blade3 only 2 # force_y_Lcal:bld3_bld3_p117;
+force_z_Lcal:bld3_bld3_p117 force N z Lcal:bld3 blade3 bld3 blade3 -6.59E-02 -4.00E+00 1.17E+02 34 mbdy forcevec blade3 33 2 blade3 only 3 # force_z_Lcal:bld3_bld3_p117;
+37

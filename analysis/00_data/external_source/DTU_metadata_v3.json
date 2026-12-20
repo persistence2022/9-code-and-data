@@ -1,0 +1,547 @@
+{
+  "files": [
+    {
+      "id": 54193571,
+      "name": "readme.txt",
+      "size": 8414,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/54193571",
+      "supplied_md5": "79a9e7d3eca0358bc377b69260875686",
+      "computed_md5": "79a9e7d3eca0358bc377b69260875686",
+      "mimetype": "text/plain"
+    },
+    {
+      "id": 54193619,
+      "name": "IEA-15MW-RWT-Monopile HAWC2 Response Database.pdf",
+      "size": 5724445,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/54193619",
+      "supplied_md5": "c96c87a6b205b3a8c77de708814dca75",
+      "computed_md5": "c96c87a6b205b3a8c77de708814dca75",
+      "mimetype": "application/pdf"
+    },
+    {
+      "id": 51499688,
+      "name": "HAWC2.zip",
+      "size": 33602040,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51499688",
+      "supplied_md5": "dffddb22e253b6605aa0c0ec7022a815",
+      "computed_md5": "dffddb22e253b6605aa0c0ec7022a815",
+      "mimetype": "application/zip"
+    },
+    {
+      "id": 51322562,
+      "name": "DLC12_wavedir000_HAT.zip",
+      "size": 20692550734,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51322562",
+      "supplied_md5": "cfd06fe61b1745050e6882ce9e5e97f3",
+      "computed_md5": "cfd06fe61b1745050e6882ce9e5e97f3",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51322844,
+      "name": "DLC12_wavedir000_LAT.zip",
+      "size": 20694083886,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51322844",
+      "supplied_md5": "61eb62b6f4308f1919b3ebadb5aaf0ff",
+      "computed_md5": "61eb62b6f4308f1919b3ebadb5aaf0ff",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51323060,
+      "name": "DLC12_wavedir000_MSL.zip",
+      "size": 20680575435,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51323060",
+      "supplied_md5": "e3be46eb10d4084d6cdfe6a0f467424f",
+      "computed_md5": "e3be46eb10d4084d6cdfe6a0f467424f",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51326114,
+      "name": "DLC12_wavedir022_HAT.zip",
+      "size": 20678718617,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51326114",
+      "supplied_md5": "a2c01781a9341b8a16d7eff488b0fab4",
+      "computed_md5": "a2c01781a9341b8a16d7eff488b0fab4",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51327452,
+      "name": "DLC12_wavedir022_LAT.zip",
+      "size": 20679106637,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51327452",
+      "supplied_md5": "d01ad845f1430baf0c5ba902d062c48d",
+      "computed_md5": "d01ad845f1430baf0c5ba902d062c48d",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51327872,
+      "name": "DLC12_wavedir022_MSL.zip",
+      "size": 20699173353,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51327872",
+      "supplied_md5": "87ddff21f23cce3d751a96b4d50c73fa",
+      "computed_md5": "",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51329243,
+      "name": "DLC12_wavedir-22_HAT.zip",
+      "size": 20694453280,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51329243",
+      "supplied_md5": "1d2fb93099347640e7253c324cf272f2",
+      "computed_md5": "1d2fb93099347640e7253c324cf272f2",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51329546,
+      "name": "DLC12_wavedir-22_LAT.zip",
+      "size": 20695416983,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51329546",
+      "supplied_md5": "9ee829b2b2a0ea09619e4cad645eb010",
+      "computed_md5": "9ee829b2b2a0ea09619e4cad645eb010",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51330860,
+      "name": "DLC12_wavedir-22_MSL.zip",
+      "size": 20697984575,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51330860",
+      "supplied_md5": "0170cbf6afd16870a1d6678ada608697",
+      "computed_md5": "0170cbf6afd16870a1d6678ada608697",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51496151,
+      "name": "DLC24.zip",
+      "size": 13801672896,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51496151",
+      "supplied_md5": "309adc24f69fc28a9c9f31928fe9000a",
+      "computed_md5": "309adc24f69fc28a9c9f31928fe9000a",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51322364,
+      "name": "DLC31.zip",
+      "size": 1865296370,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51322364",
+      "supplied_md5": "f2ebf0cd07120cf9de0fa1f775de962a",
+      "computed_md5": "f2ebf0cd07120cf9de0fa1f775de962a",
+      "mimetype": "application/zip"
+    },
+    {
+      "id": 51331430,
+      "name": "DLC41.zip",
+      "size": 1867029723,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51331430",
+      "supplied_md5": "9f24c0398dfde059fa236aa092a253bf",
+      "computed_md5": "9f24c0398dfde059fa236aa092a253bf",
+      "mimetype": "application/zip"
+    },
+    {
+      "id": 51331436,
+      "name": "DLC64_HAT.zip",
+      "size": 19925144173,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51331436",
+      "supplied_md5": "604e2dbf932454728fba53d8a2d0c04d",
+      "computed_md5": "604e2dbf932454728fba53d8a2d0c04d",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51332135,
+      "name": "DLC64_LAT.zip",
+      "size": 19929251240,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51332135",
+      "supplied_md5": "224a8d91e63424accc9dd9286146531a",
+      "computed_md5": "224a8d91e63424accc9dd9286146531a",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51334520,
+      "name": "DLC64_MSL.zip",
+      "size": 19935707088,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51334520",
+      "supplied_md5": "88c56042d606113fc8c7ab82f9f37e78",
+      "computed_md5": "88c56042d606113fc8c7ab82f9f37e78",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51334928,
+      "name": "DLC72_CNV_failed.zip",
+      "size": 21703779584,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51334928",
+      "supplied_md5": "c687c603e7bebb3ac115674a93c00835",
+      "computed_md5": "c687c603e7bebb3ac115674a93c00835",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51335111,
+      "name": "DLC72_HAT_lockedrotor00.zip",
+      "size": 16025973276,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51335111",
+      "supplied_md5": "9f74cf52846e9f0a5e2ba469bd9be7c0",
+      "computed_md5": "9f74cf52846e9f0a5e2ba469bd9be7c0",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51335216,
+      "name": "DLC72_HAT_lockedrotor30.zip",
+      "size": 20557655576,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51335216",
+      "supplied_md5": "e6a3f7370df37c99ce4edbacf72454bd",
+      "computed_md5": "e6a3f7370df37c99ce4edbacf72454bd",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51335525,
+      "name": "DLC72_HAT_lockedrotor60.zip",
+      "size": 19080857946,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51335525",
+      "supplied_md5": "97eb448dd0c8c049594032ba7fa314da",
+      "computed_md5": "97eb448dd0c8c049594032ba7fa314da",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51335987,
+      "name": "DLC72_HAT_lockedrotor90.zip",
+      "size": 20002618348,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51335987",
+      "supplied_md5": "5d6a306e9bb6ef21d51f4e5cd06e0f4e",
+      "computed_md5": "5d6a306e9bb6ef21d51f4e5cd06e0f4e",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51336140,
+      "name": "DLC72_LAT_lockedrotor00.zip",
+      "size": 15822219852,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51336140",
+      "supplied_md5": "4d2dbb8bf7b99ab8365b4d0aaf426a8a",
+      "computed_md5": "",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51336230,
+      "name": "DLC72_LAT_lockedrotor30.zip",
+      "size": 20246797093,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51336230",
+      "supplied_md5": "05c12fe6a4f44d3835700f646858eb07",
+      "computed_md5": "",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51336320,
+      "name": "DLC72_LAT_lockedrotor60.zip",
+      "size": 18774573546,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51336320",
+      "supplied_md5": "cabdf8aae6c5e1dcefa4d8fa049288ef",
+      "computed_md5": "cabdf8aae6c5e1dcefa4d8fa049288ef",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51336362,
+      "name": "DLC72_LAT_lockedrotor90.zip",
+      "size": 19802749047,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51336362",
+      "supplied_md5": "0133aab03b1ce7eb8fa8369b6ae3e709",
+      "computed_md5": "0133aab03b1ce7eb8fa8369b6ae3e709",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51336650,
+      "name": "DLC72_MSL_lockedrotor00.zip",
+      "size": 16037782444,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51336650",
+      "supplied_md5": "3ead5d40f6b0ad9077fc020eab3ffe26",
+      "computed_md5": "3ead5d40f6b0ad9077fc020eab3ffe26",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51336848,
+      "name": "DLC72_MSL_lockedrotor30.zip",
+      "size": 20255257636,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51336848",
+      "supplied_md5": "75b4d849884995a69efbcae655518349",
+      "computed_md5": "75b4d849884995a69efbcae655518349",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51336974,
+      "name": "DLC72_MSL_lockedrotor60.zip",
+      "size": 18785972061,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51336974",
+      "supplied_md5": "b0d32dbee2cd42b4a2cf9bf117d00c50",
+      "computed_md5": "b0d32dbee2cd42b4a2cf9bf117d00c50",
+      "mimetype": "undefined"
+    },
+    {
+      "id": 51337037,
+      "name": "DLC72_MSL_lockedrotor90.zip",
+      "size": 20026720474,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/51337037",
+      "supplied_md5": "27b6f35fce53ff47f2d7c22209d088da",
+      "computed_md5": "27b6f35fce53ff47f2d7c22209d088da",
+      "mimetype": "undefined"
+    }
+  ],
+  "folder_structure": {
+    "51322364": "",
+    "51322562": "",
+    "51322844": "",
+    "51323060": "",
+    "51326114": "",
+    "51327452": "",
+    "51327872": "",
+    "51329243": "",
+    "51329546": "",
+    "51330860": "",
+    "51331430": "",
+    "51331436": "",
+    "51332135": "",
+    "51334520": "",
+    "51334928": "",
+    "51335111": "",
+    "51335216": "",
+    "51335525": "",
+    "51335987": "",
+    "51336140": "",
+    "51336230": "",
+    "51336320": "",
+    "51336362": "",
+    "51336650": "",
+    "51336848": "",
+    "51336974": "",
+    "51337037": "",
+    "51496151": "",
+    "51499688": "",
+    "54193571": "",
+    "54193619": ""
+  },
+  "authors": [
+    {
+      "id": 12128145,
+      "full_name": "Mads Greve Pedersen",
+      "first_name": "Mads Greve",
+      "last_name": "Pedersen",
+      "is_active": false,
+      "url_name": "Mads_Greve_Pedersen",
+      "orcid_id": ""
+    },
+    {
+      "id": 6228869,
+      "full_name": "Jennifer Rinker",
+      "first_name": "Jennifer",
+      "last_name": "Rinker",
+      "is_active": true,
+      "url_name": "Jennifer_Rinker",
+      "orcid_id": ""
+    },
+    {
+      "id": 6213791,
+      "full_name": "Jan Becker Høgsberg",
+      "first_name": "Jan Becker",
+      "last_name": "Høgsberg",
+      "is_active": true,
+      "url_name": "Jan_Becker_H_gsberg",
+      "orcid_id": ""
+    },
+    {
+      "id": 17307848,
+      "full_name": "Isaac Farreras Alcover",
+      "first_name": "Isaac",
+      "last_name": "Farreras Alcover",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    }
+  ],
+  "custom_fields": [
+    {
+      "name": "ORCID for corresponding depositor",
+      "value": [
+        "https://orcid.org/0000-0003-1061-8923"
+      ],
+      "settings": {
+        "placeholder": "Add ORCID - e.g. https://orcid.org/0000-0001-9264-7669",
+        "is_multiple": false
+      },
+      "field_type": "url",
+      "order": null,
+      "is_mandatory": false
+    }
+  ],
+  "figshare_url": "https://data.dtu.dk/articles/dataset/IEA-15MW-RWT_HAWC2-Monopile_Response_Database/24460090",
+  "download_disabled": false,
+  "description": "<p dir=\"ltr\">The IEA-15MW-RWT-Monopile HAWC2 Response Database contains simulated aeroelastic response data for the IEA 15 MW Reference Wind Turbine with monopile foundation]. The purpose of the database is to provide open access to realistic wind turbine response data, environmental data, and operational data that researchers across different institutions can use freely for whatever purpose they see fit. The content of the database and its background are described in the document <u>IEA-15MW-RWT-Monopile HAWC2 Response Database.pdf</u>, found in this dataset.</p><p dir=\"ltr\">This dataset contains the following files:<br>- readme.txt<br>- IEA-15MW-RWT-Monopile HAWC2 Response Database.pdf<br>- HAWC2.zip<br>- DLC12_wavedir-22_LAT.zip<br>- DLC12_wavedir000_LAT.zip<br>- DLC12_wavedir022_LAT.zip<br>- DLC12_wavedir-22_MSL.zip<br>- DLC12_wavedir000_MSL.zip<br>- DLC12_wavedir022_MSL.zip<br>- DLC12_wavedir-22_HAT.zip<br>- DLC12_wavedir000_HAT.zip<br>- DLC12_wavedir022_HAT.zip<br>- DLC24.zip<br>- DLC31.zip<br>- DLC41.zip<br>- DLC64_LAT.zip<br>- DLC64_MSL.zip<br>- DLC64_HAT.zip</p><p dir=\"ltr\">- DLC72_CNV_failed.zip<br>- DLC72_LAT_lockedrotor00.zip<br>- DLC72_LAT_lockedrotor30.zip<br>- DLC72_LAT_lockedrotor60.zip<br>- DLC72_LAT_lockedrotor90.zip<br>- DLC72_MSL_lockedrotor00.zip<br>- DLC72_MSL_lockedrotor30.zip<br>- DLC72_MSL_lockedrotor60.zip<br>- DLC72_MSL_lockedrotor90.zip<br>- DLC72_HAT_lockedrotor00.zip<br>- DLC72_HAT_lockedrotor30.zip<br>- DLC72_HAT_lockedrotor60.zip<br>- DLC72_HAT_lockedrotor90.zip</p>",
+  "funding": "COWIfonden: C-153.01, Data-driven Identification of Structural Degradation for Life Extension and Management of Offshore Wind Turbines",
+  "funding_list": [
+    {
+      "id": 25816029,
+      "title": "COWIfonden: C-153.01, Data-driven Identification of Structural Degradation for Life Extension and Management of Offshore Wind Turbines",
+      "grant_code": "",
+      "funder_name": null,
+      "is_user_defined": 1
+    },
+    {
+      "id": 25816032,
+      "title": "Innovation Fund Denmark: 1155-00008B, Data-driven Identification of Structural Degradation for Life Extension and Management of Offshore Wind Turbines",
+      "grant_code": "",
+      "funder_name": null,
+      "is_user_defined": 1
+    }
+  ],
+  "version": 3,
+  "status": "public",
+  "size": 510698456772,
+  "created_date": "2025-05-05T09:33:03Z",
+  "modified_date": "2025-05-05T09:33:04Z",
+  "is_public": true,
+  "is_confidential": false,
+  "is_metadata_record": false,
+  "confidential_reason": "",
+  "metadata_reason": "",
+  "license": {
+    "value": 1,
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "tags": [
+    "HAWC2",
+    "Aeroelastic Model",
+    "Wind Energy",
+    "Wind Turbine",
+    "Offshore Wind Turbine",
+    "OWT",
+    "Monopile",
+    "IEA 15 MW Reference Wind Turbine",
+    "Data",
+    "Response Data",
+    "Time Series Data",
+    "Simulated Data"
+  ],
+  "keywords": [
+    "HAWC2",
+    "Aeroelastic Model",
+    "Wind Energy",
+    "Wind Turbine",
+    "Offshore Wind Turbine",
+    "OWT",
+    "Monopile",
+    "IEA 15 MW Reference Wind Turbine",
+    "Data",
+    "Response Data",
+    "Time Series Data",
+    "Simulated Data"
+  ],
+  "categories": [
+    {
+      "id": 26371,
+      "title": "Structural engineering",
+      "parent_id": 26341,
+      "path": "/26212/26341/26371",
+      "source_id": "400510",
+      "taxonomy_id": 100
+    },
+    {
+      "id": 26368,
+      "title": "Structural dynamics",
+      "parent_id": 26341,
+      "path": "/26212/26341/26368",
+      "source_id": "400509",
+      "taxonomy_id": 100
+    },
+    {
+      "id": 26758,
+      "title": "Dynamics, vibration and vibration control",
+      "parent_id": 26752,
+      "path": "/26212/26752/26758",
+      "source_id": "401702",
+      "taxonomy_id": 100
+    },
+    {
+      "id": 26464,
+      "title": "Electrical energy generation (incl. renewables, excl. photovoltaics)",
+      "parent_id": 26455,
+      "path": "/26212/26455/26464",
+      "source_id": "400803",
+      "taxonomy_id": 100
+    },
+    {
+      "id": 26770,
+      "title": "Numerical modelling and mechanical characterisation",
+      "parent_id": 26752,
+      "path": "/26212/26752/26770",
+      "source_id": "401706",
+      "taxonomy_id": 100
+    }
+  ],
+  "references": [
+    "https://github.com/madg-DTU/IEA-15MW-RWT-HAWC2-Monopile-Response-Database.git"
+  ],
+  "has_linked_file": false,
+  "citation": "Pedersen, Mads Greve; Rinker, Jennifer; Høgsberg, Jan Becker; Farreras Alcover, Isaac (2024). IEA-15MW-RWT-Monopile HAWC2 Response Database. Technical University of Denmark. Dataset. https://doi.org/10.11583/DTU.24460090.v3",
+  "related_materials": [
+    {
+      "id": 166740282,
+      "identifier": "https://github.com/madg-DTU/IEA-15MW-RWT-HAWC2-Monopile-Response-Database.git",
+      "title": "IEA-15MW-RWT-HAWC2-Monopile-Response-Database - GitHub repository",
+      "relation": "IsSupplementedBy",
+      "identifier_type": "URL",
+      "is_linkout": true,
+      "link": "https://github.com/madg-DTU/IEA-15MW-RWT-HAWC2-Monopile-Response-Database.git"
+    }
+  ],
+  "is_embargoed": false,
+  "embargo_date": null,
+  "embargo_type": null,
+  "embargo_title": "",
+  "embargo_reason": "",
+  "embargo_options": [],
+  "id": 24460090,
+  "title": "IEA-15MW-RWT-Monopile HAWC2 Response Database",
+  "doi": "10.11583/DTU.24460090.v3",
+  "handle": "",
+  "url": "https://api.figshare.com/v2/articles/24460090",
+  "published_date": "2025-05-05T09:33:03Z",
+  "thumb": "https://s3-eu-west-1.amazonaws.com/ppreviews-dtu-1226598653/54193619/thumb.png",
+  "defined_type": 3,
+  "defined_type_name": "dataset",
+  "group_id": 18065,
+  "url_private_api": "https://api.figshare.com/v2/account/articles/24460090",
+  "url_public_api": "https://api.figshare.com/v2/articles/24460090",
+  "url_private_html": "https://figshare.com/account/articles/24460090",
+  "url_public_html": "https://data.dtu.dk/articles/dataset/IEA-15MW-RWT_HAWC2-Monopile_Response_Database/24460090",
+  "timeline": {
+    "posted": "2025-05-05T09:33:03",
+    "firstOnline": "2024-04-18"
+  },
+  "resource_title": null,
+  "resource_doi": null
+}
