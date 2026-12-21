@@ -1,4 +1,4 @@
-# Rainflow counting after projection and concatenation of archived load histories
+# Rainflow costs and direction selection after joining archived load histories
 
 This directory contains paired load histories, numerical inputs, analysis programs, results and editable figures. The [Python analyses](extensions/README.md) cover the waveform comparison, channel sensitivity, decisions and timing. See the [data sources and redistribution terms](THIRD_PARTY_DATA_NOTICES.md).
 
@@ -122,3 +122,16 @@ The [four selection rules](extensions/README.md#four-rules-for-the-same-archive)
 ## Archive selection and changes of direction
 
 The [archive design study](extensions/archive_design/README.md) compares scalar residues aligned with the primary candidates, alternative numbers of anchors and quantization at different bit depths. It reproduces the finite-history construction in Theorem 1, the switching rule in Table S13 and the storage comparisons in Tables 6 and S14. The [matched totals](extensions/archive_design/results/matched.csv) use the same grid requirements for both choices of format. For all five grids, adding 4, 8, 16 or 32 anchors to the available 10-, 11- and 12-bit formats reduced the total from 10,015,955 to 6,422,085 bytes. All 417 histories met the 1% bound at both powers. When only the primary grid determined the file, 12 histories exceeded 1% on an alternative grid.
+
+## Estimates and continuation
+
+Start from the project root. Use distinct, empty output paths and leave Python assertions enabled.
+
+```text
+python -B extensions/deployment/run.py . deployment_results
+python -B extensions/physical_comparison/compare.py . physical_results
+```
+
+The [direction and continuation study](extensions/deployment/README.md) compares the two minimax rules on the same 32 anchors and 64 candidates (Corollary 1 and Table S13). It reconstructs the selected and peak costs, compares storage at fixed bit depths and tests appending a measured suffix to a stored prefix (Tables 7, 8 and S15–S16). The [bending and wind tunnel study](extensions/physical_comparison/README.md) evaluates the two tower bending moments and the six wind tunnel histories in Tables 7 and S15. Decisions use separate choices for powers 3 and 5.
+
+The original set comprises 417 complete histories. The bending comparison changes the channels for the 342 historical simulations, and the continuation analysis uses the 72 measured windows from the original set. The six wind tunnel histories form a separate comparison. The three target fractions give 168 distinct combinations of window and split point. A file meeting the tolerance before the join is tested anew afterward.

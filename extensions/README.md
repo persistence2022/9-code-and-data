@@ -1,4 +1,4 @@
-# Rainflow counting after projection and concatenation of archived load histories
+# Rainflow costs and direction selection after joining archived load histories
 
 ## Reproducing the additional analyses
 
@@ -121,3 +121,16 @@ python -B extensions/archive_design/run.py . archive_design_results
 ```
 
 See the [analysis and data dictionary](archive_design/README.md). The entries for one required grid describe selection before querying the four alternatives. With five required grids the four alternatives also enter file selection. The [results by source](archive_design/results/matched.csv) compare storage under identical constraints.
+
+## Estimates and continuation
+
+Start from the project root. Use distinct, empty output paths and leave Python assertions enabled.
+
+```text
+python -B extensions/deployment/run.py . deployment_results
+python -B extensions/physical_comparison/compare.py . physical_results
+```
+
+The [direction and continuation study](deployment/README.md) compares the two minimax rules on the same 32 anchors and 64 candidates (Corollary 1 and Table S13). It reconstructs the selected and peak costs, compares storage at fixed bit depths and tests appending a measured suffix to a stored prefix (Tables 7, 8 and S15–S16). The [bending and wind tunnel study](physical_comparison/README.md) evaluates the two tower bending moments and the six wind tunnel histories in Tables 7 and S15. Decisions use separate choices for powers 3 and 5.
+
+The original set comprises 417 complete histories. The bending comparison changes the channels for the 342 historical simulations, and the continuation analysis uses the 72 measured windows from the original set. The six wind tunnel histories form a separate comparison. The three target fractions give 168 distinct combinations of window and split point. A file meeting the tolerance before the join is tested anew afterward.
