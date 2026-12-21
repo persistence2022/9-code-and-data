@@ -109,5 +109,15 @@ Reference tables are in results/direction_rules.
 - comparison_summary.csv reports the numbers attaining the maximum at both powers within a relative tolerance of 1e-12, falling within 1% by direct count and meeting the 1% bound. Columns ending in _pct are percentages.
 - storage.csv counts primary decisions meeting the 1% bound under cert and the subsets also requiring strictly fewer file bytes than the 12-bit and 14-bit formats.
 - direct_counts.csv gives the maximum relative discrepancy over 80 directions and two powers per history and the realized regrets for the two full candidate grids at each anchor count. The same direct counts serve both anchor counts.
-- file_choices.csv gives each complete archive size in bytes and the largest bounds over both powers. A16 and A32 denote 16 and 32 anchors, Q12 and Q14 denote 12-bit and 14-bit quantization. At 512 samples per block, decision_vs14 and decision_vs12 compare A16 with one quantizer for 16 primary candidates. The joint task compares all four formats and adds 64 prediction directions. Each task retains the smallest eligible file for a history. Equal sizes favor a quantized file. The format identifier is in the file header.
+- file_choices.csv gives each complete archive size in bytes and the largest bounds over both powers. A16 and A32 denote 16 and 32 anchors, Q12 and Q14 denote 12-bit and 14-bit quantization. At 512 samples per block, decision_vs14 and decision_vs12 compare A16 with one quantizer for 16 primary candidates. The joint task in this table compares all four formats and adds 64 prediction directions. Each task retains the smallest eligible file for a history. Equal sizes favor a quantized file. The format identifier is in the file header.
 - file_summary.csv sums file bytes, including headers, and counts each retained format. Savings are relative to the stated single format across all 417 histories. The retrospective comparison uses the fixed grids and stored bounds. Conversion time, temporary copies and filesystem allocation are outside the file sizes.
+
+## Archive design
+
+From the project root, use a fresh output directory to reproduce the finite-history construction and the comparisons with aligned scalar residues, different bit depths and alternative grids.
+
+```text
+python -B extensions/archive_design/run.py . archive_design_results
+```
+
+See the [analysis and data dictionary](archive_design/README.md). The entries for one required grid describe selection before querying the four alternatives. With five required grids the four alternatives also enter file selection. The [results by source](archive_design/results/matched.csv) compare storage under identical constraints.
